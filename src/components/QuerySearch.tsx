@@ -198,6 +198,17 @@ const QuerySearch = <RecordType,>({ catalog, label }: Props<RecordType>) => {
 	const pointerDownTarget = useRef<EventTarget | null>(null);
 	const composing = useRef(false);
 
+	// Sync editor when the URL search changes outside this component
+	const [syncedSearch, setSyncedSearch] = useState(search);
+	if (search !== syncedSearch) {
+		setSyncedSearch(search);
+		if (search !== inputValue) {
+			setInputValue(search);
+			setCaret(search.length);
+			setHighlightedIdx(-1);
+		}
+	}
+
 	const suggestions = getSearchSuggestions(inputValue, caret, catalog);
 
 	const visibleSuggestions = focused ? suggestions : [];
@@ -349,7 +360,7 @@ const QuerySearch = <RecordType,>({ catalog, label }: Props<RecordType>) => {
 					contentEditable
 					suppressContentEditableWarning
 					data-placeholder={`${label}...`}
-					className="w-full min-w-0 overflow-x-auto ns-input p-2 pr-10 text-base whitespace-pre caret-white empty:before:pointer-events-none empty:before:text-muted empty:before:content-[attr(data-placeholder)] hover:ns-input-hover focus:ns-input-active"
+					className="w-full overflow-x-auto ns-input p-2 pr-10 text-base whitespace-pre caret-white empty:before:pointer-events-none empty:before:text-muted empty:before:content-[attr(data-placeholder)] hover:ns-input-hover focus:ns-input-active"
 					onFocus={event => {
 						const target = pointerDownTarget.current;
 						if (target instanceof Node && event.currentTarget.contains(target))
@@ -414,11 +425,6 @@ const QuerySearch = <RecordType,>({ catalog, label }: Props<RecordType>) => {
 						title="Clear search"
 						onClick={() => {
 							reset();
-							pendingSelection.current = { start: 0, end: 0 };
-							setInputValue('');
-							setCaret(0);
-							selection.current = { start: 0, end: 0 };
-							setHighlightedIdx(-1);
 							editor.current?.focus();
 						}}
 						className="absolute right-2 -mb-1 flex cursor-pointer transparent-btn p-1 active:ns-btn-pressed hocus:ns-btn-hover"
