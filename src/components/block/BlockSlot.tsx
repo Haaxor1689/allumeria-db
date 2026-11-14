@@ -3,13 +3,13 @@
 import Link from 'next/link';
 import { type ReactNode } from 'react';
 
+import RotatingSprite from '#components/RotatingSprite.tsx';
+import ButtonLink from '#components/styled/ButtonLink.tsx';
+import Tooltip from '#components/styled/Tooltip.tsx';
 import { getBlockVariants } from '#renderer/blockRenderer.ts';
 import { type Block } from '#server/types.ts';
 import { getBlockName } from '#utils/helpers.ts';
 
-import RotatingSprite from '../RotatingSprite';
-import ButtonLink from '../styled/ButtonLink';
-import Tooltip from '../styled/Tooltip';
 import BlockTooltip from './BlockTooltip';
 
 type Props = {
@@ -21,7 +21,6 @@ type Props = {
 const BlockSlot = ({ block, overlay, tooltipExtra }: Props) => {
 	const name = getBlockName(block);
 	const link = `/blocks/${block.id}`;
-	const numVariants = getBlockVariants(block).length;
 	return (
 		<Tooltip<HTMLAnchorElement>
 			tooltip={() => (
@@ -41,7 +40,7 @@ const BlockSlot = ({ block, overlay, tooltipExtra }: Props) => {
 					className="group relative flex size-26 items-center justify-center ns-borderless-slot bg-cover hocus:ns-borderless-slot-hover tooltip-only:ns-borderless-slot!"
 				>
 					<RotatingSprite
-						src={[...Array(numVariants).keys()].map(
+						src={getBlockVariants(block).map(
 							(_, i) =>
 								`/previews/blocks/${block.id}${i === 0 ? '' : `_${i}`}.webp`
 						)}
@@ -53,7 +52,7 @@ const BlockSlot = ({ block, overlay, tooltipExtra }: Props) => {
 					/>
 					{block.hidden && (
 						<img
-							src="/custom/eye.webp"
+							src="/custom/eye_off.png"
 							alt="Hidden"
 							className="absolute top-2 right-2 size-6"
 						/>

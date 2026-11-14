@@ -97,7 +97,7 @@ const Dialog = ({
 							closeType !== 'mouse' &&
 							closeInteractionTypeRef.current !== 'mouse'
 						}
-						className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform data-nested-dialog-open:after:haax-backdrop-blur"
+						className="fixed top-1/2 left-1/2 flex max-w-[calc(100vw-64px)] -translate-x-1/2 -translate-y-1/2 transform data-nested-dialog-open:after:haax-backdrop-blur"
 					>
 						<ScrollArea
 							offset={32}

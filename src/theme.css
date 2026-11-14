@@ -229,6 +229,12 @@
 	--nsbottom-scroll-track: 3;
 	--nsleft-scroll-track: 3;
 
+	--nssource-option-entry: url('/assets/ui/option_entry.webp');
+	--nstop-option-entry: 3;
+	--nsright-option-entry: 3;
+	--nsbottom-option-entry: 3;
+	--nsleft-option-entry: 3;
+
 	--nssource-slot: url('/assets/ui/slot.webp');
 	--nstop-slot: 3;
 	--nsright-slot: 2;
@@ -301,9 +307,81 @@
 	border-image-slice: var(--top) var(--right) var(--bottom) var(--left) fill;
 }
 
+@utility ns-fade-* {
+	--top: --value(--nstop-*);
+	--right: --value(--nsright-*);
+	--bottom: --value(--nsbottom-*);
+	--left: --value(--nsleft-*);
+	--ns-source: --value(--nssource-*);
+	--ns-opacity: calc(--modifier(integer) * 1%);
+
+	position: relative;
+	isolation: isolate;
+	border-width: calc(var(--top) * var(--spacing))
+		calc(var(--right) * var(--spacing)) calc(var(--bottom) * var(--spacing))
+		calc(var(--left) * var(--spacing));
+	border-color: transparent;
+
+	&::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		pointer-events: none;
+		top: calc(-1 * var(--top) * var(--spacing));
+		right: calc(-1 * var(--right) * var(--spacing));
+		bottom: calc(-1 * var(--bottom) * var(--spacing));
+		left: calc(-1 * var(--left) * var(--spacing));
+		border-width: calc(var(--top) * var(--spacing))
+			calc(var(--right) * var(--spacing)) calc(var(--bottom) * var(--spacing))
+			calc(var(--left) * var(--spacing));
+		border-image-source: var(--ns-source);
+		border-image-repeat: stretch;
+		border-image-slice: var(--top) var(--right) var(--bottom) var(--left) fill;
+		opacity: var(--ns-opacity, 100%);
+	}
+}
+
+@utility ns-opacity-* {
+	--ns-opacity: calc(--value(integer) * 1%);
+}
+
+@utility ns-fade-borderless-* {
+	--top: --value(--nstop-*);
+	--right: --value(--nsright-*);
+	--bottom: --value(--nsbottom-*);
+	--left: --value(--nsleft-*);
+	--ns-source: --value(--nssource-*);
+	--ns-opacity: calc(--modifier(integer) * 1%);
+
+	position: relative;
+	isolation: isolate;
+
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		border-width: 0;
+		border-image-width: calc(var(--top) * var(--spacing))
+			calc(var(--right) * var(--spacing)) calc(var(--bottom) * var(--spacing))
+			calc(var(--left) * var(--spacing));
+		border-image-source: var(--ns-source);
+		border-image-repeat: stretch;
+		border-image-slice: var(--top) var(--right) var(--bottom) var(--left) fill;
+		opacity: var(--ns-opacity, 100%);
+	}
+}
+
 @utility pixel-shadow {
 	text-shadow: calc(0.75 * var(--spacing)) calc(0.75 * var(--spacing)) 0
 		rgba(0, 0, 0, 1);
+
+	/* Pre-rotated offset so the shadow still lands bottom-right on screen. */
+	& .rotate-90 {
+		text-shadow: calc(0.75 * var(--spacing)) calc(-0.75 * var(--spacing)) 0
+			rgba(0, 0, 0, 1);
+	}
 }
 
 @utility haax-backdrop-blur {

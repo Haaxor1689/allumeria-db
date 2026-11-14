@@ -41,7 +41,7 @@ const DataTagsReader = () => {
 					<h2 className="shrink text-3xl font-bold wrap-break-word pixel-shadow">
 						{fileName}
 					</h2>
-					<Button variant="red" onClick={clear} className="shrink-0">
+					<Button variant="red" onClick={clear}>
 						<span className="flex items-center gap-2">Close file</span>
 					</Button>
 				</div>

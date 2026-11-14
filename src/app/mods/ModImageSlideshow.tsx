@@ -1,9 +1,9 @@
 'use client';
 
 import cn from 'classnames';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
+import Chevron from '#components/styled/Chevron.tsx';
 import { type ReadmeImage } from '#utils/readme.ts';
 
 const AutoAdvanceMs = 5000;
@@ -56,7 +56,7 @@ const ModImageSlideshow = ({ images, name, className }: Props) => {
 					className
 				)}
 			>
-				<img src="/custom/eye.webp" alt="" className="size-16 opacity-70" />
+				<img src="/custom/eye_off.png" alt="" className="size-16 opacity-70" />
 				<span>No images available</span>
 			</div>
 		);
@@ -93,17 +93,17 @@ const ModImageSlideshow = ({ images, name, className }: Props) => {
 						type="button"
 						aria-label="Previous image"
 						onClick={() => step(-1)}
-						className="pointer-events-auto absolute inset-y-0 left-0 z-10 flex cursor-pointer items-center text-white hocus:text-aqua"
+						className="pointer-events-auto absolute inset-y-0 left-0 z-10 flex cursor-pointer items-center text-white pixel-shadow hocus:text-aqua"
 					>
-						<ChevronLeft className="size-8" />
+						<Chevron direction="left" className="w-8 text-3xl" />
 					</button>
 					<button
 						type="button"
 						aria-label="Next image"
 						onClick={() => step(1)}
-						className="pointer-events-auto absolute inset-y-0 right-0 z-10 flex cursor-pointer items-center text-white/70 hocus:text-aqua"
+						className="pointer-events-auto absolute inset-y-0 right-0 z-10 flex cursor-pointer items-center text-white/70 pixel-shadow hocus:text-aqua"
 					>
-						<ChevronRight className="size-8" />
+						<Chevron direction="right" className="w-8 text-3xl" />
 					</button>
 					<div className="pointer-events-auto absolute bottom-0 left-1/2 z-10 flex -translate-x-1/2 gap-1.5 p-2">
 						{images.map((image, i) => (

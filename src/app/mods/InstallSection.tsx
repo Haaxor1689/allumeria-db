@@ -4,6 +4,8 @@ import { useAtom } from 'jotai';
 import { atomWithStorage } from 'jotai/utils';
 import { type ReactNode, useId } from 'react';
 
+import Button from '#components/styled/Button.tsx';
+
 const collapsedAtom = atomWithStorage('mods-install-collapsed', false);
 
 const InstallSection = ({ children }: { children: ReactNode }) => {
@@ -32,15 +34,13 @@ const InstallSection = ({ children }: { children: ReactNode }) => {
 						How to install mods
 					</h2>
 				</div>
-				<button
-					type="button"
+				<Button
 					aria-expanded={!collapsed}
 					aria-controls={contentId}
 					onClick={toggleCollapsed}
-					className="cursor-pointer ns-btn px-3 font-bold pixel-shadow active:ns-btn-pressed hocus:ns-btn-hover"
 				>
 					{collapsed ? 'Show instructions' : 'Hide instructions'}
-				</button>
+				</Button>
 			</div>
 			<div
 				id={contentId}

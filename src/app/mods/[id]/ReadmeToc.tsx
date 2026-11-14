@@ -1,6 +1,6 @@
 import cn from 'classnames';
-import { ChevronRight } from 'lucide-react';
 
+import Chevron from '#components/styled/Chevron.tsx';
 import { type ReadmeHeading } from '#utils/readme.ts';
 
 type TocNode = ReadmeHeading & { children: TocNode[] };
@@ -58,10 +58,8 @@ const ReadmeToc = ({ headings, className }: Props) => {
 	return (
 		<details open className={cn('group ns-slot', className)}>
 			<summary className="flex cursor-pointer list-none items-center gap-2 p-2 font-bold transition-colors pixel-shadow marker:hidden hocus:text-aqua [&::-webkit-details-marker]:hidden">
-				<ChevronRight
-					aria-hidden
-					className="size-5 transition-transform group-open:rotate-90"
-				/>
+				<Chevron direction="right" className="w-5 group-open:hidden" />
+				<Chevron direction="down" className="w-5 not-group-open:hidden" />
 				Table of contents
 			</summary>
 			<nav aria-label="Table of contents" className="pt-1 pb-2">

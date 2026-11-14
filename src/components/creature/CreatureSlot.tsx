@@ -4,11 +4,11 @@ import Link from 'next/link';
 import { type ReactNode } from 'react';
 
 import Img from '#components/Img.tsx';
+import ButtonLink from '#components/styled/ButtonLink.tsx';
+import Tooltip from '#components/styled/Tooltip.tsx';
 import { type Entity } from '#server/types.ts';
 import { getCreatureLink, getCreatureName } from '#utils/helpers.ts';
 
-import ButtonLink from '../styled/ButtonLink';
-import Tooltip from '../styled/Tooltip';
 import CreatureTooltip from './CreatureTooltip';
 
 type Props = {

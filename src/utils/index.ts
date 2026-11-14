@@ -30,3 +30,6 @@ export const getLastUpdatedString = (date: Date) => {
 	if (minutes > 0) return `${minutes} minute${plural(minutes)} ago`;
 	return `<1 minute ago`;
 };
+
+export const capitalize = (str: string) =>
+	str.charAt(0).toUpperCase() + str.slice(1);

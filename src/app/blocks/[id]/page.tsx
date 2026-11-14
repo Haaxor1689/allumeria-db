@@ -6,6 +6,7 @@ import CreatureSlot from '#components/creature/CreatureSlot.tsx';
 import EffectLink from '#components/effect/EffectLink.tsx';
 import Img from '#components/Img.tsx';
 import CostTooltip from '#components/item/CostTooltip.tsx';
+import ItemLink from '#components/item/ItemLink.tsx';
 import ItemSlot from '#components/item/ItemSlot.tsx';
 import RecipeTooltip from '#components/item/RecipeTooltip.tsx';
 import JsonData from '#components/JsonData.tsx';
@@ -26,8 +27,6 @@ import structures from '#data/structures.json';
 import { getBlockName, getTool, getTranslation } from '#utils/helpers.ts';
 import { toDisplayName } from '#utils/index.ts';
 import { getBlockDescription, getEntrySocialMetadata } from '#utils/seo.ts';
-
-import ItemLink from '../../../components/item/ItemLink';
 
 export const generateStaticParams = () =>
 	Array.from(new Set(blocks.map(block => block.id))).map(id => ({ id }));

@@ -26,7 +26,7 @@ const ItemMetaTooltip = ({ item }: { item: Item }) => {
 			<TooltipEntry>Stack size: {item.stackSize ?? 512}</TooltipEntry>
 			{item.rarity && <TooltipEntry>Rarity: {rarity}</TooltipEntry>}
 			{item.hidden && (
-				<TooltipEntry icon="/custom/eye.webp">Hidden</TooltipEntry>
+				<TooltipEntry icon="/custom/eye_off.png">Hidden</TooltipEntry>
 			)}
 			{item.rangeStart && item.rangeEnd && (
 				<TooltipEntry>

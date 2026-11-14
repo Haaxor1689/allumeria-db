@@ -20,7 +20,7 @@ const BlockMetaTooltip = ({ block }: Props) => (
 		)}
 		{block.loot && <TooltipEntry>Loot: {block.loot}</TooltipEntry>}
 		{block.hidden && (
-			<TooltipEntry icon="/custom/eye.webp">Hidden</TooltipEntry>
+			<TooltipEntry icon="/custom/eye_off.png">Hidden</TooltipEntry>
 		)}
 	</div>
 );

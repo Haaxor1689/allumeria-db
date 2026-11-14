@@ -5,10 +5,10 @@ import Link from 'next/link';
 import { type ReactNode } from 'react';
 
 import ButtonLink from '#components/styled/ButtonLink.tsx';
+import Tooltip from '#components/styled/Tooltip.tsx';
 import { type Item } from '#server/types.ts';
 import { getItemIcon, getTranslation } from '#utils/helpers.ts';
 
-import Tooltip from '../styled/Tooltip';
 import ItemTooltip from './ItemTooltip';
 
 type Props = {
@@ -52,7 +52,7 @@ const ItemSlot = ({ item, overlay, tooltipExtra, transparent }: Props) => {
 					/>
 					{item.hidden && (
 						<img
-							src="/custom/eye.webp"
+							src="/custom/eye_off.png"
 							alt="Hidden"
 							className="absolute top-1 right-1 size-6"
 						/>

@@ -10,7 +10,6 @@ type Props = {
 	containerStyle?: React.CSSProperties;
 	contentClassName?: string;
 	contentStyle?: React.CSSProperties;
-	showHorizontalScrollbar?: boolean;
 	children: React.ReactNode;
 };
 
@@ -45,8 +44,7 @@ const ScrollArea = ({
 	containerClassName,
 	containerStyle,
 	contentClassName,
-	contentStyle,
-	showHorizontalScrollbar = true
+	contentStyle
 }: Props) => (
 	<Base.Root
 		className={cls('group/scroll flex shrink flex-col', containerClassName)}
@@ -62,10 +60,8 @@ const ScrollArea = ({
 			</Base.Content>
 		</Base.Viewport>
 		<Scrollbar offset={offset} orientation="vertical" />
-		{showHorizontalScrollbar ? (
-			<Scrollbar offset={offset} orientation="horizontal" />
-		) : null}
-		{showHorizontalScrollbar ? <Base.Corner /> : null}
+		<Scrollbar offset={offset} orientation="horizontal" />
+		<Base.Corner />
 	</Base.Root>
 );
 
