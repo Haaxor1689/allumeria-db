@@ -1,10 +1,11 @@
 'use client';
 
 import cn from 'classnames';
-import { Check, ChevronDown, ChevronRight, Copy } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
 import Button from '#components/styled/Button.tsx';
+import Chevron from '#components/styled/Chevron.tsx';
 import { DataTagNumber } from '#utils/parseDataTag.ts';
 
 type Props = {
@@ -19,6 +20,8 @@ const BRACKET_COLORS = [
 	'text-[#179fff]'
 ] as const;
 
+type InlineValue = JsonPrimitive | DataTagNumber;
+
 type Line = {
 	id: string;
 	lineNumber: number;
@@ -30,10 +33,31 @@ type Line = {
 	keyName?: string;
 	value?: JsonPrimitive | Uint8Array | DataTagNumber;
 	hasValue?: boolean;
+	inlineValues?: InlineValue[];
 	openBracket?: '{' | '[';
 	closeBracket?: '}' | ']';
 	collapsedSummary?: string;
 	isLast?: boolean;
+};
+
+const MAX_INLINE_ARRAY_LENGTH = 6;
+const MAX_STRING_PREVIEW_LENGTH = 200;
+
+const isLongString = (value: unknown): value is string =>
+	typeof value === 'string' && value.length > MAX_STRING_PREVIEW_LENGTH;
+
+const isInlineValue = (value: unknown): value is InlineValue =>
+	!isLongString(value) &&
+	(value === null ||
+		typeof value !== 'object' ||
+		value instanceof DataTagNumber);
+
+// Short arrays of primitives are rendered on a single line instead of one entry per line
+const getInlineArray = (value: unknown): InlineValue[] | undefined => {
+	if (!Array.isArray(value)) return undefined;
+	if (value.length === 0 || value.length > MAX_INLINE_ARRAY_LENGTH)
+		return undefined;
+	return value.every(isInlineValue) ? value : undefined;
 };
 
 const collectFoldablePaths = (
@@ -43,6 +67,7 @@ const collectFoldablePaths = (
 ): string[] => {
 	if (data instanceof Uint8Array || data instanceof DataTagNumber)
 		return result;
+	if (getInlineArray(data)) return result;
 	if (typeof data === 'object' && data !== null) {
 		const isArray = Array.isArray(data);
 		const entries = isArray
@@ -92,6 +117,22 @@ const buildVisibleLines = (
 				keyName,
 				value: val as JsonPrimitive | Uint8Array | DataTagNumber,
 				hasValue: true,
+				isLast
+			});
+			return;
+		}
+
+		const inlineValues = getInlineArray(val);
+		if (inlineValues) {
+			lines.push({
+				id: `${path}-inline`,
+				lineNumber: lineCounter++,
+				depth,
+				bracketDepth,
+				keyName,
+				inlineValues,
+				openBracket: '[',
+				closeBracket: ']',
 				isLast
 			});
 			return;
@@ -151,7 +192,8 @@ const buildVisibleLines = (
 					typeof innerVal !== 'object' ||
 					innerVal === null ||
 					innerVal instanceof Uint8Array ||
-					innerVal instanceof DataTagNumber
+					innerVal instanceof DataTagNumber ||
+					getInlineArray(innerVal)
 				) {
 					lineCounter++;
 					return;
@@ -239,11 +281,10 @@ const BufferValue = ({ value }: { value: Uint8Array }) => {
 						title={isExpanded ? 'Collapse buffer' : 'Expand buffer'}
 						className="mr-1 inline-flex size-5 cursor-pointer items-center justify-center rounded align-middle text-[#858585] hover:bg-white/15 hover:text-white"
 					>
-						{isExpanded ? (
-							<ChevronDown className="size-3.5" />
-						) : (
-							<ChevronRight className="size-3.5" />
-						)}
+						<Chevron
+							direction={isExpanded ? 'down' : 'right'}
+							className="text-xs"
+						/>
 					</button>
 				)}
 				<span className="text-[#4ec9b0]">Buffer</span>
@@ -261,12 +302,41 @@ const BufferValue = ({ value }: { value: Uint8Array }) => {
 	);
 };
 
+const LongStringValue = ({ value }: { value: string }) => {
+	const [isExpanded, setIsExpanded] = useState(false);
+	return (
+		<span>
+			<button
+				type="button"
+				onClick={() => setIsExpanded(previous => !previous)}
+				aria-expanded={isExpanded}
+				aria-label={isExpanded ? 'Collapse string' : 'Expand string'}
+				title={isExpanded ? 'Collapse string' : 'Expand string'}
+				className="mr-1 inline-flex size-5 cursor-pointer items-center justify-center rounded align-middle text-[#858585] hover:bg-white/15 hover:text-white"
+			>
+				<Chevron
+					direction={isExpanded ? 'down' : 'right'}
+					className="text-xs"
+				/>
+			</button>
+			<span className="break-all text-[#ce9178]">
+				"{isExpanded ? value : value.slice(0, MAX_STRING_PREVIEW_LENGTH)}
+				{isExpanded ? '' : '…'}"
+			</span>
+			{!isExpanded && (
+				<span className="text-[#858585]"> ({value.length} chars)</span>
+			)}
+		</span>
+	);
+};
+
 const JsonValue = ({
 	value
 }: {
 	value: JsonPrimitive | Uint8Array | DataTagNumber;
 }) => {
 	if (value instanceof Uint8Array) return <BufferValue value={value} />;
+	if (isLongString(value)) return <LongStringValue value={value} />;
 	if (value instanceof DataTagNumber) {
 		return (
 			<span className="text-[#b5cea8]" title={value.type}>
@@ -381,21 +451,22 @@ const RawData = ({ data }: Props) => {
 				</Button>
 			</div>
 
-			<div className="min-w-0 overflow-x-auto font-mono text-sm leading-6 text-[#d4d4d4]">
+			<div className="overflow-x-auto font-mono text-sm leading-6 text-[#d4d4d4]">
 				{visibleLines.map(line => {
 					const bracketColor =
 						BRACKET_COLORS[line.bracketDepth % BRACKET_COLORS.length];
-					const isBuffer = line.value instanceof Uint8Array;
+					const isWrapped =
+						line.value instanceof Uint8Array || isLongString(line.value);
 
 					return (
 						<div
 							key={line.id}
 							className={cn(
 								'group/line flex hover:bg-white/5',
-								isBuffer ? 'items-start' : 'items-center'
+								isWrapped ? 'items-start' : 'items-center'
 							)}
 						>
-							<div className="flex shrink-0 items-center select-none">
+							<div className="flex items-center select-none">
 								<span className="w-8 pr-2 text-right text-xs text-[#858585] group-hover/line:text-[#c6c6c6]">
 									{line.lineNumber}
 								</span>
@@ -414,11 +485,10 @@ const RawData = ({ data }: Props) => {
 												line.isCollapsed ? 'Expand section' : 'Collapse section'
 											}
 										>
-											{line.isCollapsed ? (
-												<ChevronRight className="size-3.5" />
-											) : (
-												<ChevronDown className="size-3.5" />
-											)}
+											<Chevron
+												direction={line.isCollapsed ? 'right' : 'down'}
+												className="text-xs"
+											/>
 										</button>
 									)}
 								</div>
@@ -426,8 +496,8 @@ const RawData = ({ data }: Props) => {
 
 							<div
 								className={
-									isBuffer
-										? 'min-w-0 flex-1 wrap-break-word whitespace-normal'
+									isWrapped
+										? 'flex-1 wrap-anywhere whitespace-normal'
 										: 'flex items-center whitespace-pre'
 								}
 								style={{ paddingLeft: `${line.depth * 16}px` }}
@@ -442,6 +512,13 @@ const RawData = ({ data }: Props) => {
 								{line.openBracket && (
 									<span className={bracketColor}>{line.openBracket}</span>
 								)}
+
+								{line.inlineValues?.map((value, index) => (
+									<span key={index}>
+										{index > 0 && <span className="text-[#d4d4d4]">, </span>}
+										<JsonValue value={value} />
+									</span>
+								))}
 
 								{line.isCollapsed && (
 									<button
