@@ -5,6 +5,7 @@ import { type ReactNode } from 'react';
 import ModImageSlideshow from '#app/mods/ModImageSlideshow.tsx';
 import Breadcrumbs from '#components/Breadcrumbs.tsx';
 import RelativeTime from '#components/RelativeTime.tsx';
+import SoundLink from '#components/styled/SoundLink.tsx';
 import { getAllMods } from '#server/mods.ts';
 import {
 	DefaultModsFolder,
@@ -35,7 +36,7 @@ const InstallStep = ({
 	children: ReactNode;
 }) => (
 	<li className="flex gap-5 p-2">
-		<span className="flex size-12 shrink-0 items-center justify-center text-2xl font-bold pixel-shadow">
+		<span className="flex size-12 items-center justify-center text-2xl font-bold pixel-shadow">
 			{String(number).padStart(2, '0')}
 		</span>
 		<div className="flex shrink flex-col gap-1">
@@ -100,7 +101,7 @@ const Page = async () => {
 					</ol>
 
 					<div className="flex flex-col items-center gap-2 pt-5 text-center">
-						<a
+						<SoundLink
 							href={IgnitronLoaderDownload}
 							aria-label="Download the Ignitron mod loader"
 							className="flex w-full max-w-xl flex-col items-center justify-center gap-1 ns-btn-positive px-3 py-2 text-center text-lg pixel-shadow active:ns-btn-pressed sm:flex-row sm:gap-3 sm:px-6 sm:py-4 sm:text-left hocus:ns-btn-hover"
@@ -118,7 +119,7 @@ const Page = async () => {
 									Required to install and run mods
 								</span>
 							</span>
-						</a>
+						</SoundLink>
 					</div>
 				</InstallSection>
 
@@ -141,7 +142,7 @@ const Page = async () => {
 									<Link
 										href={`/mods/${mod.slug}`}
 										aria-label={`${mod.metadata.display_name} details`}
-										className="flex min-w-0 flex-1 gap-3 outline-none after:absolute after:inset-0"
+										className="flex flex-1 gap-3 outline-none after:absolute after:inset-0"
 									>
 										<img
 											src={mod.avatarUrl}
@@ -171,7 +172,7 @@ const Page = async () => {
 									</Link>
 									<div className="relative z-10 flex flex-col gap-1 self-start">
 										{mod.assets[0] && (
-											<Link
+											<SoundLink
 												href={mod.assets[0].url}
 												aria-label={`Download ${mod.assets[0].name} (${formatFileSize(mod.assets[0].size)})`}
 												title={`Download ${mod.assets[0].name} (${formatFileSize(mod.assets[0].size)})`}
@@ -182,9 +183,9 @@ const Page = async () => {
 													alt=""
 													className="size-5.5"
 												/>
-											</Link>
+											</SoundLink>
 										)}
-										<Link
+										<SoundLink
 											href={mod.url}
 											target="_blank"
 											rel="noopener noreferrer"
@@ -197,7 +198,7 @@ const Page = async () => {
 												alt=""
 												className="size-5.5"
 											/>
-										</Link>
+										</SoundLink>
 									</div>
 								</div>
 							</li>

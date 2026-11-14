@@ -1,6 +1,7 @@
 import cn from 'classnames';
 import Link from 'next/link';
 
+import SoundLink from '#components/styled/SoundLink.tsx';
 import { SocialLinks } from '#utils/constants.ts';
 
 type Props = {
@@ -11,7 +12,7 @@ const Footer = ({ className }: Props) => (
 	<footer className={cn('space-y-8', className)}>
 		<div className="flex justify-center">
 			{SocialLinks.map(item => (
-				<Link
+				<SoundLink
 					key={item.href}
 					href={item.href}
 					target="_blank"
@@ -26,7 +27,7 @@ const Footer = ({ className }: Props) => (
 						height={16}
 						className="size-8"
 					/>
-				</Link>
+				</SoundLink>
 			))}
 		</div>
 		<div className="relative shrink space-y-2 text-center text-xs text-muted/80">

@@ -1,6 +1,7 @@
 import cn from 'classnames';
 
 import { DatabaseLinks, ToolsLinks } from '#utils/constants.ts';
+import { SoundToggle } from '#utils/useSounds.tsx';
 
 import NavLink from './NavLink';
 
@@ -9,7 +10,7 @@ const Navigation = ({ className }: { className?: string }) => (
 		<p className="-mb-2 text-xl font-semibold text-muted pixel-shadow">
 			Database:
 		</p>
-		<nav className="relative flex flex-col before:pointer-events-none before:absolute before:inset-0 before:ns-borderless-panel before:opacity-50">
+		<nav className="ns-fade-borderless-panel/50 flex flex-col">
 			{DatabaseLinks.map(item => (
 				<NavLink
 					key={item.href}
@@ -22,7 +23,7 @@ const Navigation = ({ className }: { className?: string }) => (
 		<p className="-mb-2 text-xl font-semibold text-muted pixel-shadow">
 			Tools:
 		</p>
-		<nav className="relative flex flex-col before:pointer-events-none before:absolute before:inset-0 before:ns-borderless-panel before:opacity-50">
+		<nav className="ns-fade-borderless-panel/50 flex flex-col">
 			{ToolsLinks.map(item => (
 				<NavLink
 					key={item.href}
@@ -32,6 +33,7 @@ const Navigation = ({ className }: { className?: string }) => (
 				/>
 			))}
 		</nav>
+		<SoundToggle />
 	</div>
 );
 

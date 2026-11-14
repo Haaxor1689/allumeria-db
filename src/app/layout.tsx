@@ -1,15 +1,16 @@
 import { Analytics } from '@vercel/analytics/next';
 import { type Metadata } from 'next';
 
-import '../theme.css';
+import '#theme.css';
 import { Atkinson_Hyperlegible } from 'next/font/google';
-import Link from 'next/link';
 import Script from 'next/script';
 
 import AutoBlur from '#components/AutoBlur.tsx';
 import Footer from '#components/layout/Footer.tsx';
 import MobileNav from '#components/layout/MobileNav.tsx';
 import Navigation from '#components/layout/Navigation.tsx';
+import ScrollArea from '#components/styled/ScrollArea.tsx';
+import SoundLink from '#components/styled/SoundLink.tsx';
 import { env } from '#env.js';
 import { MobileStateSync } from '#utils/useIsMobile.tsx';
 
@@ -69,25 +70,28 @@ const RootLayout = async ({ children }: LayoutProps<'/'>) => (
 				}}
 			/>
 			<div className="flex min-h-screen flex-col gap-8 overflow-x-clip p-2 lg:flex-row lg:p-8">
-				<div className="flex max-h-[calc(100vh-4rem)] w-full flex-col gap-8 lg:sticky lg:top-8 lg:max-w-84 lg:flex-none">
+				<ScrollArea
+					containerClassName="lg:sticky! lg:h-screen lg:top-0 lg:max-w-100 lg:-m-8"
+					contentClassName="flex flex-col gap-8 lg:flex-none w-full lg:min-h-full"
+				>
 					<header className="contents">
-						<Link
+						<SoundLink
 							href="/"
-							className="-mb-4 p-4 focus-visible:ring-2 focus-visible:ring-aqua md:-m-4"
+							className="focus-visible:ring-2 focus-visible:ring-aqua lg:-mb-8 lg:p-8"
 						>
 							<img
 								src="/db_logo.png"
 								alt="AllumeriaDB Logo"
 								className="mx-auto w-full max-w-84"
 							/>
-						</Link>
+						</SoundLink>
 						<MobileNav>
 							<Navigation />
 						</MobileNav>
-						<Navigation className="hidden lg:flex" />
+						<Navigation className="hidden px-8 lg:flex" />
 					</header>
-					<Footer className="hidden lg:block" />
-				</div>
+					<Footer className="hidden px-8 pb-8 lg:block" />
+				</ScrollArea>
 				<main className="flex w-full shrink grow flex-col gap-8">
 					{children}
 				</main>

@@ -1,8 +1,16 @@
+'use client';
+
 import cn from 'classnames';
 import { type MouseEvent, type ReactNode } from 'react';
 
+import {
+	playClickSound,
+	playFocusSound,
+	playHoverSound
+} from '#utils/useSounds.tsx';
+
 type Props = {
-	variant?:
+	'variant'?:
 		| 'dark'
 		| 'negative'
 		| 'orange'
@@ -11,12 +19,14 @@ type Props = {
 		| 'purple'
 		| 'red'
 		| 'teal';
-	size?: 'icon';
-	type?: 'submit';
-	active?: boolean;
-	onClick?: (e: MouseEvent<HTMLButtonElement>) => void;
-	className?: string;
-	children?: ReactNode;
+	'size'?: 'icon';
+	'type'?: 'submit';
+	'active'?: boolean;
+	'disabled'?: boolean;
+	'aria-label'?: string;
+	'onClick'?: (e: MouseEvent<HTMLButtonElement>) => void;
+	'className'?: string;
+	'children'?: ReactNode;
 };
 
 const Button = ({
@@ -24,15 +34,27 @@ const Button = ({
 	size,
 	type,
 	active,
+	disabled,
+	'aria-label': ariaLabel,
 	onClick,
 	className,
 	children
 }: Props) => (
 	<button
 		type={type ?? 'button'}
-		onClick={onClick}
+		disabled={disabled}
+		aria-label={ariaLabel}
+		onPointerEnter={disabled ? undefined : playHoverSound}
+		onFocus={playFocusSound}
+		onClick={e => {
+			playClickSound();
+			onClick?.(e);
+		}}
 		className={cn(
-			'cursor-pointer select-none font-bold pixel-shadow active:ns-btn-pressed hocus:ns-btn-hover',
+			'select-none font-bold pixel-shadow',
+			disabled
+				? 'cursor-default opacity-50'
+				: 'cursor-pointer active:ns-btn-pressed hocus:ns-btn-hover',
 			{
 				'px-3': !size,
 				'ns-btn': !variant,

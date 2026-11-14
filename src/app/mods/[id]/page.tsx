@@ -1,5 +1,4 @@
 import { type Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import ModInfoCard from '#app/mods/[id]/ModInfoCard.tsx';
@@ -7,6 +6,7 @@ import ReadmeMarkdown from '#app/mods/[id]/ReadmeMarkdown.tsx';
 import ReadmeToc from '#app/mods/[id]/ReadmeToc.tsx';
 import Breadcrumbs from '#components/Breadcrumbs.tsx';
 import JsonLd from '#components/JsonLd.tsx';
+import SoundLink from '#components/styled/SoundLink.tsx';
 import { env } from '#env.js';
 import { getAllMods, getMod, getModDescription } from '#server/mods.ts';
 import { Mods, formatFileSize } from '#utils/mods.ts';
@@ -84,10 +84,10 @@ const Page = async ({ params }: PageProps<'/mods/[id]'>) => {
 					)}
 					<div className="flex flex-wrap gap-2">
 						{mod.assets.map(asset => (
-							<Link
+							<SoundLink
 								key={asset.url}
 								href={asset.url}
-								className="flex items-center gap-2 ns-btn-positive px-3 py-1 text-lg font-bold pixel-shadow active:ns-btn-pressed hocus:ns-btn-hover"
+								className="flex shrink items-center gap-2 ns-btn-positive px-3 py-1 text-lg font-bold pixel-shadow active:ns-btn-pressed hocus:ns-btn-hover"
 							>
 								<img
 									src="/assets/icons/icon_down.webp"
@@ -98,9 +98,9 @@ const Page = async ({ params }: PageProps<'/mods/[id]'>) => {
 								<span className="text-sm font-normal text-white/70">
 									{formatFileSize(asset.size)}
 								</span>
-							</Link>
+							</SoundLink>
 						))}
-						<Link
+						<SoundLink
 							href={mod.url}
 							target="_blank"
 							rel="noopener noreferrer"
@@ -112,7 +112,7 @@ const Page = async ({ params }: PageProps<'/mods/[id]'>) => {
 								className="-ml-1 size-5.5"
 							/>
 							Codeberg
-						</Link>
+						</SoundLink>
 					</div>
 				</div>
 

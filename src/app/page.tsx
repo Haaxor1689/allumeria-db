@@ -2,6 +2,7 @@ import { type Metadata } from 'next';
 import Link from 'next/link';
 
 import JsonLd from '#components/JsonLd.tsx';
+import SoundLink from '#components/styled/SoundLink.tsx';
 import summary from '#data/summary.json';
 import { env } from '#env.js';
 import { DatabaseLinks, SocialLinks, ToolsLinks } from '#utils/constants.ts';
@@ -83,7 +84,7 @@ const Page = () => (
 					<Link
 						key={cat.href}
 						href={cat.href}
-						className="group flex flex-col items-center gap-4 ns-btn-pink p-4 transition-opacity active:ns-btn-pressed hocus:ns-btn-hover"
+						className="flex flex-col items-center gap-4 ns-btn-pink p-4 transition-opacity active:ns-btn-pressed hocus:ns-btn-hover"
 					>
 						<img
 							src={cat.icon}
@@ -108,7 +109,7 @@ const Page = () => (
 					<Link
 						key={cat.href}
 						href={cat.href}
-						className="group flex flex-col items-center gap-4 ns-btn-purple p-4 transition-opacity active:ns-btn-pressed hocus:ns-btn-hover"
+						className="flex flex-col items-center gap-4 ns-btn-purple p-4 transition-opacity active:ns-btn-pressed hocus:ns-btn-hover"
 					>
 						<img
 							src={cat.icon}
@@ -149,7 +150,7 @@ const Page = () => (
 			</div>
 			<div className="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] content-center gap-1">
 				{SocialLinks.map(link => (
-					<Link
+					<SoundLink
 						key={link.href}
 						href={link.href}
 						target="_blank"
@@ -158,7 +159,7 @@ const Page = () => (
 					>
 						<img src={link.icon} alt={link.label} className="-ml-2 size-8" />
 						{link.label}
-					</Link>
+					</SoundLink>
 				))}
 			</div>
 		</section>

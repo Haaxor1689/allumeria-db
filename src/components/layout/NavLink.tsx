@@ -1,9 +1,9 @@
 'use client';
 import cn from 'classnames';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 import { closeDialog } from '#components/styled/Dialog.tsx';
+import SoundLink from '#components/styled/SoundLink.tsx';
 
 type Props = {
 	href: string;
@@ -14,7 +14,7 @@ type Props = {
 const NavLink = ({ href, icon, label }: Props) => {
 	const pathname = usePathname();
 	return (
-		<Link
+		<SoundLink
 			href={href}
 			onClick={closeDialog}
 			className={cn(
@@ -30,7 +30,7 @@ const NavLink = ({ href, icon, label }: Props) => {
 				className="size-8"
 			/>
 			<span className="pr-3">{label}</span>
-		</Link>
+		</SoundLink>
 	);
 };
 
