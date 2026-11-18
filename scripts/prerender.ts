@@ -1,12 +1,18 @@
 import {
+	prerenderBlockModelPreviews,
 	prerenderBlockPreviews,
 	prerenderModelPreviews
-} from '../src/renderer/prerender.ts';
+} from '#renderer/prerender.ts';
 
 const [, , arg1, arg2, arg3, arg4] = process.argv;
 
-const hasMode = (value?: string): value is 'all' | 'blocks' | 'entities' =>
-	value === 'all' || value === 'blocks' || value === 'entities';
+const hasMode = (
+	value?: string
+): value is 'all' | 'blocks' | 'models' | 'entities' =>
+	value === 'all' ||
+	value === 'blocks' ||
+	value === 'models' ||
+	value === 'entities';
 
 const isNumeric = (value?: string) =>
 	typeof value === 'string' &&
@@ -59,6 +65,9 @@ if (
 
 if (mode === 'all' || mode === 'blocks')
 	await prerenderBlockPreviews({ onlyBlockId, width });
+
+if (mode === 'all' || mode === 'models')
+	await prerenderBlockModelPreviews({ width });
 
 if (mode === 'all' || mode === 'entities')
 	await prerenderModelPreviews({ width });

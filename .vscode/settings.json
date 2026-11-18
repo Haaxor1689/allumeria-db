@@ -1,7 +1,4 @@
 {
-	"chat.tools.terminal.autoApprove": {
-		"bunx": true
-	},
 	"tailwindCSS.classAttributes": [
 		"class",
 		"className",

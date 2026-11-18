@@ -86,7 +86,7 @@ const SuggestionList = ({
 						role="option"
 						aria-selected={index === highlightedIdx}
 						className={cls(
-							'flex cursor-pointer items-center gap-8 transparent-btn px-2 text-lg font-bold select-none pixel-shadow active:ns-btn-pressed hocus:ns-btn-hover hocus:*:text-white!',
+							'flex cursor-pointer items-center gap-8 transparent-btn px-2 text-lg font-bold pixel-shadow select-none active:ns-btn-pressed hocus:ns-btn-hover hocus:*:text-white!',
 							index === highlightedIdx && 'ns-btn-hover *:text-white!'
 						)}
 						tabIndex={-1}

@@ -1,11 +1,17 @@
 import cn from 'classnames';
+import { type ReactNode } from 'react';
 
 import { DatabaseLinks, ToolsLinks } from '#utils/constants.ts';
-import { SoundToggle } from '#utils/useSounds.tsx';
 
 import NavLink from './NavLink';
+import SoundToggle from './SoundToggle';
 
-const Navigation = ({ className }: { className?: string }) => (
+type Props = {
+	className?: string;
+	children?: ReactNode;
+};
+
+const Navigation = ({ className, children }: Props) => (
 	<div className={cn('flex grow flex-col gap-3', className)}>
 		<p className="-mb-2 text-xl font-semibold text-muted pixel-shadow">
 			Database:
@@ -33,7 +39,11 @@ const Navigation = ({ className }: { className?: string }) => (
 				/>
 			))}
 		</nav>
-		<SoundToggle />
+
+		<div className="flex">
+			<SoundToggle />
+			{children}
+		</div>
 	</div>
 );
 

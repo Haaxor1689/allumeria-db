@@ -2,9 +2,10 @@
 
 import { useCallback } from 'react';
 
+import type { BuildGroupsOptions } from '#renderer/browser/utils.ts';
 import { buildEntityGroup } from '#renderer/entityRenderer.ts';
 
-import Renderer, { type BuildGroupsOptions } from './Renderer.tsx';
+import Renderer from './Renderer';
 
 type Props = {
 	model: string | string[];

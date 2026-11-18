@@ -45,20 +45,4 @@ export const playFocusSound = (e: FocusEvent<HTMLElement>) => {
 
 export const playClickSound = () => play(CLICK_SOUND);
 
-export const SoundToggle = () => {
-	const [soundsMuted, setSoundsMuted] = useAtom(soundsMutedAtom);
-	return (
-		<button
-			onClick={() => setSoundsMuted(!soundsMuted)}
-			className="cursor-pointer self-start p-3 active:ns-borderless-card-pressed hocus:ns-borderless-card-hover"
-		>
-			<img
-				src={soundsMuted ? '/custom/sound_off.png' : '/custom/sound_on.png'}
-				alt={soundsMuted ? 'Unmute Sounds' : 'Mute Sounds'}
-				width={16}
-				height={16}
-				className="size-8"
-			/>
-		</button>
-	);
-};
+export const useSounds = () => useAtom(soundsMutedAtom);

@@ -30,7 +30,7 @@ export const ToolsLinks = [
 	{
 		href: '/mods',
 		label: 'Mods',
-		icon: '/assets/icons/screen.webp'
+		icon: '/assets/icons/menu_screen.webp'
 	},
 	{
 		href: '/skin-converter',
@@ -41,6 +41,11 @@ export const ToolsLinks = [
 		href: '/data-tag-reader',
 		label: 'Data Tag Reader',
 		icon: '/assets/items/structure_marker.webp'
+	},
+	{
+		href: '/block-model-editor',
+		label: 'Block Model Editor',
+		icon: '/assets/icons/corner_stairs.webp'
 	}
 ];
 

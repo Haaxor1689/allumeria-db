@@ -1,3 +1,6 @@
+import type z from 'zod';
+import { ZodError, type ZodType } from 'zod';
+
 export const toDisplayName = (str: string) =>
 	// oxlint-disable-next-line typescript/no-misused-spread
 	[...str].reduce((acc, char, index, arr) => {
@@ -33,3 +36,32 @@ export const getLastUpdatedString = (date: Date) => {
 
 export const capitalize = (str: string) =>
 	str.charAt(0).toUpperCase() + str.slice(1);
+
+const formatZodError = (error: ZodError) =>
+	error.issues
+		.map(({ path, message }) => {
+			const location = path.reduce<string>((formattedPath, segment) => {
+				if (typeof segment === 'number') return `${formattedPath}[${segment}]`;
+				return `${formattedPath}${formattedPath ? '.' : ''}${String(segment)}`;
+			}, '');
+			return `- ${location ? `${location}: ` : ''}${message}`;
+		})
+		.join('\n');
+
+export const schemaParse = <T extends ZodType>(
+	schema: T,
+	data: string
+): { ok: true; data: z.output<T> } | { ok: false; error: string } => {
+	try {
+		return { ok: true, data: schema.parse(JSON.parse(data)) };
+	} catch (err) {
+		console.error('Schema parse error:', err);
+		if (err instanceof ZodError) {
+			return { ok: false, error: `Invalid data:\n${formatZodError(err)}` };
+		} else if (err instanceof SyntaxError) {
+			return { ok: false, error: 'Invalid JSON format.' };
+		} else {
+			return { ok: false, error: 'Failed to parse data.' };
+		}
+	}
+};

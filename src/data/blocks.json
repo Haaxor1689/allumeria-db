@@ -1514,9 +1514,9 @@
 		"class": "SandSpawner",
 		"material": "dungeon_brick_sand",
 		"textures": [
-			"sand_spawner_top_on",
-			"sand_spawner_side_on",
-			"sand_spawner_top_on"
+			"sand_spawner_top_onoff",
+			"sand_spawner_side_onoff",
+			"sand_spawner_top_onoff"
 		],
 		"blockModel": "sand_spawner",
 		"lightEmission": [7, 1, 5]
@@ -1837,21 +1837,21 @@
 		"class": "DryWall",
 		"material": "soft_ore",
 		"textures": ["drywall"],
-		"blockModel": "model"
+		"blockModel": "sixSided"
 	},
 	{
 		"id": "wallpaperable_wood",
 		"class": "DryWall",
 		"material": "soft_ore",
 		"textures": ["wallpaper_wood"],
-		"blockModel": "model"
+		"blockModel": "sixSided"
 	},
 	{
 		"id": "wallpaperable_stone",
 		"class": "DryWall",
 		"material": "soft_ore",
 		"textures": ["wallpaper_stone"],
-		"blockModel": "model"
+		"blockModel": "sixSided"
 	},
 	{
 		"id": "cotton_candy",

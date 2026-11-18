@@ -3,9 +3,10 @@
 import { useCallback } from 'react';
 
 import { buildBlockGroup } from '#renderer/blockRenderer.ts';
+import type { BuildGroupsOptions } from '#renderer/browser/utils.ts';
 import { type Block } from '#server/types.ts';
 
-import Renderer, { type BuildGroupsOptions } from './Renderer';
+import Renderer from './Renderer';
 
 type Props = { block: Block };
 

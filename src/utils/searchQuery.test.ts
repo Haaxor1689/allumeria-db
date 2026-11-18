@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import blocks from '../data/blocks.json';
-import effects from '../data/effects.json';
-import entities from '../data/entities.json';
-import items from '../data/items.json';
-import translations from '../data/translations.json';
+import blocks from '#data/blocks.json';
+import effects from '#data/effects.json';
+import entities from '#data/entities.json';
+import items from '#data/items.json';
+import translations from '#data/translations.json';
+
 import {
 	getBlockName,
 	getCreatureName,

@@ -6,8 +6,10 @@ import * as THREE from 'three';
 
 import blocks from '#data/blocks.json';
 import entities from '#data/entities.json';
+import { getDefaultTexture } from '#renderer/common/defaultTexture.ts';
+import { blockModelsExt, getModelVariants } from '#utils/blockModel.ts';
 
-import { buildBlockGroup } from './blockRenderer.ts';
+import { buildBlockGroup, buildQuadGroups } from './blockRenderer.ts';
 import { buildEntityGroup } from './entityRenderer.ts';
 import {
 	createNodeThreeRenderer,
@@ -18,7 +20,9 @@ import { createNodeTextureLoader } from './node/textureLoader.ts';
 const createNodeAssetTextureLoader = (textureRootDir: string) => {
 	const cache = new Map<string, Promise<THREE.Texture>>();
 
-	return async (textureRef: string) => {
+	return async (textureRef: string | number) => {
+		if (typeof textureRef === 'number') return getDefaultTexture(textureRef);
+
 		const cached = cache.get(textureRef);
 		if (cached) return await cached;
 
@@ -141,22 +145,29 @@ const renderToFile = async (
 	await writeFile(outputPath, imageBuffer);
 };
 
-type PrerenderBlocksOptions = {
-	textureDir?: string;
-	outputDir?: string;
-	onlyBlockId?: string;
-	width?: number;
-	height?: number;
+const disposeGroup = (group: THREE.Object3D) =>
+	group.traverse(object => {
+		if (object instanceof THREE.Mesh) {
+			object.geometry.dispose();
+			if (Array.isArray(object.material)) {
+				for (const material of object.material) material.dispose();
+			} else {
+				object.material.dispose();
+			}
+		}
+	});
+
+type PreviewRendererOptions = {
+	outputDir: string;
+	width: number;
+	height: number;
 };
 
-export const prerenderBlockPreviews = async ({
-	textureDir = resolve(process.cwd(), 'public/assets/blocks'),
-	outputDir = resolve(process.cwd(), 'public/previews/blocks'),
-	onlyBlockId,
-	width = 96,
-	height = 96
-}: PrerenderBlocksOptions = {}) => {
-	const loadTexture = createNodeTextureLoader(textureDir);
+const createPreviewRenderer = async ({
+	outputDir,
+	width,
+	height
+}: PreviewRendererOptions) => {
 	const halfHeight = 1;
 	const halfWidth = halfHeight * (width / height);
 	const camera = new THREE.OrthographicCamera(
@@ -176,48 +187,92 @@ export const prerenderBlockPreviews = async ({
 	});
 	await mkdir(outputDir, { recursive: true });
 
-	for (const block of [
-		{ id: 'missing', textures: ['missing'] },
-		...blocks
-	].filter(
-		b => !!b.textures?.length && (!onlyBlockId || b.id === onlyBlockId)
-	)) {
-		const groups = await buildBlockGroup(block, loadTexture);
-		for (const [idx, group] of groups.entries()) {
+	return {
+		render: async (group: THREE.Object3D, name: string) => {
 			scene.add(group);
-
 			fitCameraToObject({ camera, object: group, aspect });
-
 			renderer.render(scene, camera);
-
 			await renderToFile(
 				glContext,
 				width,
 				height,
-				resolve(outputDir, `${block.id}${idx ? `_${idx}` : ''}.webp`)
+				resolve(outputDir, `${name}.webp`)
 			);
-
-			console.log(`Rendered block ${block.id}${idx ? `_${idx}` : ''}`);
-
 			scene.remove(group);
-			group.traverse(object => {
-				if (object instanceof THREE.Mesh) {
-					object.geometry.dispose();
-					if (Array.isArray(object.material)) {
-						for (const material of object.material) material.dispose();
-					} else {
-						object.material.dispose();
-					}
-				}
-			});
+			disposeGroup(group);
+		},
+		dispose: () => {
+			try {
+				renderer.dispose();
+			} catch {
+				// headless-gl under Node does not expose browser animation APIs used by dispose
+			}
+		}
+	};
+};
+
+type PrerenderBlocksOptions = {
+	textureDir?: string;
+	outputDir?: string;
+	onlyBlockId?: string;
+	width?: number;
+	height?: number;
+};
+
+export const prerenderBlockPreviews = async ({
+	textureDir = resolve(process.cwd(), 'public/assets/blocks'),
+	outputDir = resolve(process.cwd(), 'public/previews/blocks'),
+	onlyBlockId,
+	width = 96,
+	height = 96
+}: PrerenderBlocksOptions = {}) => {
+	const loadTexture = createNodeTextureLoader(textureDir);
+	const preview = await createPreviewRenderer({ outputDir, width, height });
+
+	for (const block of [{ id: 'missing', textures: [0] }, ...blocks].filter(
+		b => !!b.textures?.length && (!onlyBlockId || b.id === onlyBlockId)
+	)) {
+		const groups = await buildBlockGroup(block, loadTexture);
+		for (const [idx, group] of groups.entries()) {
+			const name = `${block.id}${idx ? `_${idx}` : ''}`;
+			await preview.render(group, name);
+			console.log(`Rendered block ${name}`);
 		}
 	}
 
-	try {
-		renderer.dispose();
-	} catch {
-		// headless-gl under Node does not expose browser animation APIs used by dispose
+	preview.dispose();
+};
+
+type PrerenderBlockModelsOptions = {
+	textureDir?: string;
+	outputDir?: string;
+	width?: number;
+	height?: number;
+};
+
+export const prerenderBlockModelPreviews = async ({
+	textureDir = resolve(process.cwd(), 'public/assets/blocks'),
+	outputDir = resolve(process.cwd(), 'public/previews/models'),
+	width = 96,
+	height = 96
+}: PrerenderBlockModelsOptions = {}) => {
+	const loadTexture = createNodeTextureLoader(textureDir);
+	const preview = await createPreviewRenderer({ outputDir, width, height });
+
+	for (const data of blockModelsExt) {
+		const [variant] = getModelVariants(data);
+		if (!variant?.length) {
+			console.warn(`Skipping model ${data.id}: no quads`);
+			continue;
+		}
+
+		const [group] = await buildQuadGroups([variant], loadTexture);
+		if (!group) continue;
+		await preview.render(group, data.id);
+		console.log(`Rendered model ${data.id}`);
 	}
+
+	preview.dispose();
 };
 
 type PrerenderEntityLikeOptions = {
@@ -237,24 +292,7 @@ export const prerenderModelPreviews = async ({
 }: PrerenderEntityLikeOptions) => {
 	const loadTexture = createNodeAssetTextureLoader(textureDir);
 	const loadModel = createNodeModelLoader(modelDir);
-	const halfHeight = 1;
-	const halfWidth = halfHeight * (width / height);
-	const camera = new THREE.OrthographicCamera(
-		-halfWidth,
-		halfWidth,
-		halfHeight,
-		-halfHeight,
-		0.1,
-		100
-	);
-	const aspect = width / height;
-	const { renderer, glContext } = createNodeThreeRenderer({ width, height });
-	const scene = new THREE.Scene();
-
-	await unlink(outputDir).catch(() => {
-		// ignore if directory does not exist
-	});
-	await mkdir(outputDir, { recursive: true });
+	const preview = await createPreviewRenderer({ outputDir, width, height });
 
 	for (const entry of entities.filter(e => e.category === 'creature')) {
 		if (!entry.model || !entry.texture) {
@@ -271,32 +309,9 @@ export const prerenderModelPreviews = async ({
 			});
 
 			for (const [idx, group] of groups.entries()) {
-				scene.add(group);
-
-				fitCameraToObject({ camera, object: group, aspect });
-
-				renderer.render(scene, camera);
-
-				await renderToFile(
-					glContext,
-					width,
-					height,
-					resolve(outputDir, `${entry.id}${idx ? `_${idx}` : ''}.webp`)
-				);
-
-				console.log(`Rendered entity ${entry.id}${idx ? `_${idx}` : ''}`);
-
-				scene.remove(group);
-				group.traverse(object => {
-					if (object instanceof THREE.Mesh) {
-						object.geometry.dispose();
-						if (Array.isArray(object.material)) {
-							for (const material of object.material) material.dispose();
-						} else {
-							object.material.dispose();
-						}
-					}
-				});
+				const name = `${entry.id}${idx ? `_${idx}` : ''}`;
+				await preview.render(group, name);
+				console.log(`Rendered entity ${name}`);
 			}
 		} catch (err) {
 			console.warn(
@@ -305,9 +320,5 @@ export const prerenderModelPreviews = async ({
 		}
 	}
 
-	try {
-		renderer.dispose();
-	} catch {
-		// headless-gl under Node does not expose browser animation APIs used by dispose
-	}
+	preview.dispose();
 };

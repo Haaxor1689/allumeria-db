@@ -1,23 +1,23 @@
 import * as THREE from 'three';
 
-import blockModels from '#data/block_models.json';
 import { type Block } from '#server/types.ts';
+import {
+	blockModelsExt,
+	getModelQuads,
+	type QuadMesh,
+	type Vec3
+} from '#utils/blockModel.ts';
 
-type Vec3 = [number, number, number];
+const modelQuads = new Map(
+	blockModelsExt.map(model => [model.id, getModelQuads(model)])
+);
 
-type QuadMesh = {
-	vertices: [Vec3, Vec3, Vec3, Vec3];
-	texture: string;
-	uvs?: [number, number, number, number];
-	flag: number;
-};
-
-const createTextureMaterial = (texture: THREE.Texture) =>
+const createTextureMaterial = (texture: THREE.Texture, doubleSided = false) =>
 	new THREE.MeshBasicMaterial({
 		map: texture,
 		transparent: true,
 		alphaTest: 0.01,
-		side: THREE.FrontSide
+		side: doubleSided ? THREE.DoubleSide : THREE.FrontSide
 	});
 
 const createQuadGeometry = (quad: QuadMesh): THREE.BufferGeometry => {
@@ -29,16 +29,12 @@ const createQuadGeometry = (quad: QuadMesh): THREE.BufferGeometry => {
 		...quad.vertices[3]
 	]);
 
-	const shiftUvAxis = (min: number, max: number): [number, number] => {
-		if (min >= 0) return [min, max];
-
-		const shift = Math.ceil(-min);
-		return [min + shift, max + shift];
-	};
-
 	const [rawU0, rawV0, rawU1, rawV1] = quad.uvs ?? [0, 0, 16, 16];
-	const [u0, u1] = shiftUvAxis(rawU0 / 16, rawU1 / 16);
-	const [v0, v1] = shiftUvAxis(rawV0 / 16, rawV1 / 16);
+	// Authored quads measure V down from the texture top, unlike cuboid UVs.
+	const u0 = rawU0 / 16;
+	const v0 = quad.uvOrigin === 'texture' ? 1 - rawV1 / 16 : rawV0 / 16;
+	const u1 = rawU1 / 16;
+	const v1 = quad.uvOrigin === 'texture' ? 1 - rawV0 / 16 : rawV1 / 16;
 
 	// Inset the UVs slightly to avoid texture bleeding
 	const uvInset = 0.005;
@@ -60,20 +56,27 @@ const createQuadGeometry = (quad: QuadMesh): THREE.BufferGeometry => {
 	return geometry;
 };
 
-type BlockRenderData = Pick<Block, 'id' | 'class' | 'blockModel' | 'textures'>;
+type BlockRenderData = Pick<Block, 'id' | 'class' | 'blockModel'> & {
+	textures: (string | number)[];
+};
 
 export const getBlockVariants = ({
 	class: className,
 	blockModel = 'cube',
 	textures
 }: BlockRenderData): QuadMesh[][] => {
-	const meshes = blockModels.find(m => m.id === blockModel)?.meshes ?? [];
+	const meshes = modelQuads.get(blockModel) ?? [];
 
-	const cast = (mesh: (typeof meshes)[number], texture: string): QuadMesh => ({
-		vertices: mesh.vertices as [Vec3, Vec3, Vec3, Vec3],
-		uvs: mesh.uvs as [number, number, number, number] | undefined,
+	const cast = (
+		mesh: (typeof meshes)[number],
+		texture: string | number
+	): QuadMesh => ({
+		vertices: mesh.vertices,
+		uvs: mesh.uvs,
 		texture,
-		flag: mesh.flag ?? 0
+		flag: mesh.flag ?? 0,
+		doubleSided: mesh.doubleSided,
+		uvOrigin: mesh.uvOrigin
 	});
 
 	if (className === 'ToggleLamp' && blockModel === 'cube')
@@ -91,7 +94,7 @@ export const getBlockVariants = ({
 		return meshes.reduce((acc, mesh) => {
 			const idx = mesh.flag ?? 0;
 			acc[idx] ??= [];
-			acc[idx].push(cast(mesh, textures[idx] ?? 'missing'));
+			acc[idx].push(cast(mesh, textures[idx] ?? idx));
 			return acc;
 		}, [] as QuadMesh[][]);
 
@@ -101,7 +104,11 @@ export const getBlockVariants = ({
 				...meshes
 					.filter(m => !m.flag)
 					.map(mesh =>
-						cast(mesh, textures[(mesh.textureIndex ?? 0) * 2 + 1] ?? 'missing')
+						cast(
+							mesh,
+							textures[(mesh.textureIndex ?? 0) * 2 + 1] ??
+								(mesh.textureIndex ?? 0) * 2 + 1
+						)
 					),
 				...meshes
 					.filter(m => !m.flag)
@@ -113,7 +120,8 @@ export const getBlockVariants = ({
 									([x, y, z]) => [x, y + 1, z] as Vec3
 								) as [Vec3, Vec3, Vec3, Vec3]
 							},
-							textures[(mesh.textureIndex ?? 0) * 2] ?? 'missing'
+							textures[(mesh.textureIndex ?? 0) * 2] ??
+								(mesh.textureIndex ?? 0) * 2
 						)
 					)
 			]
@@ -134,14 +142,23 @@ export const getBlockVariants = ({
 						: mesh;
 				return cast(
 					meshData,
-					textures[mesh.textureIndex ?? 0] ?? textures[0] ?? 'missing'
+					textures[mesh.textureIndex ?? 0] ??
+						textures[0] ??
+						mesh.textureIndex ??
+						0
 				);
 			})
 		];
 
 	if (blockModel === 'spike_trap') {
 		const variants = meshes.map(mesh =>
-			cast(mesh, textures[mesh.textureIndex ?? 0] ?? textures[0] ?? 'missing')
+			cast(
+				mesh,
+				textures[mesh.textureIndex ?? 0] ??
+					textures[0] ??
+					mesh.textureIndex ??
+					0
+			)
 		);
 		return [variants, variants.filter(v => v.flag === 0)];
 	}
@@ -150,7 +167,13 @@ export const getBlockVariants = ({
 		const idx = mesh.flag ?? 0;
 		acc[idx] ??= [];
 		acc[idx].push(
-			cast(mesh, textures[mesh.textureIndex ?? 0] ?? textures[0] ?? 'missing')
+			cast(
+				mesh,
+				textures[mesh.textureIndex ?? 0] ??
+					textures[0] ??
+					mesh.textureIndex ??
+					0
+			)
 		);
 		return acc;
 	}, [] as QuadMesh[][]);
@@ -158,36 +181,50 @@ export const getBlockVariants = ({
 
 export const buildBlockGroup = async (
 	block: BlockRenderData,
-	loadTexture: (name: string) => Promise<THREE.Texture>
+	loadTexture: (name: string | number) => Promise<THREE.Texture>
+) => await buildQuadGroups(getBlockVariants(block), loadTexture);
+
+export const buildQuadGroups = async (
+	variants: QuadMesh[][],
+	loadTexture: (name: string | number) => Promise<THREE.Texture>
 ) => {
-	const variants = getBlockVariants(block);
-	const textureCache = new Map<string, THREE.Material>();
+	const textureCache = new Map<string | number, THREE.Texture>();
 	const textureNames = [
 		...new Set(variants.flatMap(variant => variant.map(mesh => mesh.texture)))
 	];
 	const pendingTextures = textureNames.values();
 
-	const loadNextMaterial = async (): Promise<void> => {
+	const loadNextTexture = async (): Promise<void> => {
 		const next = pendingTextures.next();
 		if (next.done) return;
 
-		const texture = await loadTexture(next.value);
-		textureCache.set(next.value, createTextureMaterial(texture));
-		return await loadNextMaterial();
+		textureCache.set(next.value, await loadTexture(next.value));
+		return await loadNextTexture();
 	};
 
 	// Load up to 4 textures concurrently
 	await Promise.all(
-		Array.from({ length: Math.min(4, textureNames.length) }, loadNextMaterial)
+		Array.from({ length: Math.min(4, textureNames.length) }, loadNextTexture)
 	);
+
+	// One material per texture and culling side, shared across variants.
+	const materialCache = new Map<string, THREE.Material>();
+	const getMaterial = ({ texture, doubleSided }: QuadMesh) => {
+		const key = `${texture}:${doubleSided ? 'double' : 'front'}`;
+		let material = materialCache.get(key);
+		if (!material) {
+			material = createTextureMaterial(textureCache.get(texture)!, doubleSided);
+			materialCache.set(key, material);
+		}
+		return material;
+	};
 
 	return variants.map(variant => {
 		const group = new THREE.Group();
 
 		for (const meshDef of variant) {
 			const geometry = createQuadGeometry(meshDef);
-			const material = textureCache.get(meshDef.texture)!;
-			const mesh = new THREE.Mesh(geometry, material);
+			const mesh = new THREE.Mesh(geometry, getMaterial(meshDef));
 			group.add(mesh);
 		}
 

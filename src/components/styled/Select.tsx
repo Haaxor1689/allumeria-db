@@ -7,7 +7,6 @@ import { type ReactNode } from 'react';
 import Chevron from '#components/styled/Chevron.tsx';
 
 type Props<Value> = {
-	label?: string;
 	value?: Value | null;
 	onChange?: (value: Value | null) => void;
 	options: readonly Value[];
@@ -17,7 +16,6 @@ type Props<Value> = {
 };
 
 const Select = <Value,>({
-	label,
 	value,
 	onChange,
 	options,
@@ -40,13 +38,11 @@ const Select = <Value,>({
 		}))}
 	>
 		<SelectPrimitive.Trigger
-			aria-label={label}
 			className={cn(
 				'flex cursor-pointer items-center gap-1 ns-input p-2 text-left select-none hover:ns-input-hover focus:ns-input-active data-popup-open:ns-input-active',
 				className
 			)}
 		>
-			{label && <span className="text-muted">{label}:</span>}
 			<SelectPrimitive.Value
 				className="grow truncate"
 				render={
@@ -66,7 +62,7 @@ const Select = <Value,>({
 				side="bottom"
 				align="start"
 				sideOffset={4}
-				collisionAvoidance={{ side: 'none', align: 'shift' }}
+				collisionAvoidance={{ side: 'flip', align: 'shift' }}
 				className="z-1100 select-none"
 			>
 				<SelectPrimitive.Popup className="w-(--anchor-width) ns-borderless-btn-dark">

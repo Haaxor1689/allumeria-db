@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 
+import { getDefaultTexture } from '#renderer/common/defaultTexture.ts';
+
 type Vec3 = [number, number, number];
 type FaceKey = 'up' | 'down' | 'east' | 'west' | 'south' | 'north';
 
@@ -416,7 +418,9 @@ const createBrowserTextureLoader = () => {
 	const loader = new THREE.TextureLoader();
 	const cache = new Map<string, Promise<THREE.Texture>>();
 
-	return async (textureRef: string) => {
+	return async (textureRef: string | number) => {
+		if (typeof textureRef === 'number') return getDefaultTexture(textureRef);
+
 		const cached = cache.get(textureRef);
 		if (cached) return await cached;
 
@@ -470,15 +474,17 @@ export const buildEntityGroup = async ({
 	loadModel = createBrowserModelLoader()
 }: {
 	model: string | string[];
-	texture: string;
-	loadTexture?: (name: string) => Promise<THREE.Texture>;
+	texture: string | number;
+	loadTexture?: (name: string | number) => Promise<THREE.Texture>;
 	loadModel?: (name: string) => Promise<BbModel>;
 }) => {
 	const textureCache = new Map<string, THREE.Material>();
-	const textureBySlot = new Map<number, string>();
 	const materials: THREE.Material[] = [];
 
-	const resolveMaterial = async (textureRef: string, doubleSided = false) => {
+	const resolveMaterial = async (
+		textureRef: string | number,
+		doubleSided = false
+	) => {
 		const materialCacheKey = `${textureRef}:${doubleSided ? 'double' : 'front'}`;
 		const cached = textureCache.get(materialCacheKey);
 		if (cached) return cached;
@@ -489,25 +495,22 @@ export const buildEntityGroup = async ({
 		return material;
 	};
 
-	const getTextureRefForSlot = (slot: number) => {
-		const cached = textureBySlot.get(slot);
-		if (cached) return cached;
-
-		const resolved = texture;
-		textureBySlot.set(slot, resolved);
-		return resolved;
-	};
-
-	const materialIndexByTexture = new Map<string, number>();
-	const resolveMaterialIndex = (textureSlot: number, doubleSided = false) => {
-		const textureRef = getTextureRefForSlot(textureSlot);
-		const materialKey = `${textureRef}:${doubleSided ? 'double' : 'front'}`;
+	const materialIndexByTexture = new Map<
+		string,
+		{
+			index: number;
+			texture: string | number;
+			doubleSided: boolean;
+		}
+	>();
+	const resolveMaterialIndex = (_textureSlot: number, doubleSided = false) => {
+		const materialKey = `${texture}:${doubleSided ? 'double' : 'front'}`;
 		const existing = materialIndexByTexture.get(materialKey);
-		if (existing !== undefined) return existing;
+		if (existing) return existing.index;
 
 		const index = materials.length;
 		materials.push(new THREE.MeshBasicMaterial());
-		materialIndexByTexture.set(materialKey, index);
+		materialIndexByTexture.set(materialKey, { index, texture, doubleSided });
 		return index;
 	};
 
@@ -567,15 +570,9 @@ export const buildEntityGroup = async ({
 		}
 
 		await Promise.all(
-			Array.from(materialIndexByTexture.entries()).map(
-				async ([materialKey, index]) => {
-					const separator = materialKey.lastIndexOf(':');
-					const textureRef = materialKey.slice(0, separator);
-					const sideVariant = materialKey.slice(separator + 1);
-					const material = await resolveMaterial(
-						textureRef,
-						sideVariant === 'double'
-					);
+			Array.from(materialIndexByTexture.values()).map(
+				async ({ index, texture, doubleSided }) => {
+					const material = await resolveMaterial(texture, doubleSided);
 					materials[index] = material;
 				}
 			)

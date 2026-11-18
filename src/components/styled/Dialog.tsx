@@ -1,6 +1,7 @@
 import { Dialog as Base } from '@base-ui/react/dialog';
+import { HotkeyManager } from '@tanstack/react-hotkeys';
 import cls from 'classnames';
-import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 
 import ScrollArea from './ScrollArea';
 
@@ -59,6 +60,7 @@ const Dialog = ({
 }: Props) => {
 	const ref = useRef<HTMLDivElement>(null);
 	const closeInteractionTypeRef = useRef<InteractionType>('');
+	const hotkeyScope = useId();
 
 	const [open, setOpen] = useState(defaultOpen ?? false);
 
@@ -79,10 +81,17 @@ const Dialog = ({
 	useEffect(() => {
 		if (!open) return;
 
+		const releaseScope = HotkeyManager.getInstance().activateScope(
+			hotkeyScope,
+			{ exclusive: true }
+		);
 		closeInteractionTypeRef.current = '';
 		window.addEventListener('dialog-close', handleClose);
-		return () => window.removeEventListener('dialog-close', handleClose);
-	}, [open]);
+		return () => {
+			window.removeEventListener('dialog-close', handleClose);
+			releaseScope();
+		};
+	}, [open, hotkeyScope]);
 
 	return (
 		<Base.Root open={open} onOpenChange={handleOpenChange}>
@@ -97,7 +106,7 @@ const Dialog = ({
 							closeType !== 'mouse' &&
 							closeInteractionTypeRef.current !== 'mouse'
 						}
-						className="fixed top-1/2 left-1/2 flex max-w-[calc(100vw-64px)] -translate-x-1/2 -translate-y-1/2 transform data-nested-dialog-open:after:haax-backdrop-blur"
+						className="fixed top-[round(50%,1px)] left-[round(50%,1px)] flex max-w-[calc(100vw-64px)] -translate-x-[round(50%,1px)] -translate-y-[round(50%,1px)] transform data-nested-dialog-open:after:haax-backdrop-blur"
 					>
 						<ScrollArea
 							offset={32}

@@ -7,7 +7,7 @@ import {
 	playClickSound,
 	playFocusSound,
 	playHoverSound
-} from '#utils/useSounds.tsx';
+} from '#utils/useSounds.ts';
 
 type Props = ComponentProps<typeof Link>;
 

@@ -1,10 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 
-import {
-	fromDataTagBuffer,
-	toDataTagBuffer
-} from '../src/utils/parseDataTag.ts';
+import { fromDataTagBuffer, toDataTagBuffer } from '#utils/parseDataTag.ts';
 
 const [, , inputFile, outputExtension] = process.argv;
 

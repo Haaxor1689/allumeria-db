@@ -235,6 +235,12 @@
 	--nsbottom-option-entry: 3;
 	--nsleft-option-entry: 3;
 
+	--nssource-hotkey: url('/assets/ui/hotkey.webp');
+	--nstop-hotkey: 1;
+	--nsright-hotkey: 1;
+	--nsbottom-hotkey: 3;
+	--nsleft-hotkey: 1;
+
 	--nssource-slot: url('/assets/ui/slot.webp');
 	--nstop-slot: 3;
 	--nsright-slot: 2;

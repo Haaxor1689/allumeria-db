@@ -82,7 +82,7 @@ const Page = async ({ params }: PageProps<'/npcs/[id]'>) => {
 						<EntityRenderer model={creature.model} texture={creature.texture} />
 					) : (
 						<div className="flex aspect-2/3 w-full items-center ns-slot">
-							<p className="font bold mx-auto w-min text-center text-4xl text-tooltip/50 select-none pixel-shadow">
+							<p className="font bold mx-auto w-min text-center text-4xl text-tooltip/50 pixel-shadow select-none">
 								Preview unavailable
 							</p>
 						</div>

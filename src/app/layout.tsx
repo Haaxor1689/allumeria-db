@@ -9,6 +9,7 @@ import AutoBlur from '#components/AutoBlur.tsx';
 import Footer from '#components/layout/Footer.tsx';
 import MobileNav from '#components/layout/MobileNav.tsx';
 import Navigation from '#components/layout/Navigation.tsx';
+import ShortcutCheatSheet from '#components/layout/ShortcutCheatSheet.tsx';
 import ScrollArea from '#components/styled/ScrollArea.tsx';
 import SoundLink from '#components/styled/SoundLink.tsx';
 import { env } from '#env.js';
@@ -85,10 +86,14 @@ const RootLayout = async ({ children }: LayoutProps<'/'>) => (
 								className="mx-auto w-full max-w-84"
 							/>
 						</SoundLink>
+
 						<MobileNav>
 							<Navigation />
 						</MobileNav>
-						<Navigation className="hidden px-8 lg:flex" />
+
+						<Navigation className="hidden px-8 lg:flex">
+							<ShortcutCheatSheet />
+						</Navigation>
 					</header>
 					<Footer className="hidden px-8 pb-8 lg:block" />
 				</ScrollArea>

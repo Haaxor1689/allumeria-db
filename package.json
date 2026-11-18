@@ -21,8 +21,11 @@
 	"dependencies": {
 		"@base-ui/react": "^1.7.0",
 		"@t3-oss/env-nextjs": "^0.13.11",
+		"@tanstack/react-hotkeys": "^0.27.0",
 		"@tanstack/react-virtual": "^3.14.10",
 		"@vercel/analytics": "^2.0.1",
+		"@xstate/store": "^4.3.0",
+		"@xstate/store-react": "^2.1.0",
 		"classnames": "^2.5.1",
 		"github-slugger": "^2.0.0",
 		"jotai": "^2.20.3",

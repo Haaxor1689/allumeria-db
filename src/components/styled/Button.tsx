@@ -1,15 +1,16 @@
 'use client';
 
 import cn from 'classnames';
-import { type MouseEvent, type ReactNode } from 'react';
+import { type MouseEvent, type ReactNode, type Ref } from 'react';
 
 import {
 	playClickSound,
 	playFocusSound,
 	playHoverSound
-} from '#utils/useSounds.tsx';
+} from '#utils/useSounds.ts';
 
 type Props = {
+	'ref'?: Ref<HTMLButtonElement>;
 	'variant'?:
 		| 'dark'
 		| 'negative'
@@ -18,7 +19,8 @@ type Props = {
 		| 'positive'
 		| 'purple'
 		| 'red'
-		| 'teal';
+		| 'teal'
+		| 'transparent';
 	'size'?: 'icon';
 	'type'?: 'submit';
 	'active'?: boolean;
@@ -30,6 +32,7 @@ type Props = {
 };
 
 const Button = ({
+	ref,
 	variant,
 	size,
 	type,
@@ -41,6 +44,7 @@ const Button = ({
 	children
 }: Props) => (
 	<button
+		ref={ref}
 		type={type ?? 'button'}
 		disabled={disabled}
 		aria-label={ariaLabel}
@@ -66,6 +70,7 @@ const Button = ({
 				'ns-btn-purple': variant === 'purple',
 				'ns-btn-red': variant === 'red',
 				'ns-btn-teal': variant === 'teal',
+				'transparent-btn': variant === 'transparent',
 				'ns-btn-active!': active
 			},
 			className

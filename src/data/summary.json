@@ -1,6 +1,6 @@
 {
-	"generatedAtUtc": "2026-10-31T20:39:57.7989225+00:00",
-	"gameVersion": "0.16.7",
+	"generatedAtUtc": "2026-11-16T22:57:16.6315824+00:00",
+	"gameVersion": "0.17",
 	"itemCount": 589,
 	"catalogueCount": 5,
 	"recipeCount": 247,
@@ -13,7 +13,7 @@
 	"itemTagCount": 19,
 	"blockMaterialCount": 17,
 	"structureCount": 7,
-	"blockModelCount": 65,
+	"blockModelCount": 64,
 	"comfortRequirementCount": 5,
 	"npcDataCount": 4
 }

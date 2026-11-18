@@ -24,6 +24,7 @@ const staticRoutes = [
 	'/npcs',
 	'/data-tag-reader',
 	'/skin-converter',
+	'/block-model-editor',
 	'/mods'
 ];
 

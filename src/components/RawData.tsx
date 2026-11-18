@@ -8,8 +8,11 @@ import Button from '#components/styled/Button.tsx';
 import Chevron from '#components/styled/Chevron.tsx';
 import { DataTagNumber } from '#utils/parseDataTag.ts';
 
+import ScrollArea from './styled/ScrollArea';
+
 type Props = {
 	data: unknown;
+	className?: string;
 };
 
 type JsonPrimitive = string | number | boolean | null;
@@ -359,7 +362,7 @@ const JsonValue = ({
 	return <span className="text-[#d4d4d4]">{String(value)}</span>;
 };
 
-const RawData = ({ data }: Props) => {
+const RawData = ({ data, className }: Props) => {
 	const [collapsedPaths, setCollapsedPaths] = useState<Set<string>>(
 		() => new Set(data ? collectFoldablePaths(data) : [])
 	);
@@ -416,7 +419,10 @@ const RawData = ({ data }: Props) => {
 	};
 
 	return (
-		<div className="group relative ns-slot">
+		<ScrollArea
+			offset={12}
+			containerClassName={cn('group relative ns-slot', className)}
+		>
 			<div className="absolute top-0 right-0 hidden justify-end gap-1 opacity-50 group-hover:flex hover:opacity-100">
 				<Button
 					variant="purple"
@@ -544,7 +550,7 @@ const RawData = ({ data }: Props) => {
 					);
 				})}
 			</div>
-		</div>
+		</ScrollArea>
 	);
 };
 
