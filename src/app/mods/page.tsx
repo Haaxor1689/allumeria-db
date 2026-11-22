@@ -1,9 +1,11 @@
 import { type Metadata } from 'next';
 import Link from 'next/link';
-import { type ReactNode } from 'react';
 
 import ModImageSlideshow from '#app/mods/ModImageSlideshow.tsx';
 import Breadcrumbs from '#components/Breadcrumbs.tsx';
+import ClientPersistCollapsible from '#components/ClientPersistCollapsible.tsx';
+import InstructionsStep from '#components/InstructionsSteps.tsx';
+import InstructionsSteps from '#components/InstructionsSteps.tsx';
 import RelativeTime from '#components/RelativeTime.tsx';
 import SoundLink from '#components/styled/SoundLink.tsx';
 import { getAllMods } from '#server/mods.ts';
@@ -14,8 +16,6 @@ import {
 } from '#utils/mods.ts';
 import { getEntrySocialMetadata } from '#utils/seo.ts';
 
-import InstallSection from './InstallSection.tsx';
-
 const description =
 	'Install the Ignitron mod loader for Allumeria and browse quality of life and content mods with download links, changelogs and documentation.';
 
@@ -25,26 +25,6 @@ export const metadata: Metadata = {
 	...getEntrySocialMetadata('Allumeria Mods', description, '/mods'),
 	alternates: { canonical: '/mods' }
 };
-
-const InstallStep = ({
-	number,
-	title,
-	children
-}: {
-	number: number;
-	title: string;
-	children: ReactNode;
-}) => (
-	<li className="flex gap-5 p-2">
-		<span className="flex size-12 items-center justify-center text-2xl font-bold pixel-shadow">
-			{String(number).padStart(2, '0')}
-		</span>
-		<div className="flex shrink flex-col gap-1">
-			<h3 className="text-lg font-bold pixel-shadow">{title}</h3>
-			<div className="text-base text-white/85">{children}</div>
-		</div>
-	</li>
-);
 
 const Page = async () => {
 	const mods = await getAllMods();
@@ -59,46 +39,77 @@ const Page = async () => {
 				<h1 className="my-2 text-3xl font-bold pixel-shadow md:text-4xl">
 					Allumeria Mods
 				</h1>
-				<InstallSection>
+				<ClientPersistCollapsible
+					name="mod-install-instructions"
+					title={
+						<div className="flex shrink flex-col gap-2">
+							<p className="text-sm font-bold tracking-wider text-aqua uppercase">
+								First time setup
+							</p>
+							<h2 className="text-2xl font-bold pixel-shadow md:text-3xl">
+								How to install mods
+							</h2>
+						</div>
+					}
+					showLabel="Show instructions"
+					hideLabel="Hide instructions"
+				>
 					<p className="text-muted">
 						To install mods, you first need to set up the Ignitron loader.
 						Follow the steps below to get started.
 					</p>
 
-					<ol className="flex max-w-3xl flex-col gap-3">
-						<InstallStep number={1} title="Find your game folder">
-							<p>
-								Open the Allumeria installation directory. On a default Steam
-								install, it&apos;s:
-							</p>
-							<code className="mt-1 block break-all text-aqua">
-								{DefaultModsFolder}
-							</code>
-						</InstallStep>
-						<InstallStep number={2} title="Prepare the mods folder">
-							<p>
-								Inside the game folder, create a folder named{' '}
-								<code className="text-aqua">mods</code> if one doesn&apos;t
-								already exist. This is where the loader and your mods go.
-							</p>
-						</InstallStep>
-						<InstallStep number={3} title="Install the Ignitron loader">
-							<p>
-								Download the loader below, then extract the contents of the zip
-								directly into <code className="text-aqua">mods</code>. You
-								should see <code className="text-aqua">Loader.dll</code> and
-								other files in the folder.
-							</p>
-						</InstallStep>
-						<InstallStep number={4} title="Add mods and launch the game">
-							<p>
-								Download the mods you want from the list below or from other
-								sources and place each mod&apos;s zip file in{' '}
-								<code className="text-aqua">mods</code> without extracting it.
-								Launch Allumeria to load them.
-							</p>
-						</InstallStep>
-					</ol>
+					<InstructionsSteps>
+						{[
+							{
+								title: 'Find your game folder',
+								content: (
+									<>
+										<p>
+											Open the Allumeria installation directory. On a default
+											Steam install, it&apos;s:
+										</p>
+										<code className="mt-1 block break-all text-aqua">
+											{DefaultModsFolder}
+										</code>
+									</>
+								)
+							},
+							{
+								title: 'Prepare the mods folder',
+								content: (
+									<p>
+										Inside the game folder, create a folder named{' '}
+										<code className="text-aqua">mods</code> if one doesn&apos;t
+										already exist. This is where the loader and your mods go.
+									</p>
+								)
+							},
+							{
+								title: 'Install the Ignitron loader',
+								content: (
+									<p>
+										Download the loader below, then extract the contents of the
+										zip directly into <code className="text-aqua">mods</code>.
+										You should see
+										<code className="text-aqua">Loader.dll</code> and other
+										files in the folder.
+									</p>
+								)
+							},
+							{
+								title: 'Add mods and launch the game',
+								content: (
+									<p>
+										Download the mods you want from the list below or from other
+										sources and place each mod&apos;s zip file in{' '}
+										<code className="text-aqua">mods</code> without extracting
+										it. Launch Allumeria to load them.
+									</p>
+								)
+							}
+						]}
+					</InstructionsSteps>
 
 					<div className="flex flex-col items-center gap-2 pt-5 text-center">
 						<SoundLink
@@ -121,7 +132,7 @@ const Page = async () => {
 							</span>
 						</SoundLink>
 					</div>
-				</InstallSection>
+				</ClientPersistCollapsible>
 
 				<section className="flex flex-col gap-4">
 					<h2 className="my-2 text-center text-3xl font-bold pixel-shadow">

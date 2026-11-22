@@ -2,10 +2,10 @@
 
 import cn from 'classnames';
 import { Download, FileUp } from 'lucide-react';
-import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import EntityRenderer from '#components/renderer/EntityRenderer.tsx';
+import AlertMessage from '#components/styled/AlertMessage.tsx';
 import Button from '#components/styled/Button.tsx';
 
 import { convertSkin } from './convertSkin';
@@ -23,10 +23,12 @@ const loadImage = async (url: string) => {
 
 const SkinConverter = () => {
 	const inputRef = useRef<HTMLInputElement>(null);
-	const [source, setSource] = useState<Source | null>(null);
+
+	const [source, setSource] = useState<Source>();
 	const [slim, setSlim] = useState(false);
-	const [scale, setScale] = useState(4);
-	const [error, setError] = useState<string | null>(null);
+	const [scale, setScale] = useState(1);
+
+	const [error, setError] = useState<string>();
 	const [isDragging, setIsDragging] = useState(false);
 
 	const output = useMemo(
@@ -49,7 +51,7 @@ const SkinConverter = () => {
 	}, []);
 
 	const readFile = async (file: File) => {
-		setError(null);
+		setError(undefined);
 		const url = URL.createObjectURL(file);
 		try {
 			const image = await loadImage(url);
@@ -75,21 +77,25 @@ const SkinConverter = () => {
 
 				<div className="flex items-center gap-2">
 					<p className="text-xl font-bold pixel-shadow">Slim arms:</p>
-					<Button onClick={() => setSlim(v => !v)} className="w-19">
+					<Button onClick={() => setSlim(v => !v)}>
 						{slim ? 'Yes' : 'No'}
 					</Button>
 				</div>
 
 				<div className="flex items-center gap-2">
 					<p className="text-xl font-bold pixel-shadow">Resolution:</p>
-					<Button
-						onClick={() => setScale(v => (v === 1 ? 4 : v - 1))}
-						className="w-19"
-					>
-						{64 * scale}
+					<Button onClick={() => setScale(v => (v === 1 ? 4 : v - 1))}>
+						{64 * scale}x{64 * scale}
 					</Button>
 				</div>
 			</div>
+
+			{scale !== 1 && (
+				<AlertMessage>
+					Skin resolutions higher than 64x64 will not display correctly in
+					multiplayer for other players.
+				</AlertMessage>
+			)}
 
 			{error && (
 				<p className="ns-dialog-negative p-3 text-sm font-bold pixel-shadow">
@@ -206,33 +212,6 @@ const SkinConverter = () => {
 					)}
 				</div>
 			</div>
-
-			<ol className="list-inside list-decimal pixel-shadow">
-				<li>
-					Upload a Minecraft skin by clicking or dropping it on the Minecraft
-					texture slot
-				</li>
-				<li>Preview how it looks on the 3D model</li>
-				<li>Download it by clicking on the Allumeria texture slot</li>
-				<li>
-					Place it into{' '}
-					<span className="font-bold break-all text-aqua">
-						%My Documents%/Allumeria/characters/{'{character_name}'}/skin.png
-					</span>
-				</li>
-			</ol>
-
-			<p className="pt-4 text-sm pixel-shadow">
-				Original implementation of the conversion algorithm belongs to the{' '}
-				<Link
-					href="https://github.com/DarBarri/Allumeria-Skin-Converter"
-					target="_blank"
-					className="text-aqua underline hocus:text-white"
-				>
-					DarBarri/Allumeria-Skin-Converter
-				</Link>{' '}
-				project written in Python.
-			</p>
 		</div>
 	);
 };
