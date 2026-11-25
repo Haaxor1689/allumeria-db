@@ -1,5 +1,5 @@
 import 'server-only';
-import { cacheLife } from 'next/cache';
+import { cacheLife, cacheTag } from 'next/cache';
 import { z } from 'zod';
 
 import { Mods, type ModRepository, type ReleaseAsset } from '#utils/mods.ts';
@@ -60,6 +60,7 @@ const getLatestRelease = async ({
 }: Pick<ModRepository, 'owner' | 'repo'>) => {
 	'use cache';
 	cacheLife('hours');
+	cacheTag('mods');
 
 	const release = await fetchCodeberg(`${owner}/${repo}/releases/latest`)
 		.then(async r => ReleaseSchema.parse(await r.json()))
@@ -80,6 +81,7 @@ const getLatestRelease = async ({
 const getRepoData = async ({ owner, repo, url }: ModRepository) => {
 	'use cache';
 	cacheLife('hours');
+	cacheTag('mods');
 
 	const base = `${owner}/${repo}`;
 	const [repoInfo, metadata, readme, release] = await Promise.all([
