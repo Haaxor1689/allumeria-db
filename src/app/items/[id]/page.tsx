@@ -34,6 +34,7 @@ import {
 } from '#utils/helpers.ts';
 import { toDisplayName } from '#utils/index.ts';
 import { getEntrySocialMetadata, getItemDescription } from '#utils/seo.ts';
+import { getSpawnEntities } from '#utils/spawn.ts';
 
 export const generateStaticParams = () =>
 	Array.from(new Set(items.map(item => item.id))).map(id => ({ id }));
@@ -131,10 +132,10 @@ const Page = async ({ params }: PageProps<'/items/[id]'>) => {
 		creatures: creatures.filter(c => lootTableIds.has(c.loot ?? '')),
 		spawns: spawn
 			.map(s =>
-				s.entries
+				getSpawnEntities(s)
 					.map(e =>
-						'loot' in e && lootTableIds.has(e.loot ?? '')
-							? creatures.find(c => c.id === e.monster)
+						e.loot && lootTableIds.has(e.loot)
+							? creatures.find(c => c.id === e.entity)
 							: undefined
 					)
 					.filter(l => l !== undefined)

@@ -20,6 +20,7 @@ import spawn from '#data/spawn.json';
 import { getCreatureIcon } from '#utils/helpers.ts';
 import { toDisplayName } from '#utils/index.ts';
 import { getCreatureDescription, getEntrySocialMetadata } from '#utils/seo.ts';
+import { getSpawnEntities } from '#utils/spawn.ts';
 
 const creatures = entities.filter(e => e.category === 'creature');
 
@@ -53,25 +54,29 @@ const Page = async ({ params }: PageProps<'/creatures/[id]'>) => {
 
 	const name = toDisplayName(creature.id);
 
-	const spawnsOn = spawn
+	const spawnEntries = spawn.map(table => ({
+		id: table.id,
+		entries: getSpawnEntities(table).filter(e => e.entity === creature.id)
+	}));
+
+	const spawnsOn = spawnEntries
 		.flatMap(c => {
-			const entry = c.entries.find(e => e.monster === creature.id);
-			if (!entry) return null;
+			if (!c.entries.length) return null;
 			return blocks.filter(b => b.spawn === c.id);
 		})
 		.filter(v => v !== null);
 
 	const spawnedBy = items.find(i => i.entityType === creature.id);
 
-	const lootOverrides = spawn
+	const lootOverrides = spawnEntries
 		.flatMap(c => {
-			const entry = c.entries.flat().find(e => e.monster === creature.id);
-			if (!entry || !('loot' in entry)) return null;
-			return blocks
-				.filter(b => b.spawn === c.id)
-				.map(b => [entry.loot, b] as const);
+			const lootIds = new Set(
+				c.entries.map(e => e.loot).filter(loot => loot !== undefined)
+			);
+			return [...lootIds].flatMap(loot =>
+				blocks.filter(b => b.spawn === c.id).map(b => [loot, b] as const)
+			);
 		})
-		.filter(v => v !== null)
 		.reduce(
 			(acc, [loot, block]) => {
 				const lootBlocks = acc[loot] ?? [];

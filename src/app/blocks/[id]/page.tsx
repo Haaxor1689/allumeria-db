@@ -2,7 +2,6 @@ import { type Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import Breadcrumbs from '#components/Breadcrumbs.tsx';
-import CreatureSlot from '#components/creature/CreatureSlot.tsx';
 import EffectLink from '#components/effect/EffectLink.tsx';
 import Img from '#components/Img.tsx';
 import CostTooltip from '#components/item/CostTooltip.tsx';
@@ -12,6 +11,7 @@ import RecipeTooltip from '#components/item/RecipeTooltip.tsx';
 import JsonData from '#components/JsonData.tsx';
 import LootTooltip from '#components/LootTooltip.tsx';
 import BlockRender from '#components/renderer/BlockRender.tsx';
+import SpawnTooltip from '#components/SpawnTooltip.tsx';
 import AlertMessage from '#components/styled/AlertMessage.tsx';
 import ScrollArea from '#components/styled/ScrollArea.tsx';
 import TooltipEntry from '#components/TooltipEntry.tsx';
@@ -19,7 +19,6 @@ import blockMaterials from '#data/block_materials.json';
 import blocks from '#data/blocks.json';
 import catalogues from '#data/catalogues.json';
 import effects from '#data/effects.json';
-import entities from '#data/entities.json';
 import items from '#data/items.json';
 import recipes from '#data/recipes.json';
 import spawn from '#data/spawn.json';
@@ -68,14 +67,7 @@ const Page = async ({ params }: PageProps<'/blocks/[id]'>) => {
 		? effects.find(e => e.id === block.standOnEffect)
 		: null;
 
-	const spawnTable = spawn
-		.find(s => s.id === block.spawn)
-		?.entries.map(s => {
-			const monster = entities.find(c => c.id === s.monster);
-			if (!monster) return null;
-			return { ...s, monster };
-		})
-		.filter(v => v !== null);
+	const spawnTable = spawn.find(s => s.id === block.spawn);
 
 	const canContain = structures
 		.flatMap(s =>
@@ -338,27 +330,7 @@ const Page = async ({ params }: PageProps<'/blocks/[id]'>) => {
 						</p>
 
 						<ScrollArea offset={32} contentClassName="flex gap-2">
-							{spawnTable.map(e => (
-								<CreatureSlot
-									key={e.monster.id}
-									creature={e.monster}
-									tooltipExtra={
-										'loot' in e ? (
-											<LootTooltip
-												id={e.loot}
-												variant="red"
-												title={toDisplayName(e.loot)}
-											/>
-										) : (
-											<LootTooltip
-												id={e.monster.loot}
-												variant="red"
-												title="Drops"
-											/>
-										)
-									}
-								/>
-							))}
+							<SpawnTooltip table={spawnTable} />
 						</ScrollArea>
 					</div>
 				)}
