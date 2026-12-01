@@ -1,9 +1,6 @@
 import { type Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import ModInfoCard from '#app/mods/[id]/ModInfoCard.tsx';
-import ReadmeMarkdown from '#app/mods/[id]/ReadmeMarkdown.tsx';
-import ReadmeToc from '#app/mods/[id]/ReadmeToc.tsx';
 import Breadcrumbs from '#components/Breadcrumbs.tsx';
 import JsonLd from '#components/JsonLd.tsx';
 import SoundLink from '#components/styled/SoundLink.tsx';
@@ -12,6 +9,10 @@ import { getAllMods, getMod, getModDescription } from '#server/mods.ts';
 import { Mods, formatFileSize } from '#utils/mods.ts';
 import { getReadmeHeadings } from '#utils/readme.ts';
 import { getEntrySocialMetadata } from '#utils/seo.ts';
+
+import ModInfoCard from './ModInfoCard.tsx';
+import ReadmeMarkdown from './ReadmeMarkdown.tsx';
+import ReadmeToc from './ReadmeToc.tsx';
 
 export const generateStaticParams = () =>
 	Mods.map(({ slug }) => ({ id: slug }));

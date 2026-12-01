@@ -1,10 +1,8 @@
 import { type Metadata } from 'next';
 import Link from 'next/link';
 
-import ModImageSlideshow from '#app/mods/ModImageSlideshow.tsx';
 import Breadcrumbs from '#components/Breadcrumbs.tsx';
 import ClientPersistCollapsible from '#components/ClientPersistCollapsible.tsx';
-import InstructionsStep from '#components/InstructionsSteps.tsx';
 import InstructionsSteps from '#components/InstructionsSteps.tsx';
 import RelativeTime from '#components/RelativeTime.tsx';
 import SoundLink from '#components/styled/SoundLink.tsx';
@@ -15,6 +13,8 @@ import {
 	formatFileSize
 } from '#utils/mods.ts';
 import { getEntrySocialMetadata } from '#utils/seo.ts';
+
+import ModImageSlideshow from './ModImageSlideshow.tsx';
 
 const description =
 	'Install the Ignitron mod loader for Allumeria and browse quality of life and content mods with download links, changelogs and documentation.';
