@@ -50,6 +50,11 @@ const BlockTooltip = ({ block }: { block: Block }) => {
 					Interactible
 				</TooltipEntry>
 			) : null}
+			{block.paintedTextures ? (
+				<TooltipEntry icon="/custom/paintroller.png">
+					Has painted texture
+				</TooltipEntry>
+			) : null}
 			{block.keyItem && (
 				<TooltipEntry icon="/assets/item_tags/112x320.webp">
 					Can be locked

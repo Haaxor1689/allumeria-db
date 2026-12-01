@@ -50,6 +50,11 @@
 		"spawn": "forest_grass",
 		"canBeShaped": true,
 		"textures": ["grass_top", "grass_side", "grass_bottom"],
+		"paintedTextures": [
+			"painted_grass_top",
+			"painted_grass_side",
+			"painted_grass_bottom"
+		],
 		"blockModel": "topBottom",
 		"loot": "dirt",
 		"mapColour": [72, 150, 19]
@@ -122,6 +127,7 @@
 		"material": "plant",
 		"canBeFelled": true,
 		"textures": ["birch_leaves"],
+		"paintedTextures": ["painted_birch_leaves"],
 		"blockModel": "fluffy_leaves",
 		"loot": "birch_leaves",
 		"mapColour": [114, 167, 36]
@@ -437,6 +443,11 @@
 		"spawn": "forest_grass",
 		"canBeShaped": true,
 		"textures": ["lush_grass_top", "lush_grass_side", "lush_grass_bottom"],
+		"paintedTextures": [
+			"painted_grass_top",
+			"painted_grass_side",
+			"painted_grass_bottom"
+		],
 		"blockModel": "topBottom",
 		"loot": "dirt",
 		"mapColour": [32, 130, 2]
@@ -448,6 +459,11 @@
 		"spawn": "forest_grass",
 		"canBeShaped": true,
 		"textures": ["dry_grass_top", "dry_grass_side", "dry_grass_bottom"],
+		"paintedTextures": [
+			"painted_grass_top",
+			"painted_grass_side",
+			"painted_grass_bottom"
+		],
 		"blockModel": "topBottom",
 		"loot": "dirt",
 		"mapColour": [109, 145, 2]
@@ -472,6 +488,11 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["tall_grass_1", "tall_grass_2", "tall_grass_3"],
+		"paintedTextures": [
+			"painted_tall_grass_1",
+			"painted_tall_grass_2",
+			"painted_tall_grass_3"
+		],
 		"blockModel": "small_plant",
 		"loot": "grassTall",
 		"mapColour": [77, 157, 6]
@@ -482,6 +503,11 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["dry_tall_grass_1", "dry_tall_grass_2", "dry_tall_grass_3"],
+		"paintedTextures": [
+			"painted_tall_grass_1",
+			"painted_tall_grass_2",
+			"painted_tall_grass_3"
+		],
 		"blockModel": "small_plant",
 		"loot": "grass_tall_autumn",
 		"mapColour": [99, 139, 6]
@@ -492,6 +518,11 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["lush_tall_grass_1", "lush_tall_grass_2", "lush_tall_grass_3"],
+		"paintedTextures": [
+			"painted_tall_grass_1",
+			"painted_tall_grass_2",
+			"painted_tall_grass_3"
+		],
 		"blockModel": "small_plant",
 		"loot": "grass_tall_lush",
 		"mapColour": [37, 132, 8]
@@ -820,6 +851,7 @@
 		"material": "wood",
 		"canBeShaped": true,
 		"textures": ["birch_planks"],
+		"paintedTextures": ["painted_planks"],
 		"mapColour": [253, 230, 190]
 	},
 	{
@@ -855,6 +887,7 @@
 		"material": "stone",
 		"canBeShaped": true,
 		"textures": ["stone_bricks"],
+		"paintedTextures": ["painted_stone_bricks"],
 		"mapColour": [145, 143, 142]
 	},
 	{
@@ -871,6 +904,7 @@
 		"material": "glass",
 		"canBeShaped": true,
 		"textures": ["framed_glass"],
+		"paintedTextures": ["painted_framed_glass"],
 		"mapColour": [54, 52, 51]
 	},
 	{
@@ -886,6 +920,7 @@
 		"material": "stone",
 		"canBeShaped": true,
 		"textures": ["small_stone_bricks"],
+		"paintedTextures": ["painted_small_stone_bricks"],
 		"mapColour": [143, 142, 141]
 	},
 	{
@@ -907,6 +942,7 @@
 		"material": "stone",
 		"canBeShaped": true,
 		"textures": ["terracotta_tiles"],
+		"paintedTextures": ["painted_terracotta_tiles"],
 		"mapColour": [171, 79, 43]
 	},
 	{
@@ -977,6 +1013,7 @@
 		"material": "stone",
 		"canBeShaped": true,
 		"textures": ["stone_block"],
+		"paintedTextures": ["painted_stone_block"],
 		"mapColour": [142, 140, 139]
 	},
 	{
@@ -984,6 +1021,7 @@
 		"material": "stone",
 		"canBeShaped": true,
 		"textures": ["cobblestone"],
+		"paintedTextures": ["painted_cobblestone"],
 		"mapColour": [124, 121, 120]
 	},
 	{
@@ -1281,6 +1319,11 @@
 		"material": "wood",
 		"interactible": true,
 		"textures": ["chest_top", "chest_front", "chest_side"],
+		"paintedTextures": [
+			"painted_chest_top",
+			"painted_chest_front",
+			"painted_chest_side"
+		],
 		"blockModel": "chest",
 		"decorationScore": 1,
 		"mapColour": [104, 69, 52]
@@ -1452,6 +1495,12 @@
 			"wood_door_tr",
 			"wood_door_br"
 		],
+		"paintedTextures": [
+			"painted_wood_door_tl",
+			"painted_wood_door_bl",
+			"painted_wood_door_tr",
+			"painted_wood_door_br"
+		],
 		"blockModel": "door",
 		"decorationScore": 1,
 		"mapColour": [134, 88, 60],
@@ -1461,6 +1510,7 @@
 		"id": "table",
 		"material": "wood",
 		"textures": ["wood_table_top", "wood_table_side"],
+		"paintedTextures": ["painted_wood_table_top", "painted_wood_table_side"],
 		"blockModel": "table",
 		"decorationScore": 1,
 		"mapColour": [139, 92, 63]
@@ -1470,6 +1520,7 @@
 		"class": "Chair",
 		"material": "wood",
 		"textures": ["wood_chair_top", "wood_chair_side"],
+		"paintedTextures": ["painted_wood_chair_top", "painted_wood_chair_side"],
 		"blockModel": "chair",
 		"decorationScore": 1,
 		"mapColour": [139, 92, 63]
@@ -1479,6 +1530,7 @@
 		"class": "Chair",
 		"material": "wood",
 		"textures": ["wood_table_top", "wood_counter_side"],
+		"paintedTextures": ["painted_wood_chair_top", "painted_wood_counter_side"],
 		"blockModel": "counter",
 		"decorationScore": 1,
 		"mapColour": [139, 92, 63]
@@ -1532,6 +1584,7 @@
 		"class": "Chair",
 		"material": "stone",
 		"textures": ["marble_table_top", "marble_counter_side"],
+		"paintedTextures": ["marble_chair_top", "painted_marble_counter_side"],
 		"blockModel": "counter",
 		"decorationScore": 1,
 		"mapColour": [230, 228, 224]
@@ -1859,6 +1912,7 @@
 		"class": "Wire",
 		"material": "torch",
 		"textures": ["wire_off", "wire_on"],
+		"paintedTextures": ["painted_wire_off", "painted_wire_on"],
 		"blockModel": "wire_base",
 		"mapColour": [0, 12, 47]
 	},
@@ -2027,6 +2081,7 @@
 		"material": "stone",
 		"canBeShaped": true,
 		"textures": ["concrete"],
+		"paintedTextures": ["painted_concrete"],
 		"standOnEffect": "fast_walking",
 		"mapColour": [134, 133, 132]
 	},
@@ -2035,6 +2090,7 @@
 		"material": "stone",
 		"canBeShaped": true,
 		"textures": ["asphalt"],
+		"paintedTextures": ["painted_asphalt"],
 		"standOnEffect": "fast_walking",
 		"mapColour": [39, 38, 37]
 	},
@@ -2092,6 +2148,7 @@
 		"class": "DryWall",
 		"material": "soft_ore",
 		"textures": ["drywall"],
+		"paintedTextures": ["painted_drywall"],
 		"blockModel": "sixSided",
 		"mapColour": [216, 212, 207]
 	},
@@ -2100,6 +2157,7 @@
 		"class": "DryWall",
 		"material": "soft_ore",
 		"textures": ["wallpaper_wood"],
+		"paintedTextures": ["painted_wallpaper_wood"],
 		"blockModel": "sixSided",
 		"mapColour": [92, 54, 30]
 	},
@@ -2108,6 +2166,7 @@
 		"class": "DryWall",
 		"material": "soft_ore",
 		"textures": ["wallpaper_stone"],
+		"paintedTextures": ["painted_wallpaper_stone"],
 		"blockModel": "sixSided",
 		"mapColour": [138, 136, 135]
 	},

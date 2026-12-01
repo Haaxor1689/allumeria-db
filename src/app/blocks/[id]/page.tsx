@@ -129,7 +129,7 @@ const Page = async ({ params }: PageProps<'/blocks/[id]'>) => {
 
 				<div className="flex flex-col gap-4">
 					{block.mapColour ? (
-						<TooltipEntry key="mapColour" icon="/custom/map_pin.png">
+						<TooltipEntry icon="/custom/map_pin.png">
 							Block color on map:{' '}
 							<div
 								className="size-5 border border-white"
@@ -140,34 +140,38 @@ const Page = async ({ params }: PageProps<'/blocks/[id]'>) => {
 						</TooltipEntry>
 					) : null}
 					{block.decorationScore ? (
-						<TooltipEntry
-							key="decoration"
-							icon="/assets/icons/category_decoration.webp"
-						>
+						<TooltipEntry icon="/assets/icons/category_decoration.webp">
 							Decoration: {block.decorationScore}
 						</TooltipEntry>
 					) : null}
 					{block.needsSupport ? (
-						<TooltipEntry
-							key="needsSupport"
-							icon="/assets/item_tags/48x320.webp"
-						>
+						<TooltipEntry icon="/assets/item_tags/48x320.webp">
 							Needs support
 						</TooltipEntry>
 					) : null}
 					{block.harvestLoot ? (
-						<TooltipEntry
-							key="harvestLoot"
-							icon="/assets/icons/category_natural.webp"
-						>
+						<TooltipEntry icon="/assets/icons/category_natural.webp">
 							Harvestable
 						</TooltipEntry>
 					) : block.interactible ? (
-						<TooltipEntry
-							key="interactible"
-							icon="/assets/item_tags/56x320.webp"
-						>
+						<TooltipEntry icon="/assets/item_tags/56x320.webp">
 							Interactible
+						</TooltipEntry>
+					) : null}
+					{block.lightEmission ? (
+						<TooltipEntry icon="/custom/light.webp">
+							Emits light:{' '}
+							<div
+								className="size-5 border border-white"
+								style={{
+									backgroundColor: `rgb(${block.lightEmission.map(v => v * 256).join(',')})`
+								}}
+							/>
+						</TooltipEntry>
+					) : null}
+					{block.paintedTextures ? (
+						<TooltipEntry icon="/custom/paintroller.png">
+							Has painted texture
 						</TooltipEntry>
 					) : null}
 
@@ -179,25 +183,14 @@ const Page = async ({ params }: PageProps<'/blocks/[id]'>) => {
 					{block.spreadsSelf ? (
 						<AlertMessage>Spreads itself to nearby blocks</AlertMessage>
 					) : null}
-					{block.lightEmission ? (
-						<TooltipEntry key="lightEmission" icon="/custom/light.webp">
-							Emits light:{' '}
-							<div
-								className="size-5 border border-white"
-								style={{
-									backgroundColor: `rgb(${block.lightEmission.map(v => v * 256).join(',')})`
-								}}
-							/>
-						</TooltipEntry>
-					) : null}
 					{effect ? (
-						<p key="effect" className="text-muted">
+						<p className="text-muted">
 							You will gain <EffectLink effect={effect} /> effect when standing
 							on {name} block
 						</p>
 					) : null}
 					{block.craftingStation ? (
-						<p key="craftingStation" className="text-muted">
+						<p className="text-muted">
 							Serves as a{' '}
 							{getTranslation(`crafting_station.${block.craftingStation}`)}
 						</p>
