@@ -128,6 +128,17 @@ const Page = async ({ params }: PageProps<'/blocks/[id]'>) => {
 				</h1>
 
 				<div className="flex flex-col gap-4">
+					{block.mapColour ? (
+						<TooltipEntry key="mapColour" icon="/custom/map_pin.png">
+							Block color on map:{' '}
+							<div
+								className="size-5 border border-white"
+								style={{
+									backgroundColor: `rgb(${block.mapColour.join(',')})`
+								}}
+							/>
+						</TooltipEntry>
+					) : null}
 					{block.decorationScore ? (
 						<TooltipEntry
 							key="decoration"
