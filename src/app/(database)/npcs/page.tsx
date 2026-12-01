@@ -1,6 +1,6 @@
 import { type Metadata } from 'next';
 
-import { creatureEntityDescriptions } from '#app/creatures/page.tsx';
+import { creatureEntityDescriptions } from '#app/(database)/creatures/page.tsx';
 import Breadcrumbs from '#components/Breadcrumbs.tsx';
 import QuerySearch from '#components/QuerySearch.tsx';
 import { npcDataExt } from '#utils/helpers.ts';

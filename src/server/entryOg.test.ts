@@ -8,19 +8,19 @@ import sharp from 'sharp';
 
 import BlockImage, {
 	generateStaticParams as blockParams
-} from '#app/blocks/[id]/opengraph-image.tsx';
+} from '#app/(database)/blocks/[id]/opengraph-image.tsx';
 import CreatureImage, {
 	generateStaticParams as creatureParams
-} from '#app/creatures/[id]/opengraph-image.tsx';
+} from '#app/(database)/creatures/[id]/opengraph-image.tsx';
 import EffectImage, {
 	generateStaticParams as effectParams
-} from '#app/effects/[id]/opengraph-image.tsx';
+} from '#app/(database)/effects/[id]/opengraph-image.tsx';
 import ItemImage, {
 	generateStaticParams as itemParams
-} from '#app/items/[id]/opengraph-image.tsx';
+} from '#app/(database)/items/[id]/opengraph-image.tsx';
 import NpcImage, {
 	generateStaticParams as npcParams
-} from '#app/npcs/[id]/opengraph-image.tsx';
+} from '#app/(database)/npcs/[id]/opengraph-image.tsx';
 import blocks from '#data/blocks.json';
 import effects from '#data/effects.json';
 import entities from '#data/entities.json';
