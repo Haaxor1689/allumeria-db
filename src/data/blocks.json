@@ -3,39 +3,45 @@
 		"id": "empty",
 		"material": "stone",
 		"hidden": true,
-		"textures": ["missing"]
+		"textures": ["missing"],
+		"mapColour": [138, 76, 87]
 	},
 	{
 		"id": "unknown",
 		"material": "plant",
 		"hidden": true,
-		"textures": ["deprecated"]
+		"textures": ["deprecated"],
+		"mapColour": [76, 138, 127]
 	},
 	{
 		"id": "worldBorder",
 		"material": "unbreakable",
 		"hidden": true,
-		"textures": ["missing"]
+		"textures": ["missing"],
+		"mapColour": [138, 76, 87]
 	},
 	{
 		"id": "stone",
 		"material": "stone",
 		"spawn": "forest_underground",
 		"canBeShaped": true,
-		"textures": ["stone"]
+		"textures": ["stone"],
+		"mapColour": [138, 136, 135]
 	},
 	{
 		"id": "core",
 		"material": "unbreakable",
 		"hidden": true,
-		"textures": ["core"]
+		"textures": ["core"],
+		"mapColour": [35, 18, 18]
 	},
 	{
 		"id": "dirt",
 		"material": "dirt",
 		"spawn": "forest_underground",
 		"canBeShaped": true,
-		"textures": ["dirt"]
+		"textures": ["dirt"],
+		"mapColour": [106, 69, 42]
 	},
 	{
 		"id": "grass",
@@ -45,14 +51,16 @@
 		"canBeShaped": true,
 		"textures": ["grass_top", "grass_side", "grass_bottom"],
 		"blockModel": "topBottom",
-		"loot": "dirt"
+		"loot": "dirt",
+		"mapColour": [72, 150, 19]
 	},
 	{
 		"id": "sand",
 		"material": "dirt",
 		"spawn": "sand",
 		"canBeShaped": true,
-		"textures": ["sand"]
+		"textures": ["sand"],
+		"mapColour": [253, 227, 157]
 	},
 	{
 		"id": "log",
@@ -60,7 +68,8 @@
 		"material": "trunk",
 		"canBeFelled": true,
 		"textures": ["oak_log_side", "oak_log_top"],
-		"blockModel": "log_dynamic"
+		"blockModel": "log_dynamic",
+		"mapColour": [115, 69, 47]
 	},
 	{
 		"id": "birch_log",
@@ -68,7 +77,8 @@
 		"material": "trunk",
 		"canBeFelled": true,
 		"textures": ["birch_log_side", "birch_log_top"],
-		"blockModel": "log_dynamic"
+		"blockModel": "log_dynamic",
+		"mapColour": [223, 214, 203]
 	},
 	{
 		"id": "maple_log",
@@ -76,7 +86,8 @@
 		"material": "trunk",
 		"canBeFelled": true,
 		"textures": ["maple_log_side", "maple_log_top"],
-		"blockModel": "log_dynamic"
+		"blockModel": "log_dynamic",
+		"mapColour": [107, 82, 76]
 	},
 	{
 		"id": "pine_log",
@@ -84,7 +95,8 @@
 		"material": "trunk",
 		"canBeFelled": true,
 		"textures": ["pine_log_side", "pine_log_top"],
-		"blockModel": "log_dynamic"
+		"blockModel": "log_dynamic",
+		"mapColour": [59, 38, 33]
 	},
 	{
 		"id": "palm_log",
@@ -92,7 +104,8 @@
 		"material": "trunk",
 		"canBeFelled": true,
 		"textures": ["palm_log_side", "palm_log_top"],
-		"blockModel": "log_dynamic"
+		"blockModel": "log_dynamic",
+		"mapColour": [177, 121, 59]
 	},
 	{
 		"id": "sakura_log",
@@ -100,7 +113,8 @@
 		"material": "trunk",
 		"canBeFelled": true,
 		"textures": ["sakura_log_side", "sakura_log_top"],
-		"blockModel": "log_dynamic"
+		"blockModel": "log_dynamic",
+		"mapColour": [119, 107, 105]
 	},
 	{
 		"id": "leaves",
@@ -109,7 +123,8 @@
 		"canBeFelled": true,
 		"textures": ["birch_leaves"],
 		"blockModel": "fluffy_leaves",
-		"loot": "birch_leaves"
+		"loot": "birch_leaves",
+		"mapColour": [114, 167, 36]
 	},
 	{
 		"id": "oak_leaves",
@@ -118,7 +133,8 @@
 		"canBeFelled": true,
 		"textures": ["oak_leaves"],
 		"blockModel": "fluffy_leaves",
-		"loot": "oak_leaves"
+		"loot": "oak_leaves",
+		"mapColour": [64, 127, 24]
 	},
 	{
 		"id": "maple_leaves",
@@ -127,7 +143,8 @@
 		"canBeFelled": true,
 		"textures": ["maple_leaves"],
 		"blockModel": "fluffy_leaves",
-		"loot": "maple_leaves"
+		"loot": "maple_leaves",
+		"mapColour": [220, 55, 26]
 	},
 	{
 		"id": "palm_leaves",
@@ -136,7 +153,8 @@
 		"canBeFelled": true,
 		"textures": ["palm_leaves"],
 		"blockModel": "fluffy_leaves",
-		"loot": "palm_leaves"
+		"loot": "palm_leaves",
+		"mapColour": [86, 137, 30]
 	},
 	{
 		"id": "sakura_leaves",
@@ -144,7 +162,8 @@
 		"material": "plant",
 		"canBeFelled": true,
 		"textures": ["sakura_leaves"],
-		"blockModel": "fluffy_leaves"
+		"blockModel": "fluffy_leaves",
+		"mapColour": [247, 187, 190]
 	},
 	{
 		"id": "underground_bush",
@@ -152,7 +171,8 @@
 		"material": "plant",
 		"canBeFelled": true,
 		"textures": ["undergrowth_leaves"],
-		"blockModel": "fluffy_leaves"
+		"blockModel": "fluffy_leaves",
+		"mapColour": [40, 104, 0]
 	},
 	{
 		"id": "pine_leaves",
@@ -161,13 +181,15 @@
 		"canBeFelled": true,
 		"textures": ["pine_leaves"],
 		"blockModel": "pine_leaves",
-		"loot": "pine_leaves"
+		"loot": "pine_leaves",
+		"mapColour": [72, 110, 85]
 	},
 	{
 		"id": "clay",
 		"material": "dirt",
 		"spawn": "forest_underground",
-		"textures": ["clay"]
+		"textures": ["clay"],
+		"mapColour": [128, 84, 78]
 	},
 	{
 		"id": "flint",
@@ -175,27 +197,31 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["flint"],
-		"blockModel": "pebble"
+		"blockModel": "pebble",
+		"mapColour": [70, 67, 68]
 	},
 	{
 		"id": "packed_dirt",
 		"material": "dirt",
 		"spawn": "forest_underground",
 		"canBeShaped": true,
-		"textures": ["packed_dirt"]
+		"textures": ["packed_dirt"],
+		"mapColour": [110, 72, 45]
 	},
 	{
 		"id": "undergrowth_rock",
 		"material": "undergrowth_rock",
 		"spawn": "undergrowth",
 		"canBeShaped": true,
-		"textures": ["undergrowth_rock"]
+		"textures": ["undergrowth_rock"],
+		"mapColour": [94, 99, 92]
 	},
 	{
 		"id": "gravel",
 		"material": "dirt",
 		"canBeShaped": true,
-		"textures": ["gravel"]
+		"textures": ["gravel"],
+		"mapColour": [145, 133, 125]
 	},
 	{
 		"id": "snow",
@@ -203,26 +229,30 @@
 		"material": "dirt",
 		"spawn": "snow_surface",
 		"canBeShaped": true,
-		"textures": ["snow"]
+		"textures": ["snow"],
+		"mapColour": [251, 254, 254]
 	},
 	{
 		"id": "ice",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["ice"]
+		"textures": ["ice"],
+		"mapColour": [163, 216, 255]
 	},
 	{
 		"id": "frozen_stone",
 		"material": "stone",
 		"spawn": "snow_underground",
 		"canBeShaped": true,
-		"textures": ["frozen_stone"]
+		"textures": ["frozen_stone"],
+		"mapColour": [135, 154, 170]
 	},
 	{
 		"id": "permafrost",
 		"material": "stone",
 		"textures": ["permafrost"],
-		"standOnEffect": "freezing"
+		"standOnEffect": "freezing",
+		"mapColour": [76, 184, 252]
 	},
 	{
 		"id": "yellow_snow",
@@ -230,7 +260,8 @@
 		"material": "dirt",
 		"spawn": "snow_surface",
 		"canBeShaped": true,
-		"textures": ["yellow_snow"]
+		"textures": ["yellow_snow"],
+		"mapColour": [251, 246, 201]
 	},
 	{
 		"id": "thermal_vent",
@@ -238,6 +269,7 @@
 		"material": "stone",
 		"textures": ["thermal_vent"],
 		"standOnEffect": "fire",
+		"mapColour": [135, 154, 170],
 		"lightEmission": [6, 1, 0]
 	},
 	{
@@ -247,14 +279,16 @@
 		"needsSupport": true,
 		"textures": ["snowy_tall_grass"],
 		"blockModel": "small_plant",
-		"loot": "grass_tall_snowy"
+		"loot": "grass_tall_snowy",
+		"mapColour": [238, 246, 249]
 	},
 	{
 		"id": "sandstone",
 		"material": "stone",
 		"spawn": "desert_underground",
 		"canBeShaped": true,
-		"textures": ["sandstone"]
+		"textures": ["sandstone"],
+		"mapColour": [252, 203, 104]
 	},
 	{
 		"id": "grass_tall_dry",
@@ -263,7 +297,8 @@
 		"needsSupport": true,
 		"textures": ["desert_grass"],
 		"blockModel": "small_plant",
-		"loot": "grass_tall_dry"
+		"loot": "grass_tall_dry",
+		"mapColour": [247, 212, 133]
 	},
 	{
 		"id": "dead_bush",
@@ -272,7 +307,8 @@
 		"needsSupport": true,
 		"textures": ["dead_bush"],
 		"blockModel": "small_plant",
-		"loot": "dead_bush"
+		"loot": "dead_bush",
+		"mapColour": [181, 144, 91]
 	},
 	{
 		"id": "desert_bush",
@@ -280,7 +316,8 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["desert_bush"],
-		"blockModel": "small_plant"
+		"blockModel": "small_plant",
+		"mapColour": [152, 149, 62]
 	},
 	{
 		"id": "agave",
@@ -289,7 +326,8 @@
 		"needsSupport": true,
 		"textures": ["agave"],
 		"blockModel": "small_plant",
-		"loot": "agave"
+		"loot": "agave",
+		"mapColour": [132, 154, 47]
 	},
 	{
 		"id": "cactus_flower",
@@ -298,7 +336,8 @@
 		"canBeFelled": true,
 		"needsSupport": true,
 		"textures": ["cactus_flower"],
-		"blockModel": "small_plant"
+		"blockModel": "small_plant",
+		"mapColour": [211, 114, 130]
 	},
 	{
 		"id": "cactus_small",
@@ -306,7 +345,8 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["small_cactus"],
-		"blockModel": "small_plant"
+		"blockModel": "small_plant",
+		"mapColour": [68, 108, 49]
 	},
 	{
 		"id": "cactus",
@@ -314,19 +354,22 @@
 		"material": "wood",
 		"canBeFelled": true,
 		"textures": ["cactus", "cactus_top"],
-		"blockModel": "log_dynamic"
+		"blockModel": "log_dynamic",
+		"mapColour": [87, 142, 58]
 	},
 	{
 		"id": "bone_block",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["bone_block"]
+		"textures": ["bone_block"],
+		"mapColour": [237, 229, 213]
 	},
 	{
 		"id": "quicksand",
 		"class": "Quicksand",
 		"material": "dirt",
-		"textures": ["quicksand"]
+		"textures": ["quicksand"],
+		"mapColour": [252, 209, 137]
 	},
 	{
 		"id": "sandstone_grass",
@@ -339,6 +382,7 @@
 			"sandstone_grass_bottom"
 		],
 		"blockModel": "topBottom",
+		"mapColour": [109, 70, 193],
 		"lightEmission": [6, 5, 0]
 	},
 	{
@@ -347,7 +391,8 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["maple_sapling"],
-		"blockModel": "small_plant"
+		"blockModel": "small_plant",
+		"mapColour": [197, 72, 65]
 	},
 	{
 		"id": "oak_sapling",
@@ -355,7 +400,8 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["oak_sapling"],
-		"blockModel": "small_plant"
+		"blockModel": "small_plant",
+		"mapColour": [103, 148, 52]
 	},
 	{
 		"id": "birch_sapling",
@@ -363,7 +409,8 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["birch_sapling"],
-		"blockModel": "small_plant"
+		"blockModel": "small_plant",
+		"mapColour": [144, 159, 65]
 	},
 	{
 		"id": "pine_sapling",
@@ -371,7 +418,8 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["pine_sapling"],
-		"blockModel": "small_plant"
+		"blockModel": "small_plant",
+		"mapColour": [50, 90, 60]
 	},
 	{
 		"id": "palm_sapling",
@@ -379,7 +427,8 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["palm_sapling"],
-		"blockModel": "small_plant"
+		"blockModel": "small_plant",
+		"mapColour": [119, 123, 43]
 	},
 	{
 		"id": "lush_grass",
@@ -389,7 +438,8 @@
 		"canBeShaped": true,
 		"textures": ["lush_grass_top", "lush_grass_side", "lush_grass_bottom"],
 		"blockModel": "topBottom",
-		"loot": "dirt"
+		"loot": "dirt",
+		"mapColour": [32, 130, 2]
 	},
 	{
 		"id": "dry_grass",
@@ -399,19 +449,22 @@
 		"canBeShaped": true,
 		"textures": ["dry_grass_top", "dry_grass_side", "dry_grass_bottom"],
 		"blockModel": "topBottom",
-		"loot": "dirt"
+		"loot": "dirt",
+		"mapColour": [109, 145, 2]
 	},
 	{
 		"id": "lava",
 		"material": "stone",
 		"hidden": true,
-		"textures": ["deprecated"]
+		"textures": ["deprecated"],
+		"mapColour": [76, 138, 127]
 	},
 	{
 		"id": "water",
 		"material": "stone",
 		"hidden": true,
-		"textures": ["deprecated"]
+		"textures": ["deprecated"],
+		"mapColour": [76, 138, 127]
 	},
 	{
 		"id": "grass_tall",
@@ -420,7 +473,8 @@
 		"needsSupport": true,
 		"textures": ["tall_grass_1", "tall_grass_2", "tall_grass_3"],
 		"blockModel": "small_plant",
-		"loot": "grassTall"
+		"loot": "grassTall",
+		"mapColour": [77, 157, 6]
 	},
 	{
 		"id": "grass_tall_autumn",
@@ -429,7 +483,8 @@
 		"needsSupport": true,
 		"textures": ["dry_tall_grass_1", "dry_tall_grass_2", "dry_tall_grass_3"],
 		"blockModel": "small_plant",
-		"loot": "grass_tall_autumn"
+		"loot": "grass_tall_autumn",
+		"mapColour": [99, 139, 6]
 	},
 	{
 		"id": "grass_tall_lush",
@@ -438,7 +493,8 @@
 		"needsSupport": true,
 		"textures": ["lush_tall_grass_1", "lush_tall_grass_2", "lush_tall_grass_3"],
 		"blockModel": "small_plant",
-		"loot": "grass_tall_lush"
+		"loot": "grass_tall_lush",
+		"mapColour": [37, 132, 8]
 	},
 	{
 		"id": "glowing_mushroom",
@@ -448,6 +504,7 @@
 		"needsSupport": true,
 		"textures": ["glowing_mushroom"],
 		"blockModel": "small_plant",
+		"mapColour": [90, 78, 137],
 		"lightEmission": [4, 0, 8],
 		"item": "glowing_mushroom_item"
 	},
@@ -458,6 +515,7 @@
 		"needsSupport": true,
 		"textures": ["glow_worms"],
 		"blockModel": "hanging_plant",
+		"mapColour": [43, 102, 170],
 		"lightEmission": [0, 1, 3]
 	},
 	{
@@ -466,7 +524,8 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["hanging_vines"],
-		"blockModel": "hanging_plant"
+		"blockModel": "hanging_plant",
+		"mapColour": [54, 117, 20]
 	},
 	{
 		"id": "hanging_flowers",
@@ -474,7 +533,8 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["hanging_flowers"],
-		"blockModel": "hanging_plant"
+		"blockModel": "hanging_plant",
+		"mapColour": [100, 134, 41]
 	},
 	{
 		"id": "red_mushroom",
@@ -484,6 +544,7 @@
 		"needsSupport": true,
 		"textures": ["red_mushroom"],
 		"blockModel": "small_plant",
+		"mapColour": [205, 86, 93],
 		"item": "red_mushroom_item"
 	},
 	{
@@ -492,7 +553,8 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["rose"],
-		"blockModel": "small_plant"
+		"blockModel": "small_plant",
+		"mapColour": [199, 56, 37]
 	},
 	{
 		"id": "myosotis",
@@ -501,6 +563,7 @@
 		"needsSupport": true,
 		"textures": ["myosotis"],
 		"blockModel": "small_plant",
+		"mapColour": [102, 188, 175],
 		"lightEmission": [0, 3, 7]
 	},
 	{
@@ -509,7 +572,8 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["dandelion"],
-		"blockModel": "small_plant"
+		"blockModel": "small_plant",
+		"mapColour": [186, 206, 152]
 	},
 	{
 		"id": "heart_beet_block",
@@ -519,6 +583,7 @@
 		"needsSupport": true,
 		"textures": ["heart_beet"],
 		"blockModel": "small_plant",
+		"mapColour": [85, 92, 62],
 		"lightEmission": [8, 0, 3],
 		"item": "heart_beet"
 	},
@@ -530,6 +595,7 @@
 		"needsSupport": true,
 		"textures": ["mana_crystal"],
 		"blockModel": "small_plant",
+		"mapColour": [59, 153, 197],
 		"lightEmission": [0, 4, 12]
 	},
 	{
@@ -539,6 +605,7 @@
 		"needsSupport": true,
 		"textures": ["forest_flower"],
 		"blockModel": "small_plant",
+		"mapColour": [93, 143, 51],
 		"lightEmission": [0, 6, 2]
 	},
 	{
@@ -547,7 +614,8 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["seaweed"],
-		"blockModel": "small_plant"
+		"blockModel": "small_plant",
+		"mapColour": [43, 138, 9]
 	},
 	{
 		"id": "pebbles",
@@ -555,7 +623,8 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["pebbles"],
-		"blockModel": "flat"
+		"blockModel": "flat",
+		"mapColour": [159, 157, 155]
 	},
 	{
 		"id": "frost_algae",
@@ -564,6 +633,7 @@
 		"needsSupport": true,
 		"textures": ["frost_algae"],
 		"blockModel": "flat",
+		"mapColour": [89, 206, 234],
 		"lightEmission": [1, 3, 6]
 	},
 	{
@@ -573,6 +643,7 @@
 		"needsSupport": true,
 		"textures": ["forest_algae"],
 		"blockModel": "flat",
+		"mapColour": [153, 211, 49],
 		"lightEmission": [1, 6, 2]
 	},
 	{
@@ -581,7 +652,8 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["lava_lily_1", "lava_lily_2", "lava_lily_3"],
-		"blockModel": "flat"
+		"blockModel": "flat",
+		"mapColour": [91, 14, 8]
 	},
 	{
 		"id": "lilypad",
@@ -589,7 +661,8 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["lilypad_1", "lilypad_2", "lilypad_3"],
-		"blockModel": "flat"
+		"blockModel": "flat",
+		"mapColour": [0, 94, 0]
 	},
 	{
 		"id": "ice_cap",
@@ -598,6 +671,7 @@
 		"needsSupport": true,
 		"textures": ["ice_cap"],
 		"blockModel": "small_plant",
+		"mapColour": [193, 247, 251],
 		"lightEmission": [0, 3, 7]
 	},
 	{
@@ -607,6 +681,7 @@
 		"needsSupport": true,
 		"textures": ["orange_fungi"],
 		"blockModel": "small_plant",
+		"mapColour": [234, 160, 54],
 		"lightEmission": [5, 3, 0]
 	},
 	{
@@ -616,6 +691,7 @@
 		"needsSupport": true,
 		"textures": ["evil_flower"],
 		"blockModel": "small_plant",
+		"mapColour": [70, 30, 20],
 		"lightEmission": [5, 0, 0]
 	},
 	{
@@ -624,7 +700,8 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["gold_flower"],
-		"blockModel": "small_plant"
+		"blockModel": "small_plant",
+		"mapColour": [205, 189, 84]
 	},
 	{
 		"id": "arctic_crocus",
@@ -632,7 +709,8 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["arctic_crocus"],
-		"blockModel": "small_plant"
+		"blockModel": "small_plant",
+		"mapColour": [125, 132, 176]
 	},
 	{
 		"id": "desert_flower",
@@ -640,7 +718,8 @@
 		"material": "plant",
 		"needsSupport": true,
 		"textures": ["desert_flower"],
-		"blockModel": "small_plant"
+		"blockModel": "small_plant",
+		"mapColour": [195, 94, 31]
 	},
 	{
 		"id": "cotton_plant",
@@ -649,7 +728,8 @@
 		"interactible": true,
 		"needsSupport": true,
 		"textures": ["cotton_plant", "cotton_plant_grown"],
-		"blockModel": "small_plant"
+		"blockModel": "small_plant",
+		"mapColour": [83, 146, 32]
 	},
 	{
 		"id": "blueberry_bush",
@@ -658,229 +738,296 @@
 		"interactible": true,
 		"needsSupport": true,
 		"textures": ["blueberry_bush", "blueberry_bush_grown"],
-		"blockModel": "small_plant"
+		"blockModel": "small_plant",
+		"mapColour": [42, 90, 18]
 	},
-	{ "id": "copper_ore", "material": "soft_ore", "textures": ["copper_ore"] },
-	{ "id": "iron_ore", "material": "soft_ore", "textures": ["iron_ore"] },
-	{ "id": "coal_ore", "material": "soft_ore", "textures": ["coal_ore"] },
-	{ "id": "silver_ore", "material": "hard_ore", "textures": ["silver_ore"] },
-	{ "id": "gold_ore", "material": "hard_ore", "textures": ["gold_ore"] },
+	{
+		"id": "copper_ore",
+		"material": "soft_ore",
+		"textures": ["copper_ore"],
+		"mapColour": [165, 110, 82]
+	},
+	{
+		"id": "iron_ore",
+		"material": "soft_ore",
+		"textures": ["iron_ore"],
+		"mapColour": [150, 136, 129]
+	},
+	{
+		"id": "coal_ore",
+		"material": "soft_ore",
+		"textures": ["coal_ore"],
+		"mapColour": [42, 37, 39]
+	},
+	{
+		"id": "silver_ore",
+		"material": "hard_ore",
+		"textures": ["silver_ore"],
+		"mapColour": [148, 157, 169]
+	},
+	{
+		"id": "gold_ore",
+		"material": "hard_ore",
+		"textures": ["gold_ore"],
+		"mapColour": [193, 156, 88]
+	},
 	{
 		"id": "cobalt_ore",
 		"material": "dungeon_brick_forest",
-		"textures": ["cobalt_ore"]
+		"textures": ["cobalt_ore"],
+		"mapColour": [99, 138, 175]
 	},
 	{
 		"id": "palladium_ore",
 		"material": "dungeon_brick_snow",
-		"textures": ["palladium_ore"]
+		"textures": ["palladium_ore"],
+		"mapColour": [240, 163, 96]
 	},
 	{
 		"id": "allumerium_ore",
 		"material": "hard_ore",
 		"textures": ["allumerium_ore"],
+		"mapColour": [35, 71, 81],
 		"lightEmission": [0, 2, 7]
 	},
 	{
 		"id": "amethyst_ore",
 		"material": "hard_ore",
-		"textures": ["amethyst_ore"]
+		"textures": ["amethyst_ore"],
+		"mapColour": [126, 122, 133]
 	},
 	{
 		"id": "sapphire_ore",
 		"material": "hard_ore",
-		"textures": ["sapphire_ore"]
+		"textures": ["sapphire_ore"],
+		"mapColour": [118, 140, 162]
 	},
-	{ "id": "diamond_ore", "material": "hard_ore", "textures": ["diamond_ore"] },
+	{
+		"id": "diamond_ore",
+		"material": "hard_ore",
+		"textures": ["diamond_ore"],
+		"mapColour": [100, 104, 103]
+	},
 	{
 		"id": "planks",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["oak_planks"]
+		"textures": ["oak_planks"],
+		"mapColour": [201, 151, 105]
 	},
 	{
 		"id": "birch_planks",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["birch_planks"]
+		"textures": ["birch_planks"],
+		"mapColour": [253, 230, 190]
 	},
 	{
 		"id": "maple_planks",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["maple_planks"]
+		"textures": ["maple_planks"],
+		"mapColour": [150, 101, 70]
 	},
 	{
 		"id": "pine_planks",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["pine_planks"]
+		"textures": ["pine_planks"],
+		"mapColour": [94, 55, 31]
 	},
 	{
 		"id": "palm_planks",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["palm_planks"]
+		"textures": ["palm_planks"],
+		"mapColour": [214, 152, 77]
 	},
 	{
 		"id": "sakura_planks",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["sakura_planks"]
+		"textures": ["sakura_planks"],
+		"mapColour": [242, 210, 190]
 	},
 	{
 		"id": "stone_brick",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["stone_bricks"]
+		"textures": ["stone_bricks"],
+		"mapColour": [145, 143, 142]
 	},
 	{
 		"id": "glass",
 		"class": "Glass",
 		"material": "glass",
 		"canBeShaped": true,
-		"textures": ["glass"]
+		"textures": ["glass"],
+		"mapColour": [246, 247, 252]
 	},
 	{
 		"id": "framed_glass",
 		"class": "Glass",
 		"material": "glass",
 		"canBeShaped": true,
-		"textures": ["framed_glass"]
+		"textures": ["framed_glass"],
+		"mapColour": [54, 52, 51]
 	},
 	{
 		"id": "bubble_glass",
 		"class": "Glass",
 		"material": "glass",
 		"canBeShaped": true,
-		"textures": ["bubble_glass"]
+		"textures": ["bubble_glass"],
+		"mapColour": [218, 240, 242]
 	},
 	{
 		"id": "stone_brick_small",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["small_stone_bricks"]
+		"textures": ["small_stone_bricks"],
+		"mapColour": [143, 142, 141]
 	},
 	{
 		"id": "clay_brick_small",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["bricks"]
+		"textures": ["bricks"],
+		"mapColour": [164, 101, 84]
 	},
 	{
 		"id": "red_brick",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["red_bricks"]
+		"textures": ["red_bricks"],
+		"mapColour": [164, 65, 38]
 	},
 	{
 		"id": "terracotta_tiles",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["terracotta_tiles"]
+		"textures": ["terracotta_tiles"],
+		"mapColour": [171, 79, 43]
 	},
 	{
 		"id": "copper_plated_stone",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["copper_plated_stone"]
+		"textures": ["copper_plated_stone"],
+		"mapColour": [231, 110, 50]
 	},
 	{
 		"id": "iron_plated_stone",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["iron_plated_stone"]
+		"textures": ["iron_plated_stone"],
+		"mapColour": [237, 220, 204]
 	},
 	{
 		"id": "silver_plated_stone",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["silver_plated_stone"]
+		"textures": ["silver_plated_stone"],
+		"mapColour": [181, 195, 205]
 	},
 	{
 		"id": "gold_plated_stone",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["gold_plated_stone"]
+		"textures": ["gold_plated_stone"],
+		"mapColour": [247, 193, 76]
 	},
 	{
 		"id": "cobalt_plated_stone",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["cobalt_plated_stone"]
+		"textures": ["cobalt_plated_stone"],
+		"mapColour": [56, 149, 202]
 	},
 	{
 		"id": "palladium_plated_stone",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["palladium_plated_stone"]
+		"textures": ["palladium_plated_stone"],
+		"mapColour": [173, 34, 88]
 	},
 	{
 		"id": "sandstone_brick",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["sandstone_brick"]
+		"textures": ["sandstone_brick"],
+		"mapColour": [254, 216, 119]
 	},
 	{
 		"id": "sandstone_brick_small",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["sandstone_brick_small"]
+		"textures": ["sandstone_brick_small"],
+		"mapColour": [254, 215, 118]
 	},
 	{
 		"id": "snow_brick",
 		"material": "dirt",
 		"canBeShaped": true,
-		"textures": ["snow_bricks"]
+		"textures": ["snow_bricks"],
+		"mapColour": [239, 249, 253]
 	},
 	{
 		"id": "stone_block",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["stone_block"]
+		"textures": ["stone_block"],
+		"mapColour": [142, 140, 139]
 	},
 	{
 		"id": "cobblestone",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["cobblestone"]
+		"textures": ["cobblestone"],
+		"mapColour": [124, 121, 120]
 	},
 	{
 		"id": "grassy_stone",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["grassy_stone"]
+		"textures": ["grassy_stone"],
+		"mapColour": [110, 135, 90]
 	},
 	{
 		"id": "maple_bookshelf",
 		"material": "wood",
 		"canBeShaped": true,
 		"textures": ["maple_planks", "maple_bookshelf", "maple_planks"],
-		"blockModel": "topBottom"
+		"blockModel": "topBottom",
+		"mapColour": [150, 101, 70]
 	},
 	{
 		"id": "marble_stone",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["marble_stone"]
+		"textures": ["marble_stone"],
+		"mapColour": [225, 223, 219]
 	},
 	{
 		"id": "marble_block",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["marble_block"]
+		"textures": ["marble_block"],
+		"mapColour": [230, 228, 224]
 	},
 	{
 		"id": "marble_tiles",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["marble_tiles"]
+		"textures": ["marble_tiles"],
+		"mapColour": [234, 232, 229]
 	},
 	{
 		"id": "oak_hedge",
 		"material": "plant",
 		"canBeShaped": true,
-		"textures": ["oak_hedge"]
+		"textures": ["oak_hedge"],
+		"mapColour": [44, 105, 17]
 	},
 	{
 		"id": "workbench",
@@ -889,7 +1036,8 @@
 		"interactible": true,
 		"textures": ["workbench_top", "workbench_side", "oak_planks"],
 		"craftingStation": "work_bench",
-		"blockModel": "topBottom"
+		"blockModel": "topBottom",
+		"mapColour": [86, 166, 205]
 	},
 	{
 		"id": "potion_station",
@@ -902,14 +1050,16 @@
 			"potion_station_bottom"
 		],
 		"craftingStation": "potions",
-		"blockModel": "topBottom"
+		"blockModel": "topBottom",
+		"mapColour": [157, 46, 52]
 	},
 	{
 		"id": "alpha_shop",
 		"material": "wood",
 		"catalogue": "shop_alpha",
 		"textures": ["alpha_shop_top", "alpha_shop_side", "alpha_shop_bottom"],
-		"blockModel": "topBottom"
+		"blockModel": "topBottom",
+		"mapColour": [125, 51, 138]
 	},
 	{
 		"id": "decoration_station",
@@ -922,7 +1072,8 @@
 			"decoration_station_bottom"
 		],
 		"craftingStation": "decorations",
-		"blockModel": "topBottom"
+		"blockModel": "topBottom",
+		"mapColour": [170, 97, 44]
 	},
 	{
 		"id": "furnace",
@@ -932,6 +1083,7 @@
 		"textures": ["furnace_top", "furnace_side", "furnace_top"],
 		"craftingStation": "furnace",
 		"blockModel": "topBottom",
+		"mapColour": [156, 126, 101],
 		"lightEmission": [8, 3, 0]
 	},
 	{
@@ -940,6 +1092,7 @@
 		"canBeShaped": true,
 		"textures": ["lamp_white_both"],
 		"decorationScore": 1,
+		"mapColour": [246, 246, 246],
 		"lightEmission": [15, 15, 15]
 	},
 	{
@@ -948,6 +1101,7 @@
 		"canBeShaped": true,
 		"textures": ["lamp_red_both"],
 		"decorationScore": 1,
+		"mapColour": [250, 181, 164],
 		"lightEmission": [15, 0, 0]
 	},
 	{
@@ -956,6 +1110,7 @@
 		"canBeShaped": true,
 		"textures": ["lamp_green_both"],
 		"decorationScore": 1,
+		"mapColour": [205, 237, 155],
 		"lightEmission": [0, 15, 0]
 	},
 	{
@@ -964,6 +1119,7 @@
 		"canBeShaped": true,
 		"textures": ["lamp_blue_both"],
 		"decorationScore": 1,
+		"mapColour": [157, 206, 240],
 		"lightEmission": [0, 0, 15]
 	},
 	{
@@ -972,6 +1128,7 @@
 		"canBeShaped": true,
 		"textures": ["lamp_cyan_both"],
 		"decorationScore": 1,
+		"mapColour": [157, 226, 237],
 		"lightEmission": [0, 15, 15]
 	},
 	{
@@ -980,6 +1137,7 @@
 		"canBeShaped": true,
 		"textures": ["lamp_magenta_both"],
 		"decorationScore": 1,
+		"mapColour": [249, 206, 225],
 		"lightEmission": [15, 0, 15]
 	},
 	{
@@ -988,7 +1146,17 @@
 		"canBeShaped": true,
 		"textures": ["lamp_yellow_both"],
 		"decorationScore": 1,
+		"mapColour": [250, 225, 163],
 		"lightEmission": [15, 15, 0]
+	},
+	{
+		"id": "framed_lamp",
+		"material": "glass",
+		"canBeShaped": true,
+		"textures": ["framed_lamp"],
+		"decorationScore": 1,
+		"mapColour": [185, 183, 181],
+		"lightEmission": [15, 15, 12]
 	},
 	{
 		"id": "torch",
@@ -998,6 +1166,7 @@
 		"textures": ["torch", "torch_holder_metal"],
 		"blockModel": "torch",
 		"decorationScore": 0.5,
+		"mapColour": [124, 101, 87],
 		"lightEmission": [15, 12, 9]
 	},
 	{
@@ -1008,6 +1177,7 @@
 		"textures": ["white_torch", "torch_holder_metal"],
 		"blockModel": "torch",
 		"decorationScore": 0.5,
+		"mapColour": [144, 142, 141],
 		"lightEmission": [15, 15, 15]
 	},
 	{
@@ -1018,6 +1188,7 @@
 		"textures": ["ice_torch", "torch_holder_metal"],
 		"blockModel": "torch",
 		"decorationScore": 0.5,
+		"mapColour": [125, 219, 237],
 		"lightEmission": [10, 11, 15]
 	},
 	{
@@ -1028,6 +1199,7 @@
 		"textures": ["ritual_torch", "torch_holder_red"],
 		"blockModel": "torch",
 		"decorationScore": -4,
+		"mapColour": [152, 123, 121],
 		"lightEmission": [8, 0, 0]
 	},
 	{
@@ -1039,6 +1211,7 @@
 		"textures": ["glow_bean", "empty"],
 		"blockModel": "torch",
 		"decorationScore": 0.5,
+		"mapColour": [114, 181, 58],
 		"lightEmission": [6, 14, 2],
 		"item": "throwable_glow_bean"
 	},
@@ -1047,7 +1220,8 @@
 		"class": "Ladder",
 		"material": "torch",
 		"textures": ["ladder"],
-		"blockModel": "ladder"
+		"blockModel": "ladder",
+		"mapColour": [95, 60, 39]
 	},
 	{
 		"id": "dynamite_block",
@@ -1055,7 +1229,8 @@
 		"material": "torch",
 		"interactible": true,
 		"textures": ["dynamite_top", "dynamite_side", "dynamite_bottom"],
-		"blockModel": "topBottom"
+		"blockModel": "topBottom",
+		"mapColour": [85, 32, 41]
 	},
 	{
 		"id": "spawner_block",
@@ -1069,31 +1244,36 @@
 		"id": "crate",
 		"material": "torch",
 		"textures": ["crate"],
-		"loot": "crate_base"
+		"loot": "crate_base",
+		"mapColour": [136, 90, 61]
 	},
 	{
 		"id": "toy_crate",
 		"material": "torch",
 		"textures": ["toybox"],
-		"loot": "crate_toy"
+		"loot": "crate_toy",
+		"mapColour": [99, 70, 124]
 	},
 	{
 		"id": "weapon_crate",
 		"material": "torch",
 		"textures": ["weapon_crate"],
-		"loot": "crate_weapon"
+		"loot": "crate_weapon",
+		"mapColour": [91, 30, 0]
 	},
 	{
 		"id": "undergrowth_crate",
 		"material": "torch",
 		"textures": ["forest_crate"],
-		"loot": "crate_forest"
+		"loot": "crate_forest",
+		"mapColour": [67, 136, 0]
 	},
 	{
 		"id": "ice_crate",
 		"material": "snow_crate",
 		"textures": ["ice_crate"],
-		"loot": "crate_ice"
+		"loot": "crate_ice",
+		"mapColour": [50, 98, 122]
 	},
 	{
 		"id": "chest",
@@ -1102,7 +1282,8 @@
 		"interactible": true,
 		"textures": ["chest_top", "chest_front", "chest_side"],
 		"blockModel": "chest",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [104, 69, 52]
 	},
 	{
 		"id": "iron_chest",
@@ -1111,7 +1292,8 @@
 		"interactible": true,
 		"textures": ["iron_chest_top", "iron_chest_front", "iron_chest_side"],
 		"blockModel": "chest",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [183, 161, 151]
 	},
 	{
 		"id": "gold_chest",
@@ -1120,7 +1302,8 @@
 		"interactible": true,
 		"textures": ["gold_chest_top", "gold_chest_front", "gold_chest_side"],
 		"blockModel": "chest",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [209, 133, 50]
 	},
 	{
 		"id": "forest_chest",
@@ -1129,7 +1312,8 @@
 		"interactible": true,
 		"textures": ["forest_chest_top", "forest_chest_front", "forest_chest_side"],
 		"blockModel": "chest",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [98, 153, 55]
 	},
 	{
 		"id": "ice_chest",
@@ -1138,7 +1322,8 @@
 		"interactible": true,
 		"textures": ["ice_chest_top", "ice_chest_front", "ice_chest_side"],
 		"blockModel": "chest",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [184, 232, 249]
 	},
 	{
 		"id": "sand_chest",
@@ -1147,7 +1332,8 @@
 		"interactible": true,
 		"textures": ["sand_chest_top", "sand_chest_front", "sand_chest_side"],
 		"blockModel": "chest",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [242, 211, 150]
 	},
 	{
 		"id": "sign",
@@ -1165,7 +1351,8 @@
 			"tiny_sign_base"
 		],
 		"blockModel": "sign",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [150, 103, 72]
 	},
 	{
 		"id": "glass_sign",
@@ -1183,7 +1370,8 @@
 			"tiny_sign_base_glass"
 		],
 		"blockModel": "sign",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [236, 243, 245]
 	},
 	{
 		"id": "screen_sign",
@@ -1201,7 +1389,8 @@
 			"tiny_sign_base_screen"
 		],
 		"blockModel": "sign",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [18, 17, 17]
 	},
 	{
 		"id": "invisible_sign",
@@ -1219,7 +1408,8 @@
 			"tiny_sign_base"
 		],
 		"blockModel": "sign",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [150, 103, 72]
 	},
 	{
 		"id": "carved_pumpkin",
@@ -1248,6 +1438,7 @@
 		],
 		"blockModel": "pumpkin_lantern",
 		"decorationScore": 1,
+		"mapColour": [200, 83, 32],
 		"lightEmission": [9, 5, 1]
 	},
 	{
@@ -1263,6 +1454,7 @@
 		],
 		"blockModel": "door",
 		"decorationScore": 1,
+		"mapColour": [134, 88, 60],
 		"keyItem": "iron_key"
 	},
 	{
@@ -1270,7 +1462,8 @@
 		"material": "wood",
 		"textures": ["wood_table_top", "wood_table_side"],
 		"blockModel": "table",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [139, 92, 63]
 	},
 	{
 		"id": "chair",
@@ -1278,7 +1471,8 @@
 		"material": "wood",
 		"textures": ["wood_chair_top", "wood_chair_side"],
 		"blockModel": "chair",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [139, 92, 63]
 	},
 	{
 		"id": "counter",
@@ -1286,7 +1480,8 @@
 		"material": "wood",
 		"textures": ["wood_table_top", "wood_counter_side"],
 		"blockModel": "counter",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [139, 92, 63]
 	},
 	{
 		"id": "basic_lamp",
@@ -1296,6 +1491,7 @@
 		"textures": ["lamp_top_onoff", "lamp_side_onoff", "lamp_base_onoff"],
 		"blockModel": "table_lamp",
 		"decorationScore": 1,
+		"mapColour": [162, 156, 152],
 		"lightEmission": [15, 12, 9]
 	},
 	{
@@ -1311,6 +1507,7 @@
 		],
 		"blockModel": "door",
 		"decorationScore": 1,
+		"mapColour": [230, 228, 224],
 		"keyItem": "iron_key"
 	},
 	{
@@ -1318,7 +1515,8 @@
 		"material": "stone",
 		"textures": ["marble_table_top", "marble_table_side"],
 		"blockModel": "table",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [230, 228, 224]
 	},
 	{
 		"id": "marble_chair",
@@ -1326,7 +1524,8 @@
 		"material": "stone",
 		"textures": ["marble_chair_top", "marble_chair_side"],
 		"blockModel": "chair",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [225, 223, 219]
 	},
 	{
 		"id": "marble_counter",
@@ -1334,7 +1533,8 @@
 		"material": "stone",
 		"textures": ["marble_table_top", "marble_counter_side"],
 		"blockModel": "counter",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [230, 228, 224]
 	},
 	{
 		"id": "marble_lamp",
@@ -1348,6 +1548,7 @@
 		],
 		"blockModel": "table_lamp",
 		"decorationScore": 1,
+		"mapColour": [162, 156, 152],
 		"lightEmission": [15, 15, 15]
 	},
 	{
@@ -1371,7 +1572,8 @@
 			"empty"
 		],
 		"blockModel": "bed",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [212, 204, 197]
 	},
 	{
 		"id": "npc_sign",
@@ -1384,7 +1586,8 @@
 			"npc_sign_valid",
 			"npc_sign_invalid"
 		],
-		"blockModel": "npc_sign"
+		"blockModel": "npc_sign",
+		"mapColour": [103, 71, 51]
 	},
 	{
 		"id": "dungeon_bricks",
@@ -1396,21 +1599,24 @@
 			"dungeon_brick_side",
 			"dungeon_brick_top"
 		],
-		"blockModel": "topBottom"
+		"blockModel": "topBottom",
+		"mapColour": [137, 143, 124]
 	},
 	{
 		"id": "dungeon_bricks_unstable",
 		"class": "Unstable",
 		"material": "dungeon_brick_forest",
 		"spawn": "dungeon_bricks",
-		"textures": ["unstable_dungeon_bricks"]
+		"textures": ["unstable_dungeon_bricks"],
+		"mapColour": [122, 132, 105]
 	},
 	{
 		"id": "dungeon_grate",
 		"class": "Glass",
 		"material": "dungeon_brick_forest",
 		"canBeShaped": true,
-		"textures": ["dungeon_grate"]
+		"textures": ["dungeon_grate"],
+		"mapColour": [111, 126, 85]
 	},
 	{
 		"id": "dungeon_lamp",
@@ -1419,6 +1625,7 @@
 		"textures": ["dungeon_lamp_onoff"],
 		"blockModel": "dungeon_lamp",
 		"decorationScore": 1,
+		"mapColour": [170, 111, 58],
 		"lightEmission": [12, 6, 2]
 	},
 	{
@@ -1428,6 +1635,7 @@
 		"textures": ["blue_dungeon_lamp_onoff"],
 		"blockModel": "dungeon_lamp",
 		"decorationScore": 1,
+		"mapColour": [52, 110, 145],
 		"lightEmission": [2, 4, 12]
 	},
 	{
@@ -1435,7 +1643,8 @@
 		"class": "PressurePlate",
 		"material": "dungeon_brick_forest",
 		"textures": ["dungeon_pressure_plate"],
-		"blockModel": "pressure_plate"
+		"blockModel": "pressure_plate",
+		"mapColour": [110, 123, 91]
 	},
 	{
 		"id": "dungeon_door",
@@ -1450,12 +1659,14 @@
 		],
 		"blockModel": "door",
 		"decorationScore": 1,
+		"mapColour": [108, 121, 89],
 		"keyItem": "forest_key"
 	},
 	{
 		"id": "forest_jelly",
 		"material": "dungeon_brick_forest",
-		"textures": ["forest_jelly"]
+		"textures": ["forest_jelly"],
+		"mapColour": [113, 179, 58]
 	},
 	{
 		"id": "snow_dungeon_bricks",
@@ -1467,7 +1678,8 @@
 			"snow_dungeon_bricks",
 			"snow_dungeon_bricks_bottom"
 		],
-		"blockModel": "topBottom"
+		"blockModel": "topBottom",
+		"mapColour": [145, 164, 184]
 	},
 	{
 		"id": "snow_dungeon_lamp",
@@ -1476,6 +1688,7 @@
 		"textures": ["snow_dungeon_lamp_onoff"],
 		"blockModel": "dungeon_lamp",
 		"decorationScore": 1,
+		"mapColour": [57, 120, 167],
 		"lightEmission": [4, 8, 12]
 	},
 	{
@@ -1487,27 +1700,31 @@
 			"sand_dungeon_bricks_side",
 			"sand_dungeon_bricks_top"
 		],
-		"blockModel": "topBottom"
+		"blockModel": "topBottom",
+		"mapColour": [241, 213, 152]
 	},
 	{
 		"id": "sand_dungeon_block",
 		"material": "dungeon_brick_sand",
 		"canBeShaped": true,
-		"textures": ["sand_dungeon_block"]
+		"textures": ["sand_dungeon_block"],
+		"mapColour": [244, 221, 161]
 	},
 	{
 		"id": "sand_dungeon_lock",
 		"class": "SandLock",
 		"material": "dungeon_brick_sand",
 		"interactible": true,
-		"textures": ["sand_dungeon_lock"]
+		"textures": ["sand_dungeon_lock"],
+		"mapColour": [137, 53, 61]
 	},
 	{
 		"id": "sand_dungeon_summon",
 		"class": "SandBossSpawn",
 		"material": "dungeon_brick_sand",
 		"interactible": true,
-		"textures": ["sand_boss_summon"]
+		"textures": ["sand_boss_summon"],
+		"mapColour": [133, 51, 59]
 	},
 	{
 		"id": "sand_dungeon_spawner",
@@ -1519,6 +1736,7 @@
 			"sand_spawner_top_onoff"
 		],
 		"blockModel": "sand_spawner",
+		"mapColour": [211, 190, 137],
 		"lightEmission": [7, 1, 5]
 	},
 	{
@@ -1526,7 +1744,8 @@
 		"class": "Glass",
 		"material": "dungeon_brick_sand",
 		"canBeShaped": true,
-		"textures": ["sand_dungeon_grate"]
+		"textures": ["sand_dungeon_grate"],
+		"mapColour": [122, 66, 47]
 	},
 	{
 		"id": "sand_dungeon_torch",
@@ -1536,47 +1755,54 @@
 		"textures": ["sand_dungeon_torch", "torch_holder_metal"],
 		"blockModel": "torch",
 		"decorationScore": 0.5,
+		"mapColour": [236, 183, 61],
 		"lightEmission": [15, 12, 9]
 	},
 	{
 		"id": "sand_dungeon_bricks_unstable",
 		"material": "dungeon_brick_sand",
 		"spawn": "dungeon_bricks",
-		"textures": ["sand_dungeon_bricks_unstable"]
+		"textures": ["sand_dungeon_bricks_unstable"],
+		"mapColour": [239, 206, 148]
 	},
 	{
 		"id": "sand_dungeon_platform",
 		"material": "dungeon_brick_sand",
 		"spawn": "dungeon_bricks",
-		"textures": ["sand_dungeon_platform"]
+		"textures": ["sand_dungeon_platform"],
+		"mapColour": [223, 170, 121]
 	},
 	{
 		"id": "pressure_plate",
 		"class": "PressurePlate",
 		"material": "stone",
 		"textures": ["stone_block"],
-		"blockModel": "pressure_plate"
+		"blockModel": "pressure_plate",
+		"mapColour": [142, 140, 139]
 	},
 	{
 		"id": "pressure_plate_small",
 		"class": "PressurePlate",
 		"material": "stone",
 		"textures": ["stone_block"],
-		"blockModel": "pressure_plate_small"
+		"blockModel": "pressure_plate_small",
+		"mapColour": [142, 140, 139]
 	},
 	{
 		"id": "spike_trap",
 		"class": "SpikeTrap",
 		"material": "stone",
 		"textures": ["spikes", "spikes_base"],
-		"blockModel": "spike_trap"
+		"blockModel": "spike_trap",
+		"mapColour": [196, 190, 186]
 	},
 	{
 		"id": "icycle",
 		"class": "Icycle",
 		"material": "stone",
 		"textures": ["icicle"],
-		"blockModel": "hanging_plant"
+		"blockModel": "hanging_plant",
+		"mapColour": [94, 184, 255]
 	},
 	{
 		"id": "button",
@@ -1584,7 +1810,8 @@
 		"material": "stone",
 		"interactible": true,
 		"textures": ["stone_block"],
-		"blockModel": "button"
+		"blockModel": "button",
+		"mapColour": [142, 140, 139]
 	},
 	{
 		"id": "switch",
@@ -1592,14 +1819,16 @@
 		"material": "stone",
 		"interactible": true,
 		"textures": ["switch_off", "switch_on"],
-		"blockModel": "button"
+		"blockModel": "button",
+		"mapColour": [138, 132, 132]
 	},
 	{
 		"id": "splitter",
 		"class": "Splitter",
 		"material": "stone",
 		"hidden": true,
-		"textures": ["deprecated"]
+		"textures": ["deprecated"],
+		"mapColour": [76, 138, 127]
 	},
 	{
 		"id": "pulser",
@@ -1607,27 +1836,31 @@
 		"material": "stone",
 		"hidden": true,
 		"textures": ["deprecated"],
-		"blockModel": "pulser"
+		"blockModel": "pulser",
+		"mapColour": [76, 138, 127]
 	},
 	{
 		"id": "dart_trap",
 		"class": "DartTrap",
 		"material": "dungeon_brick_forest",
-		"textures": ["dart_trap"]
+		"textures": ["dart_trap"],
+		"mapColour": [129, 138, 114]
 	},
 	{
 		"id": "elevator",
 		"class": "Elevator",
 		"material": "stone",
 		"textures": ["elevator_top", "elevator_side", "elevator_bottom"],
-		"blockModel": "topBottom"
+		"blockModel": "topBottom",
+		"mapColour": [46, 60, 64]
 	},
 	{
 		"id": "logic_wire",
 		"class": "Wire",
 		"material": "torch",
 		"textures": ["wire_off", "wire_on"],
-		"blockModel": "wire_base"
+		"blockModel": "wire_base",
+		"mapColour": [0, 12, 47]
 	},
 	{
 		"id": "logic_gate",
@@ -1642,7 +1875,8 @@
 			"wire_on",
 			"wire_off"
 		],
-		"blockModel": "logic_gate"
+		"blockModel": "logic_gate",
+		"mapColour": [30, 81, 103]
 	},
 	{
 		"id": "logic_repeater",
@@ -1657,7 +1891,8 @@
 			"wire_on",
 			"wire_off"
 		],
-		"blockModel": "logic_gate"
+		"blockModel": "logic_gate",
+		"mapColour": [49, 55, 64]
 	},
 	{
 		"id": "logic_not",
@@ -1672,7 +1907,8 @@
 			"wire_on",
 			"wire_off"
 		],
-		"blockModel": "logic_gate"
+		"blockModel": "logic_gate",
+		"mapColour": [60, 52, 55]
 	},
 	{
 		"id": "logic_and",
@@ -1687,7 +1923,8 @@
 			"wire_on",
 			"wire_off"
 		],
-		"blockModel": "logic_gate"
+		"blockModel": "logic_gate",
+		"mapColour": [54, 66, 54]
 	},
 	{
 		"id": "logic_xor",
@@ -1702,7 +1939,8 @@
 			"wire_on",
 			"wire_off"
 		],
-		"blockModel": "logic_gate"
+		"blockModel": "logic_gate",
+		"mapColour": [62, 52, 69]
 	},
 	{
 		"id": "logic_toggle",
@@ -1717,7 +1955,8 @@
 			"wire_on",
 			"wire_off"
 		],
-		"blockModel": "logic_gate"
+		"blockModel": "logic_gate",
+		"mapColour": [57, 58, 61]
 	},
 	{
 		"id": "logic_memory",
@@ -1732,264 +1971,306 @@
 			"wire_on",
 			"wire_off"
 		],
-		"blockModel": "logic_gate"
+		"blockModel": "logic_gate",
+		"mapColour": [39, 54, 54]
 	},
 	{
 		"id": "logic_pixel",
 		"class": "ToggleLamp",
 		"material": "glass",
 		"textures": ["logic_pixel_on", "logic_pixel_off"],
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [227, 227, 227]
 	},
 	{
 		"id": "copper_bars",
 		"class": "Glass",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["copper_bars"]
+		"textures": ["copper_bars"],
+		"mapColour": [220, 93, 35]
 	},
 	{
 		"id": "iron_bars",
 		"class": "Glass",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["iron_bars"]
+		"textures": ["iron_bars"],
+		"mapColour": [212, 189, 175]
 	},
 	{
 		"id": "silver_bars",
 		"class": "Glass",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["silver_bars"]
+		"textures": ["silver_bars"],
+		"mapColour": [186, 199, 209]
 	},
 	{
 		"id": "gold_bars",
 		"class": "Glass",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["gold_bars"]
+		"textures": ["gold_bars"],
+		"mapColour": [246, 184, 56]
 	},
 	{
 		"id": "cobalt_bars",
 		"class": "Glass",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["cobalt_bars"]
+		"textures": ["cobalt_bars"],
+		"mapColour": [42, 111, 178]
 	},
 	{
 		"id": "concrete",
 		"material": "stone",
 		"canBeShaped": true,
 		"textures": ["concrete"],
-		"standOnEffect": "fast_walking"
+		"standOnEffect": "fast_walking",
+		"mapColour": [134, 133, 132]
 	},
 	{
 		"id": "asphalt",
 		"material": "stone",
 		"canBeShaped": true,
 		"textures": ["asphalt"],
-		"standOnEffect": "fast_walking"
+		"standOnEffect": "fast_walking",
+		"mapColour": [39, 38, 37]
 	},
 	{
 		"id": "thick_birch_log",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["birch_log_side"]
+		"textures": ["birch_log_side"],
+		"mapColour": [223, 214, 203]
 	},
 	{
 		"id": "thick_maple_log",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["maple_log_side"]
+		"textures": ["maple_log_side"],
+		"mapColour": [107, 82, 76]
 	},
 	{
 		"id": "thick_oak_log",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["oak_log_side"]
+		"textures": ["oak_log_side"],
+		"mapColour": [115, 69, 47]
 	},
 	{
 		"id": "thick_pine_log",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["pine_log_side"]
+		"textures": ["pine_log_side"],
+		"mapColour": [59, 38, 33]
 	},
 	{
 		"id": "thick_palm_log",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["palm_log_side"]
+		"textures": ["palm_log_side"],
+		"mapColour": [177, 121, 59]
 	},
 	{
 		"id": "trampoline",
 		"material": "wood",
 		"textures": ["trampoline"],
-		"standOnEffect": "trampoline"
+		"standOnEffect": "trampoline",
+		"mapColour": [39, 29, 34]
 	},
 	{
 		"id": "launch_pad",
 		"material": "wood",
 		"textures": ["launch_pad"],
-		"standOnEffect": "bouncy"
+		"standOnEffect": "bouncy",
+		"mapColour": [242, 200, 104]
 	},
 	{
 		"id": "drywall",
 		"class": "DryWall",
 		"material": "soft_ore",
 		"textures": ["drywall"],
-		"blockModel": "sixSided"
+		"blockModel": "sixSided",
+		"mapColour": [216, 212, 207]
 	},
 	{
 		"id": "wallpaperable_wood",
 		"class": "DryWall",
 		"material": "soft_ore",
 		"textures": ["wallpaper_wood"],
-		"blockModel": "sixSided"
+		"blockModel": "sixSided",
+		"mapColour": [92, 54, 30]
 	},
 	{
 		"id": "wallpaperable_stone",
 		"class": "DryWall",
 		"material": "soft_ore",
 		"textures": ["wallpaper_stone"],
-		"blockModel": "sixSided"
+		"blockModel": "sixSided",
+		"mapColour": [138, 136, 135]
 	},
 	{
 		"id": "cotton_candy",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["cotton_candy"]
+		"textures": ["cotton_candy"],
+		"mapColour": [251, 194, 195]
 	},
 	{
 		"id": "arcade_carpet",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["arcade_carpet"]
+		"textures": ["arcade_carpet"],
+		"mapColour": [68, 53, 67]
 	},
 	{
 		"id": "blank_block",
 		"material": "torch",
 		"canBeShaped": true,
-		"textures": ["blank"]
+		"textures": ["blank"],
+		"mapColour": [255, 255, 255]
 	},
 	{
 		"id": "grid_block",
 		"material": "torch",
 		"canBeShaped": true,
-		"textures": ["grid"]
+		"textures": ["grid"],
+		"mapColour": [248, 248, 248]
 	},
 	{
 		"id": "cloth",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["cloth"]
+		"textures": ["cloth"],
+		"mapColour": [242, 247, 249]
 	},
 	{
 		"id": "cloth_light_grey",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["cloth_light_grey"]
+		"textures": ["cloth_light_grey"],
+		"mapColour": [157, 153, 150]
 	},
 	{
 		"id": "cloth_dark_grey",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["cloth_dark_grey"]
+		"textures": ["cloth_dark_grey"],
+		"mapColour": [85, 84, 84]
 	},
 	{
 		"id": "cloth_black",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["cloth_black"]
+		"textures": ["cloth_black"],
+		"mapColour": [27, 26, 27]
 	},
 	{
 		"id": "cloth_red",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["cloth_red"]
+		"textures": ["cloth_red"],
+		"mapColour": [223, 38, 54]
 	},
 	{
 		"id": "cloth_orange",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["cloth_orange"]
+		"textures": ["cloth_orange"],
+		"mapColour": [246, 100, 9]
 	},
 	{
 		"id": "cloth_yellow",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["cloth_yellow"]
+		"textures": ["cloth_yellow"],
+		"mapColour": [251, 201, 62]
 	},
 	{
 		"id": "cloth_lime",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["cloth_lime"]
+		"textures": ["cloth_lime"],
+		"mapColour": [147, 215, 64]
 	},
 	{
 		"id": "cloth_green",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["cloth_green"]
+		"textures": ["cloth_green"],
+		"mapColour": [83, 190, 51]
 	},
 	{
 		"id": "cloth_cyan",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["cloth_cyan"]
+		"textures": ["cloth_cyan"],
+		"mapColour": [83, 201, 185]
 	},
 	{
 		"id": "cloth_blue",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["cloth_blue"]
+		"textures": ["cloth_blue"],
+		"mapColour": [33, 152, 218]
 	},
 	{
 		"id": "cloth_dark_blue",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["cloth_dark_blue"]
+		"textures": ["cloth_dark_blue"],
+		"mapColour": [57, 104, 206]
 	},
 	{
 		"id": "cloth_purple",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["cloth_purple"]
+		"textures": ["cloth_purple"],
+		"mapColour": [110, 99, 198]
 	},
 	{
 		"id": "cloth_pink",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["cloth_pink"]
+		"textures": ["cloth_pink"],
+		"mapColour": [246, 75, 121]
 	},
 	{
 		"id": "cloth_light_pink",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["cloth_light_pink"]
+		"textures": ["cloth_light_pink"],
+		"mapColour": [255, 154, 186]
 	},
 	{
 		"id": "cloth_brown",
 		"material": "wood",
 		"canBeShaped": true,
-		"textures": ["cloth_brown"]
+		"textures": ["cloth_brown"],
+		"mapColour": [109, 72, 42]
 	},
 	{
 		"id": "amethyst_block",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["amethyst_block"]
+		"textures": ["amethyst_block"],
+		"mapColour": [77, 72, 134]
 	},
 	{
 		"id": "sapphire_block",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["sapphire_block"]
+		"textures": ["sapphire_block"],
+		"mapColour": [8, 58, 143]
 	},
 	{
 		"id": "diamond_block",
 		"material": "stone",
 		"canBeShaped": true,
-		"textures": ["diamond_block"]
+		"textures": ["diamond_block"],
+		"mapColour": [223, 224, 235]
 	},
 	{
 		"id": "sprinkler",
@@ -1998,21 +2279,24 @@
 		"interactible": true,
 		"needsSupport": true,
 		"textures": ["sprinkler_top", "sprinkler_side"],
-		"blockModel": "sprinkler"
+		"blockModel": "sprinkler",
+		"mapColour": [159, 177, 193]
 	},
 	{
 		"id": "soil",
 		"class": "DrySoil",
 		"material": "dirt",
 		"textures": ["dry_soil_top", "dry_soil_bottom", "dry_soil_bottom"],
-		"blockModel": "topBottom"
+		"blockModel": "topBottom",
+		"mapColour": [84, 53, 29]
 	},
 	{
 		"id": "wet_soil",
 		"class": "WetSoil",
 		"material": "dirt",
 		"textures": ["wet_soil_top", "wet_soil_bottom", "wet_soil_bottom"],
-		"blockModel": "topBottom"
+		"blockModel": "topBottom",
+		"mapColour": [63, 31, 10]
 	},
 	{
 		"id": "arrow_root_seed",
@@ -2022,6 +2306,7 @@
 		"needsSupport": true,
 		"textures": ["arrowroot_1", "arrowroot_2", "arrowroot_3", "arrowroot_4"],
 		"blockModel": "small_plant",
+		"mapColour": [82, 139, 0],
 		"isMutated": true,
 		"harvestLoot": "arrow_root"
 	},
@@ -2040,6 +2325,7 @@
 			"bomb_berry_side"
 		],
 		"blockModel": "growing_bomb_berry",
+		"mapColour": [130, 133, 66],
 		"isMutated": true,
 		"harvestLoot": "bomberry"
 	},
@@ -2058,6 +2344,7 @@
 			"rock_melon_side"
 		],
 		"blockModel": "growing_melon",
+		"mapColour": [145, 155, 48],
 		"isMutated": true,
 		"harvestLoot": "rock_melon"
 	},
@@ -2076,6 +2363,7 @@
 			"watermelon_side"
 		],
 		"blockModel": "growing_melon",
+		"mapColour": [90, 155, 48],
 		"harvestLoot": "watermelon"
 	},
 	{
@@ -2086,6 +2374,7 @@
 		"needsSupport": true,
 		"textures": ["tomato_1", "tomato_2", "tomato_3", "tomato_4"],
 		"blockModel": "small_plant",
+		"mapColour": [65, 139, 45],
 		"harvestLoot": "tomato"
 	},
 	{
@@ -2096,6 +2385,7 @@
 		"needsSupport": true,
 		"textures": ["wheat_1", "wheat_2", "wheat_3", "wheat_4"],
 		"blockModel": "small_plant",
+		"mapColour": [64, 156, 40],
 		"harvestLoot": "wheat"
 	},
 	{
@@ -2106,6 +2396,7 @@
 		"needsSupport": true,
 		"textures": ["mint_1", "mint_2", "mint_3", "mint_4"],
 		"blockModel": "small_plant",
+		"mapColour": [46, 111, 61],
 		"harvestLoot": "mint"
 	},
 	{
@@ -2116,6 +2407,7 @@
 		"needsSupport": true,
 		"textures": ["glow_bean_1", "glow_bean_2", "glow_bean_3", "glow_bean_4"],
 		"blockModel": "small_plant",
+		"mapColour": [73, 58, 36],
 		"isMutated": true,
 		"harvestLoot": "glow_beans"
 	},
@@ -2138,6 +2430,7 @@
 			"growing_pumpkin_side_4"
 		],
 		"blockModel": "growing_pumpkin",
+		"mapColour": [63, 114, 15],
 		"harvestLoot": "pumpkin"
 	},
 	{
@@ -2148,6 +2441,7 @@
 		"needsSupport": true,
 		"textures": ["weeds_1", "weeds_2", "weeds_3", "weeds_4"],
 		"blockModel": "small_plant",
+		"mapColour": [41, 63, 33],
 		"spreadsSelf": true
 	},
 	{
@@ -2155,20 +2449,23 @@
 		"class": "Web",
 		"material": "plant",
 		"textures": ["spider_web"],
-		"blockModel": "spider_web"
+		"blockModel": "spider_web",
+		"mapColour": [217, 211, 200]
 	},
 	{
 		"id": "basket_hoop",
 		"material": "torch",
 		"textures": ["hoop_top", "hoop_side"],
-		"blockModel": "hoop"
+		"blockModel": "hoop",
+		"mapColour": [192, 45, 38]
 	},
 	{
 		"id": "bubble_machine",
 		"class": "Bubbles",
 		"material": "stone",
 		"textures": ["bubble_blower", "bubble_blower", "bubble_blower"],
-		"blockModel": "dungeon_lamp"
+		"blockModel": "dungeon_lamp",
+		"mapColour": [77, 59, 80]
 	},
 	{
 		"id": "rail",
@@ -2187,14 +2484,16 @@
 			"rail_left_up_down",
 			"rail_left_down_right"
 		],
-		"blockModel": "rail"
+		"blockModel": "rail",
+		"mapColour": [120, 97, 84]
 	},
 	{
 		"id": "painting_child",
 		"class": "PaintingChild",
 		"material": "torch",
 		"textures": ["missing"],
-		"blockModel": "painting_child"
+		"blockModel": "painting_child",
+		"mapColour": [138, 76, 87]
 	},
 	{
 		"id": "painting_melon",
@@ -2202,7 +2501,8 @@
 		"material": "torch",
 		"textures": ["painting_melon"],
 		"blockModel": "painting1x1",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [125, 89, 88]
 	},
 	{
 		"id": "painting_triangle",
@@ -2210,7 +2510,8 @@
 		"material": "torch",
 		"textures": ["painting_triangle"],
 		"blockModel": "painting1x1",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [68, 46, 43]
 	},
 	{
 		"id": "painting_stars",
@@ -2218,7 +2519,8 @@
 		"material": "torch",
 		"textures": ["painting_stars"],
 		"blockModel": "painting1x1",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [46, 34, 63]
 	},
 	{
 		"id": "painting_pipes",
@@ -2226,7 +2528,8 @@
 		"material": "torch",
 		"textures": ["painting_pipes"],
 		"blockModel": "painting1x1",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [78, 74, 82]
 	},
 	{
 		"id": "painting_blue",
@@ -2235,6 +2538,7 @@
 		"textures": ["painting_blue"],
 		"blockModel": "painting1x1",
 		"decorationScore": 1,
+		"mapColour": [78, 89, 239],
 		"lightEmission": [0, 0, 4]
 	},
 	{
@@ -2243,7 +2547,8 @@
 		"material": "torch",
 		"textures": ["painting_wreath"],
 		"blockModel": "painting1x1",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [73, 96, 55]
 	},
 	{
 		"id": "painting_sky",
@@ -2251,7 +2556,8 @@
 		"material": "torch",
 		"textures": ["painting_sky"],
 		"blockModel": "painting1x1",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [200, 173, 124]
 	},
 	{
 		"id": "painting_alpha",
@@ -2259,7 +2565,8 @@
 		"material": "torch",
 		"textures": ["painting_alpha"],
 		"blockModel": "painting1x1",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [89, 109, 130]
 	},
 	{
 		"id": "painting_droplet",
@@ -2267,7 +2574,8 @@
 		"material": "torch",
 		"textures": ["painting_droplet"],
 		"blockModel": "painting1x1",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [83, 113, 50]
 	},
 	{
 		"id": "painting_ornate",
@@ -2275,7 +2583,8 @@
 		"material": "torch",
 		"textures": ["painting_ornate"],
 		"blockModel": "painting1x1",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [128, 111, 77]
 	},
 	{
 		"id": "painting_city",
@@ -2283,7 +2592,8 @@
 		"material": "torch",
 		"textures": ["painting_city"],
 		"blockModel": "painting2x1",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [30, 44, 79]
 	},
 	{
 		"id": "painting_desolate",
@@ -2291,7 +2601,8 @@
 		"material": "torch",
 		"textures": ["painting_desolate"],
 		"blockModel": "painting2x1",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [105, 146, 123]
 	},
 	{
 		"id": "painting_parthenon",
@@ -2299,7 +2610,8 @@
 		"material": "torch",
 		"textures": ["painting_parthenon"],
 		"blockModel": "painting2x1",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [175, 130, 91]
 	},
 	{
 		"id": "painting_figure",
@@ -2307,7 +2619,8 @@
 		"material": "torch",
 		"textures": ["painting_figure"],
 		"blockModel": "painting1x2",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [121, 119, 118]
 	},
 	{
 		"id": "painting_bird",
@@ -2315,7 +2628,8 @@
 		"material": "torch",
 		"textures": ["painting_bird"],
 		"blockModel": "painting1x2",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [160, 156, 154]
 	},
 	{
 		"id": "painting_undergrowth",
@@ -2323,7 +2637,8 @@
 		"material": "torch",
 		"textures": ["painting_undergrowth"],
 		"blockModel": "painting1x2",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [87, 97, 46]
 	},
 	{
 		"id": "painting_snowman",
@@ -2331,7 +2646,8 @@
 		"material": "torch",
 		"textures": ["painting_snowman"],
 		"blockModel": "painting1x2",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [93, 113, 162]
 	},
 	{
 		"id": "painting_cloud",
@@ -2339,7 +2655,8 @@
 		"material": "torch",
 		"textures": ["painting_cloud"],
 		"blockModel": "painting2x2",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [135, 131, 145]
 	},
 	{
 		"id": "painting_waves",
@@ -2347,7 +2664,8 @@
 		"material": "torch",
 		"textures": ["painting_waves"],
 		"blockModel": "painting2x2",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [93, 155, 156]
 	},
 	{
 		"id": "painting_biome",
@@ -2355,7 +2673,8 @@
 		"material": "torch",
 		"textures": ["painting_biome"],
 		"blockModel": "painting2x2",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [106, 78, 113]
 	},
 	{
 		"id": "painting_deer",
@@ -2363,7 +2682,8 @@
 		"material": "torch",
 		"textures": ["painting_deer"],
 		"blockModel": "painting2x2",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [11, 39, 57]
 	},
 	{
 		"id": "painting_horse",
@@ -2371,7 +2691,8 @@
 		"material": "torch",
 		"textures": ["painting_horse"],
 		"blockModel": "painting3x2",
-		"decorationScore": 1
+		"decorationScore": 1,
+		"mapColour": [129, 137, 112]
 	},
 	{
 		"id": "spawn_pointer",
@@ -2383,34 +2704,44 @@
 			"spawn_pointer_side",
 			"spawn_pointer_bottom"
 		],
-		"blockModel": "topBottom"
+		"blockModel": "topBottom",
+		"mapColour": [0, 76, 103]
 	},
-	{ "id": "big_snowball", "material": "stone", "textures": ["giant_snowball"] },
+	{
+		"id": "big_snowball",
+		"material": "stone",
+		"textures": ["giant_snowball"],
+		"mapColour": [208, 238, 240]
+	},
 	{
 		"id": "snow_boss_base",
 		"material": "unbreakable",
-		"textures": ["snow_boss_base"]
+		"textures": ["snow_boss_base"],
+		"mapColour": [105, 131, 156]
 	},
 	{
 		"id": "evil_tophat",
 		"class": "TopHat",
 		"material": "stone",
 		"textures": ["tophat_bottom", "tophat_side"],
-		"blockModel": "top_hat"
+		"blockModel": "top_hat",
+		"mapColour": [82, 59, 211]
 	},
 	{
 		"id": "structure_save",
 		"class": "StructureSave",
 		"material": "stone",
 		"interactible": true,
-		"textures": ["structure_save"]
+		"textures": ["structure_save"],
+		"mapColour": [119, 125, 142]
 	},
 	{
 		"id": "structure_load",
 		"class": "StructureLoad",
 		"material": "stone",
 		"interactible": true,
-		"textures": ["structure_load"]
+		"textures": ["structure_load"],
+		"mapColour": [139, 109, 71]
 	},
 	{
 		"id": "structure_latch",
@@ -2425,7 +2756,8 @@
 			"structure_latch_front",
 			"structure_latch_back"
 		],
-		"blockModel": "sixSided"
+		"blockModel": "sixSided",
+		"mapColour": [32, 58, 105]
 	},
 	{
 		"id": "structure_marker",
@@ -2440,16 +2772,19 @@
 			"structure_marker_side",
 			"structure_marker_side"
 		],
-		"blockModel": "sixSided"
+		"blockModel": "sixSided",
+		"mapColour": [101, 122, 127]
 	},
 	{
 		"id": "structure_noreplace",
 		"material": "stone",
-		"textures": ["structure_noreplace"]
+		"textures": ["structure_noreplace"],
+		"mapColour": [51, 158, 214]
 	},
 	{
 		"id": "structure_replace",
 		"material": "stone",
-		"textures": ["structure_replace"]
+		"textures": ["structure_replace"],
+		"mapColour": [207, 81, 29]
 	}
 ]

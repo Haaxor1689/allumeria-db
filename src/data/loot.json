@@ -457,6 +457,8 @@
 					{ "item": "speed_boots", "amount": 1 },
 					{ "item": "paraglider", "amount": 1 },
 					{ "item": "sneakers", "amount": 1 },
+					{ "item": "binoculars", "amount": 1 },
+					{ "item": "head_lamp", "amount": 1 },
 					{ "item": "jumping_bean", "amount": 1 },
 					{ "item": "magnet", "amount": 1 },
 					{ "item": "scuba_helmet", "amount": 1 }
@@ -562,6 +564,8 @@
 					{ "item": "magnet", "amount": 1 },
 					{ "item": "scuba_helmet", "amount": 1 },
 					{ "item": "sneakers", "amount": 1 },
+					{ "item": "binoculars", "amount": 1 },
+					{ "item": "head_lamp", "amount": 1 },
 					{ "item": "spring_boots", "amount": 1 },
 					{ "item": "speed_boots", "amount": 1 }
 				]
@@ -994,7 +998,9 @@
 					{ "item": "paraglider", "amount": 1 },
 					{ "item": "sneakers", "amount": 1 },
 					{ "item": "jumping_bean", "amount": 1 },
-					{ "item": "scuba_helmet", "amount": 1 }
+					{ "item": "scuba_helmet", "amount": 1 },
+					{ "item": "binoculars", "amount": 1 },
+					{ "item": "head_lamp", "amount": 1 }
 				]
 			},
 			{

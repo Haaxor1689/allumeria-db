@@ -6,6 +6,7 @@
 		"effectType": "Debuff",
 		"textureX": 0,
 		"textureY": 368,
+		"desc": "Deals damage over time.",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -27,6 +28,7 @@
 		"effectType": "Neutral",
 		"textureX": 16,
 		"textureY": 368,
+		"desc": "You are soaked in water.",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -36,6 +38,7 @@
 		"effectType": "Buff",
 		"textureX": 32,
 		"textureY": 368,
+		"desc": "You fall slower and don\u0027t take fall damage.",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -46,6 +49,7 @@
 		"effectType": "Debuff",
 		"textureX": 48,
 		"textureY": 368,
+		"desc": "You are on fire!!!",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -56,6 +60,7 @@
 		"effectType": "Neutral",
 		"textureX": 80,
 		"textureY": 368,
+		"desc": "You must wait a moment before you can heal again.",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -66,6 +71,7 @@
 		"effectType": "Debuff",
 		"textureX": 96,
 		"textureY": 368,
+		"desc": "You are taking damage from the cold.",
 		"incompatibilityID": 45,
 		"viral": false
 	},
@@ -77,6 +83,7 @@
 		"textureX": 112,
 		"textureY": 368,
 		"speedModifier": 1.5,
+		"desc": "You can move faster.",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -88,6 +95,7 @@
 		"textureX": 128,
 		"textureY": 368,
 		"speedModifier": 0.5,
+		"desc": "You move slower.",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -97,6 +105,7 @@
 		"effectType": "Debuff",
 		"textureX": 144,
 		"textureY": 368,
+		"desc": "You are anchored in place.",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -106,6 +115,7 @@
 		"effectType": "Debuff",
 		"textureX": 160,
 		"textureY": 368,
+		"desc": "You are frozen, and can\u0027t do anything!",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -115,6 +125,7 @@
 		"effectType": "Passive",
 		"textureX": 176,
 		"textureY": 368,
+		"desc": "...",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -157,6 +168,7 @@
 		"textureX": 32,
 		"textureY": 368,
 		"ticks": 30,
+		"desc": "Allows short bursts of flight",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -296,6 +308,7 @@
 		"textureX": 64,
 		"textureY": 368,
 		"delay": 60,
+		"desc": "You are regenerating health slowly.",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -307,6 +320,7 @@
 		"textureX": 208,
 		"textureY": 368,
 		"amount": 10,
+		"desc": "Your defence is increased by 4 points.",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -327,6 +341,7 @@
 		"effectType": "Debuff",
 		"textureX": 240,
 		"textureY": 368,
+		"desc": "Ouch! Reduced movement speed.",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -338,6 +353,7 @@
 		"textureX": 256,
 		"textureY": 368,
 		"strength": 1,
+		"desc": "You had a snack, tiny boost to stats.",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -349,6 +365,7 @@
 		"textureX": 272,
 		"textureY": 368,
 		"strength": 2,
+		"desc": "You had a small meal, small boost to stats.",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -359,6 +376,7 @@
 		"effectType": "Debuff",
 		"textureX": 288,
 		"textureY": 368,
+		"desc": "You are tangled in a spider web.",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -389,6 +407,7 @@
 		"effectType": "Buff",
 		"textureX": 304,
 		"textureY": 368,
+		"desc": "Increases mining speed.",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -430,6 +449,7 @@
 		"effectType": "Buff",
 		"textureX": 336,
 		"textureY": 368,
+		"desc": "You can walk on water.",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -441,6 +461,7 @@
 		"textureX": 320,
 		"textureY": 368,
 		"amount": 1,
+		"desc": "Greater chance of fishing up a crate.",
 		"incompatibilityID": -1,
 		"viral": false
 	},
@@ -488,10 +509,31 @@
 		"id": "spooky_spirit",
 		"intId": 47,
 		"class": "Spooky",
+		"effectType": "Buff",
+		"textureX": 384,
+		"textureY": 368,
+		"desc": "You are feeling so spooky, it\u0027s infectious!",
+		"incompatibilityID": -1,
+		"viral": true
+	},
+	{
+		"id": "zooming",
+		"intId": 48,
+		"class": "Zooming",
 		"effectType": "Hidden",
 		"textureX": 192,
 		"textureY": 368,
 		"incompatibilityID": -1,
-		"viral": true
+		"viral": false
+	},
+	{
+		"id": "miners_light",
+		"intId": 49,
+		"class": "Glowing",
+		"effectType": "Hidden",
+		"textureX": 192,
+		"textureY": 368,
+		"incompatibilityID": -1,
+		"viral": false
 	}
 ]

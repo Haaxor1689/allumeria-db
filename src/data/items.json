@@ -11,7 +11,7 @@
 		"secondaryTicks": 1200,
 		"isBuff": false,
 		"isHeal": false,
-		"category": ["blocks"]
+		"category": ["items"]
 	},
 	{
 		"id": "glowing_mushroom_item",
@@ -24,27 +24,27 @@
 		"secondaryTicks": 1,
 		"isBuff": false,
 		"isHeal": false,
-		"category": ["blocks"]
+		"category": ["items"]
 	},
 	{
 		"id": "empty",
 		"block": "empty",
+		"hidden": true,
 		"tags": { "can_place": true },
-		"category": ["blocks"],
 		"sprite": "missing"
 	},
 	{
 		"id": "unknown",
 		"block": "unknown",
+		"hidden": true,
 		"tags": { "can_place": true },
-		"category": ["blocks"],
 		"sprite": "missing"
 	},
 	{
 		"id": "worldBorder",
 		"block": "worldBorder",
+		"hidden": true,
 		"tags": { "can_place": true },
-		"category": ["blocks"],
 		"sprite": "missing"
 	},
 	{
@@ -56,8 +56,8 @@
 	{
 		"id": "core",
 		"block": "core",
-		"tags": { "can_place": true },
-		"category": ["blocks"]
+		"hidden": true,
+		"tags": { "can_place": true }
 	},
 	{
 		"id": "dirt",
@@ -347,14 +347,14 @@
 	{
 		"id": "lava",
 		"block": "lava",
-		"tags": { "can_place": true },
-		"category": ["blocks"]
+		"hidden": true,
+		"tags": { "can_place": true }
 	},
 	{
 		"id": "water",
 		"block": "water",
-		"tags": { "can_place": true },
-		"category": ["blocks"]
+		"hidden": true,
+		"tags": { "can_place": true }
 	},
 	{
 		"id": "grass_tall",
@@ -416,8 +416,9 @@
 	{
 		"id": "mana_crystal_block",
 		"block": "mana_crystal_block",
+		"hidden": true,
 		"tags": { "can_place": true },
-		"category": ["blocks", "natural"],
+		"category": ["natural"],
 		"sprite": "missing"
 	},
 	{
@@ -864,6 +865,13 @@
 		"category": ["blocks", "decoration"]
 	},
 	{
+		"id": "framed_lamp",
+		"block": "framed_lamp",
+		"tags": { "can_place": true },
+		"category": ["blocks", "decoration"],
+		"sprite": "missing"
+	},
+	{
 		"id": "torch",
 		"block": "torch",
 		"tags": { "can_place": true },
@@ -1246,15 +1254,17 @@
 	{
 		"id": "splitter",
 		"block": "splitter",
+		"hidden": true,
 		"tags": { "can_place": true },
-		"category": ["blocks", "technical"],
+		"category": ["technical"],
 		"sprite": "missing"
 	},
 	{
 		"id": "pulser",
 		"block": "pulser",
+		"hidden": true,
 		"tags": { "can_place": true },
-		"category": ["blocks", "technical"],
+		"category": ["technical"],
 		"sprite": "missing"
 	},
 	{
@@ -2497,6 +2507,7 @@
 		"tags": { "defence": 2 },
 		"model": "player.helmet",
 		"texture": "player.copper_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Helmet",
 		"vanitySlotType": "VanityHead",
 		"category": ["items", "wearable"]
@@ -2509,6 +2520,7 @@
 		"tags": { "defence": 4 },
 		"model": "player.helmet",
 		"texture": "player.iron_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Helmet",
 		"vanitySlotType": "VanityHead",
 		"category": ["items", "wearable"]
@@ -2521,6 +2533,7 @@
 		"tags": { "defence": 5 },
 		"model": "player.helmet",
 		"texture": "player.silver_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Helmet",
 		"vanitySlotType": "VanityHead",
 		"category": ["items", "wearable"]
@@ -2533,6 +2546,7 @@
 		"tags": { "defence": 6 },
 		"model": "player.helmet",
 		"texture": "player.gold_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Helmet",
 		"vanitySlotType": "VanityHead",
 		"category": ["items", "wearable"]
@@ -2545,6 +2559,7 @@
 		"tags": { "defence": 10 },
 		"model": "player.helmet",
 		"texture": "player.forest_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Helmet",
 		"vanitySlotType": "VanityHead",
 		"category": ["items", "wearable"]
@@ -2557,6 +2572,7 @@
 		"tags": { "defence": 13 },
 		"model": "player.helmet",
 		"texture": "player.cobalt_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Helmet",
 		"vanitySlotType": "VanityHead",
 		"category": ["items", "wearable"]
@@ -2569,6 +2585,7 @@
 		"tags": { "defence": 15 },
 		"model": "player.helmet",
 		"texture": "player.scale_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Helmet",
 		"vanitySlotType": "VanityHead",
 		"category": ["items", "wearable"]
@@ -2581,6 +2598,7 @@
 		"tags": { "defence": 20 },
 		"model": "player.helmet",
 		"texture": "player.palladium_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Helmet",
 		"vanitySlotType": "VanityHead",
 		"category": ["items", "wearable"]
@@ -2593,6 +2611,7 @@
 		"tags": { "defence": 3 },
 		"model": "player.chestplate",
 		"texture": "player.copper_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Chestplate",
 		"vanitySlotType": "VanityTorso",
 		"category": ["items", "wearable"]
@@ -2605,6 +2624,7 @@
 		"tags": { "defence": 4 },
 		"model": "player.chestplate",
 		"texture": "player.iron_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Chestplate",
 		"vanitySlotType": "VanityTorso",
 		"category": ["items", "wearable"]
@@ -2617,6 +2637,7 @@
 		"tags": { "defence": 5 },
 		"model": "player.chestplate",
 		"texture": "player.silver_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Chestplate",
 		"vanitySlotType": "VanityTorso",
 		"category": ["items", "wearable"]
@@ -2629,6 +2650,7 @@
 		"tags": { "defence": 7 },
 		"model": "player.chestplate",
 		"texture": "player.gold_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Chestplate",
 		"vanitySlotType": "VanityTorso",
 		"category": ["items", "wearable"]
@@ -2641,6 +2663,7 @@
 		"tags": { "defence": 10 },
 		"model": "player.chestplate",
 		"texture": "player.forest_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Chestplate",
 		"vanitySlotType": "VanityTorso",
 		"category": ["items", "wearable"]
@@ -2653,6 +2676,7 @@
 		"tags": { "defence": 13 },
 		"model": "player.chestplate",
 		"texture": "player.cobalt_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Chestplate",
 		"vanitySlotType": "VanityTorso",
 		"category": ["items", "wearable"]
@@ -2665,6 +2689,7 @@
 		"tags": { "defence": 15 },
 		"model": "player.chestplate",
 		"texture": "player.scale_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Chestplate",
 		"vanitySlotType": "VanityTorso",
 		"category": ["items", "wearable"]
@@ -2677,6 +2702,7 @@
 		"tags": { "defence": 20 },
 		"model": "player.chestplate",
 		"texture": "player.palladium_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Chestplate",
 		"vanitySlotType": "VanityTorso",
 		"category": ["items", "wearable"]
@@ -2689,6 +2715,7 @@
 		"tags": { "defence": 3 },
 		"model": "player.greaves",
 		"texture": "player.copper_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Greaves",
 		"vanitySlotType": "VanityLegs",
 		"category": ["items", "wearable"]
@@ -2701,6 +2728,7 @@
 		"tags": { "defence": 4 },
 		"model": "player.greaves",
 		"texture": "player.iron_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Greaves",
 		"vanitySlotType": "VanityLegs",
 		"category": ["items", "wearable"]
@@ -2713,6 +2741,7 @@
 		"tags": { "defence": 6 },
 		"model": "player.greaves",
 		"texture": "player.silver_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Greaves",
 		"vanitySlotType": "VanityLegs",
 		"category": ["items", "wearable"]
@@ -2725,6 +2754,7 @@
 		"tags": { "defence": 7 },
 		"model": "player.greaves",
 		"texture": "player.gold_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Greaves",
 		"vanitySlotType": "VanityLegs",
 		"category": ["items", "wearable"]
@@ -2737,6 +2767,7 @@
 		"tags": { "defence": 10 },
 		"model": "player.greaves",
 		"texture": "player.forest_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Greaves",
 		"vanitySlotType": "VanityLegs",
 		"category": ["items", "wearable"]
@@ -2749,6 +2780,7 @@
 		"tags": { "defence": 14 },
 		"model": "player.greaves",
 		"texture": "player.cobalt_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Greaves",
 		"vanitySlotType": "VanityLegs",
 		"category": ["items", "wearable"]
@@ -2761,6 +2793,7 @@
 		"tags": { "defence": 15 },
 		"model": "player.greaves",
 		"texture": "player.scale_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Greaves",
 		"vanitySlotType": "VanityLegs",
 		"category": ["items", "wearable"]
@@ -2773,6 +2806,7 @@
 		"tags": { "defence": 20 },
 		"model": "player.greaves",
 		"texture": "player.palladium_armour",
+		"allowEffectInVanity": false,
 		"slotType": "Greaves",
 		"vanitySlotType": "VanityLegs",
 		"category": ["items", "wearable"]
@@ -3970,6 +4004,8 @@
 		"sellValue": 100,
 		"tags": { "trinket": true },
 		"passiveEffect": "regen",
+		"allowAsHelmet": false,
+		"allowAsVanityHelmet": false,
 		"slotType": "Trinket",
 		"category": ["items"]
 	},
@@ -3979,6 +4015,8 @@
 		"sellValue": 100,
 		"tags": { "trinket": true },
 		"passiveEffect": "short_flight",
+		"allowAsHelmet": false,
+		"allowAsVanityHelmet": false,
 		"slotType": "Trinket",
 		"category": ["items"]
 	},
@@ -3988,6 +4026,8 @@
 		"sellValue": 100,
 		"tags": { "trinket": true },
 		"passiveEffect": "spring_boots",
+		"allowAsHelmet": false,
+		"allowAsVanityHelmet": false,
 		"slotType": "Trinket",
 		"category": ["items"]
 	},
@@ -3997,6 +4037,8 @@
 		"sellValue": 100,
 		"tags": { "trinket": true },
 		"passiveEffect": "glide",
+		"allowAsHelmet": false,
+		"allowAsVanityHelmet": false,
 		"slotType": "Trinket",
 		"category": ["items"]
 	},
@@ -4006,6 +4048,8 @@
 		"sellValue": 100,
 		"tags": { "trinket": true },
 		"passiveEffect": "desert_glide",
+		"allowAsHelmet": false,
+		"allowAsVanityHelmet": false,
 		"slotType": "Trinket",
 		"category": ["items"]
 	},
@@ -4015,6 +4059,8 @@
 		"sellValue": 100,
 		"tags": { "trinket": true },
 		"passiveEffect": "jumping_bean",
+		"allowAsHelmet": false,
+		"allowAsVanityHelmet": false,
 		"slotType": "Trinket",
 		"category": ["items"]
 	},
@@ -4024,6 +4070,8 @@
 		"sellValue": 5,
 		"tags": { "trinket": true },
 		"passiveEffect": "sneaky",
+		"allowAsHelmet": false,
+		"allowAsVanityHelmet": false,
 		"slotType": "Trinket",
 		"category": ["items"]
 	},
@@ -4033,6 +4081,8 @@
 		"sellValue": 100,
 		"tags": { "trinket": true },
 		"passiveEffect": "wall_jumping",
+		"allowAsHelmet": false,
+		"allowAsVanityHelmet": false,
 		"slotType": "Trinket",
 		"category": ["items"]
 	},
@@ -4042,6 +4092,8 @@
 		"sellValue": 100,
 		"tags": { "trinket": true },
 		"passiveEffect": "speed_boots",
+		"allowAsHelmet": false,
+		"allowAsVanityHelmet": false,
 		"slotType": "Trinket",
 		"category": ["items"]
 	},
@@ -4051,6 +4103,8 @@
 		"sellValue": 100,
 		"tags": { "trinket": true },
 		"passiveEffect": "poison_immunity",
+		"allowAsHelmet": false,
+		"allowAsVanityHelmet": false,
 		"slotType": "Trinket",
 		"category": ["items"]
 	},
@@ -4060,6 +4114,8 @@
 		"sellValue": 100,
 		"tags": { "trinket": true },
 		"passiveEffect": "magnetism",
+		"allowAsHelmet": false,
+		"allowAsVanityHelmet": false,
 		"slotType": "Trinket",
 		"category": ["items"]
 	},
@@ -4069,6 +4125,8 @@
 		"sellValue": 100,
 		"tags": { "trinket": true },
 		"passiveEffect": "scuba_helmet",
+		"allowAsHelmet": false,
+		"allowAsVanityHelmet": false,
 		"slotType": "Trinket",
 		"category": ["items"]
 	},
@@ -4079,6 +4137,8 @@
 		"hidden": true,
 		"tags": { "trinket": true },
 		"passiveEffect": "curse_of_core",
+		"allowAsHelmet": false,
+		"allowAsVanityHelmet": false,
 		"slotType": "Trinket",
 		"sprite": "missing"
 	},
@@ -4089,6 +4149,8 @@
 		"hidden": true,
 		"tags": { "trinket": true },
 		"passiveEffect": "cosmic_radiation",
+		"allowAsHelmet": false,
+		"allowAsVanityHelmet": false,
 		"slotType": "Trinket"
 	},
 	{
@@ -4097,6 +4159,8 @@
 		"sellValue": 100,
 		"tags": { "trinket": true },
 		"passiveEffect": "jelly_spoon",
+		"allowAsHelmet": false,
+		"allowAsVanityHelmet": false,
 		"slotType": "Trinket",
 		"category": ["items"]
 	},
@@ -4106,6 +4170,30 @@
 		"sellValue": 100,
 		"tags": { "trinket": true },
 		"passiveEffect": "freezing_immunity",
+		"allowAsHelmet": false,
+		"allowAsVanityHelmet": false,
+		"slotType": "Trinket",
+		"category": ["items"]
+	},
+	{
+		"id": "binoculars",
+		"class": "Trinket",
+		"sellValue": 100,
+		"tags": { "trinket": true },
+		"passiveEffect": "zooming",
+		"allowAsHelmet": false,
+		"allowAsVanityHelmet": false,
+		"slotType": "Trinket",
+		"category": ["items"]
+	},
+	{
+		"id": "head_lamp",
+		"class": "Trinket",
+		"sellValue": 100,
+		"tags": { "trinket": true },
+		"passiveEffect": "miners_light",
+		"allowAsHelmet": false,
+		"allowAsVanityHelmet": false,
 		"slotType": "Trinket",
 		"category": ["items"]
 	},
@@ -4566,6 +4654,7 @@
 		"tags": { "vanity": true },
 		"model": "vanity.merchant_hat",
 		"texture": "vanity.merchant_hat",
+		"allowEffectInVanity": false,
 		"slotType": "Helmet",
 		"vanitySlotType": "VanityHead",
 		"category": ["items", "wearable"]
@@ -4577,6 +4666,7 @@
 		"tags": { "vanity": true },
 		"model": "vanity.merchant_backpack",
 		"texture": "vanity.merchant_backpack",
+		"allowEffectInVanity": false,
 		"slotType": "Chestplate",
 		"vanitySlotType": "VanityTorso",
 		"category": ["items", "wearable"]
@@ -4588,6 +4678,7 @@
 		"tags": { "vanity": true },
 		"model": "vanity.straw_hat",
 		"texture": "vanity.straw_hat",
+		"allowEffectInVanity": false,
 		"slotType": "Helmet",
 		"vanitySlotType": "VanityHead",
 		"category": ["items", "wearable"]
@@ -4599,6 +4690,7 @@
 		"tags": { "vanity": true },
 		"model": "vanity.witch_hat",
 		"texture": "vanity.witch_hat",
+		"allowEffectInVanity": false,
 		"slotType": "Helmet",
 		"vanitySlotType": "VanityHead",
 		"category": ["items", "wearable"]
@@ -4610,6 +4702,7 @@
 		"tags": { "vanity": true },
 		"model": "player.helmet",
 		"texture": "vanity.hockey_mask",
+		"allowEffectInVanity": false,
 		"slotType": "Helmet",
 		"vanitySlotType": "VanityHead",
 		"category": ["items", "wearable"]
@@ -4621,6 +4714,7 @@
 		"tags": { "vanity": true },
 		"model": "vanity.hard_hat",
 		"texture": "vanity.hard_hat",
+		"allowEffectInVanity": false,
 		"slotType": "Helmet",
 		"vanitySlotType": "VanityHead",
 		"category": ["items", "wearable"]
@@ -4632,6 +4726,7 @@
 		"tags": { "vanity": true },
 		"model": "vanity.glasses",
 		"texture": "vanity.glasses",
+		"allowEffectInVanity": false,
 		"slotType": "Helmet",
 		"vanitySlotType": "VanityHead",
 		"category": ["items", "wearable"]
@@ -4643,6 +4738,7 @@
 		"tags": { "vanity": true },
 		"model": "vanity.crown",
 		"texture": "vanity.gold_crown",
+		"allowEffectInVanity": false,
 		"slotType": "Helmet",
 		"vanitySlotType": "VanityHead",
 		"category": ["items", "wearable"]
@@ -4654,6 +4750,7 @@
 		"tags": { "vanity": true },
 		"model": "player.helmet_cards",
 		"texture": "vanity.cat_ears",
+		"allowEffectInVanity": false,
 		"slotType": "Helmet",
 		"vanitySlotType": "VanityHead",
 		"category": ["items", "wearable"]
@@ -4665,6 +4762,7 @@
 		"tags": { "vanity": true },
 		"model": "player.helmet_cards",
 		"texture": "vanity.forest_antlers",
+		"allowEffectInVanity": false,
 		"slotType": "Helmet",
 		"vanitySlotType": "VanityHead",
 		"category": ["items", "wearable"]
@@ -4676,6 +4774,7 @@
 		"tags": { "vanity": true },
 		"model": "player.helmet",
 		"texture": "vanity.hazmat",
+		"allowEffectInVanity": false,
 		"slotType": "Helmet",
 		"vanitySlotType": "VanityHead",
 		"category": ["items", "wearable"]
@@ -4687,6 +4786,7 @@
 		"tags": { "vanity": true },
 		"model": "player.chestplate",
 		"texture": "vanity.hazmat",
+		"allowEffectInVanity": false,
 		"slotType": "Chestplate",
 		"vanitySlotType": "VanityTorso",
 		"category": ["items", "wearable"]
@@ -4698,6 +4798,7 @@
 		"tags": { "vanity": true },
 		"model": "player.greaves",
 		"texture": "vanity.hazmat",
+		"allowEffectInVanity": false,
 		"slotType": "Greaves",
 		"vanitySlotType": "VanityLegs",
 		"category": ["items", "wearable"]
@@ -4709,6 +4810,7 @@
 		"tags": { "vanity": true },
 		"model": "vanity.chestplate_lowshoulders",
 		"texture": "vanity.tuxedo",
+		"allowEffectInVanity": false,
 		"slotType": "Chestplate",
 		"vanitySlotType": "VanityTorso",
 		"category": ["items", "wearable"]
@@ -4720,6 +4822,7 @@
 		"tags": { "vanity": true },
 		"model": "player.greaves",
 		"texture": "vanity.tuxedo",
+		"allowEffectInVanity": false,
 		"slotType": "Greaves",
 		"vanitySlotType": "VanityLegs",
 		"category": ["items", "wearable"]
@@ -4731,6 +4834,7 @@
 		"tags": { "vanity": true },
 		"model": "player.helmet",
 		"texture": "vanity.ghost",
+		"allowEffectInVanity": false,
 		"slotType": "Helmet",
 		"vanitySlotType": "VanityHead",
 		"category": ["items", "wearable"]
@@ -4742,6 +4846,7 @@
 		"tags": { "vanity": true },
 		"model": "player.chestplate",
 		"texture": "vanity.ghost",
+		"allowEffectInVanity": false,
 		"slotType": "Chestplate",
 		"vanitySlotType": "VanityTorso",
 		"category": ["items", "wearable"]
@@ -4753,6 +4858,7 @@
 		"tags": { "vanity": true },
 		"model": "player.greaves",
 		"texture": "vanity.ghost",
+		"allowEffectInVanity": false,
 		"slotType": "Greaves",
 		"vanitySlotType": "VanityLegs",
 		"category": ["items", "wearable"]
@@ -4761,6 +4867,30 @@
 		"id": "costume_bag",
 		"class": "LootBag",
 		"tags": { "can_consume": true },
+		"category": ["items"]
+	},
+	{
+		"id": "fluid.empty",
+		"tags": { "can_place": true },
+		"category": ["items"],
+		"sprite": "missing"
+	},
+	{
+		"id": "fluid.water",
+		"tags": { "can_place": true },
+		"sprite": "water",
+		"category": ["items"]
+	},
+	{
+		"id": "fluid.lava",
+		"tags": { "can_place": true },
+		"sprite": "lava",
+		"category": ["items"]
+	},
+	{
+		"id": "fluid.spring_water",
+		"tags": { "can_place": true },
+		"sprite": "spring_water",
 		"category": ["items"]
 	}
 ]

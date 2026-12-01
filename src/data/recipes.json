@@ -342,6 +342,12 @@
 		"requirements": { "glass": 1 }
 	},
 	{
+		"result": "framed_lamp",
+		"amount": 1,
+		"station": "decorations",
+		"requirements": { "framed_glass": 1 }
+	},
+	{
 		"result": "copper_bars",
 		"amount": 4,
 		"station": "decorations",

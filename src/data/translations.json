@@ -1314,5 +1314,19 @@
 	"ui.slot.Currency": "Tokens",
 	"ui.slot.VanityHead": "Vanity Head",
 	"ui.slot.VanityTorso": "Vanity Torso",
-	"ui.slot.VanityLegs": "Vanity Legs"
+	"ui.slot.VanityLegs": "Vanity Legs",
+	"settings.dynamic_lights": "Dynamic Lights",
+	"settings.max_dynamic_lights": "Max Dynamic Lights",
+	"keybind.open_map": "Open Map",
+	"keybind.place_waypoint": "Place Waypoint",
+	"permission.teleport_to_waypoints": "Teleport to Waypoints",
+	"permission.hide_on_map": "Name Hidden on Map",
+	"item.binoculars": "Binoculars",
+	"item.binoculars.desc": "Allows zooming with a button press.",
+	"item.head_lamp": "Head Lamp",
+	"item.head_lamp.desc": "Provides a constant dull light.",
+	"item.framed_lamp": "Framed Lamp",
+	"keybind.zoom": "Zoom",
+	"effect.spooky_spirit": "Spooky Spirit",
+	"effect.desc.spooky_spirit": "You are feeling so spooky, it\u0027s infectious!"
 }
