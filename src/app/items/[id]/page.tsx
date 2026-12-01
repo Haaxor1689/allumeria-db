@@ -18,14 +18,14 @@ import EntityRenderer from '#components/renderer/EntityRenderer.tsx';
 import ScrollArea from '#components/styled/ScrollArea.tsx';
 import blocks from '#data/blocks.json';
 import catalogues from '#data/catalogues.json';
+import craftingRecipes from '#data/crafting_recipes.json';
 import effects from '#data/effects.json';
 import creatures from '#data/entities.json';
 import items from '#data/items.json';
-import loot from '#data/loot.json';
+import lootDescriptions from '#data/loot_descriptions.json';
 import recipeAliases from '#data/recipe_aliases.json';
-import recipes from '#data/recipes.json';
-import spawn from '#data/spawn.json';
-import structures from '#data/structures.json';
+import spawnEntries from '#data/spawn_entries.json';
+import structureBuilders from '#data/structure_builders.json';
 import {
 	getItemIcon,
 	getTranslation,
@@ -60,7 +60,7 @@ const getLootItemIds = (entry: LootEntry): string[] => {
 	return ret;
 };
 
-const lootTableItems = loot.map(entry => ({
+const lootTableItems = lootDescriptions.map(entry => ({
 	id: entry.id,
 	items: new Set(getLootItemIds(entry))
 }));
@@ -111,13 +111,13 @@ const Page = async ({ params }: PageProps<'/items/[id]'>) => {
 		})
 		.filter(v => v !== undefined);
 
-	const itemRecipes = recipes.filter(r => r.result === item.id);
+	const itemRecipes = craftingRecipes.filter(r => r.result === item.id);
 
 	const inAliases = recipeAliases
 		.filter(r => r.items?.includes(item.id))
 		.map(r => r.id);
 	const ingredientIds = new Set([item.id, ...inAliases]);
-	const ingredientFor = recipes
+	const ingredientFor = craftingRecipes
 		.filter(r => Object.keys(r.requirements).some(id => ingredientIds.has(id)))
 		.map(r => items.find(i => i.id === r.result))
 		.filter(i => i !== undefined);
@@ -130,7 +130,7 @@ const Page = async ({ params }: PageProps<'/items/[id]'>) => {
 		blocks: blocks.filter(b => lootTableIds.has(b.loot ?? '')),
 		harvesting: blocks.filter(b => lootTableIds.has(b.harvestLoot ?? '')),
 		creatures: creatures.filter(c => lootTableIds.has(c.loot ?? '')),
-		spawns: spawn
+		spawns: spawnEntries
 			.map(s =>
 				getSpawnEntities(s)
 					.map(e =>
@@ -141,7 +141,7 @@ const Page = async ({ params }: PageProps<'/items/[id]'>) => {
 					.filter(l => l !== undefined)
 			)
 			.flat(),
-		structures: structures.filter(s =>
+		structures: structureBuilders.filter(s =>
 			s.chests.some(c => lootTableIds.has(c.loot ?? ''))
 		)
 	};
@@ -286,7 +286,7 @@ const Page = async ({ params }: PageProps<'/items/[id]'>) => {
 								<ItemSlot
 									key={idx}
 									item={item}
-									tooltipExtra={recipes
+									tooltipExtra={craftingRecipes
 										.filter(r => r.result === item.id)
 										.map((recipe, idx) => (
 											<RecipeTooltip key={idx} recipe={recipe} />

@@ -16,7 +16,7 @@ import ScrollArea from '#components/styled/ScrollArea.tsx';
 import blocks from '#data/blocks.json';
 import entities from '#data/entities.json';
 import items from '#data/items.json';
-import spawn from '#data/spawn.json';
+import spawnEntries from '#data/spawn_entries.json';
 import { getCreatureIcon } from '#utils/helpers.ts';
 import { toDisplayName } from '#utils/index.ts';
 import { getCreatureDescription, getEntrySocialMetadata } from '#utils/seo.ts';
@@ -54,12 +54,12 @@ const Page = async ({ params }: PageProps<'/creatures/[id]'>) => {
 
 	const name = toDisplayName(creature.id);
 
-	const spawnEntries = spawn.map(table => ({
+	const creatureSpawnEntries = spawnEntries.map(table => ({
 		id: table.id,
 		entries: getSpawnEntities(table).filter(e => e.entity === creature.id)
 	}));
 
-	const spawnsOn = spawnEntries
+	const spawnsOn = creatureSpawnEntries
 		.flatMap(c => {
 			if (!c.entries.length) return null;
 			return blocks.filter(b => b.spawn === c.id);
@@ -68,7 +68,7 @@ const Page = async ({ params }: PageProps<'/creatures/[id]'>) => {
 
 	const spawnedBy = items.find(i => i.entityType === creature.id);
 
-	const lootOverrides = spawnEntries
+	const lootOverrides = creatureSpawnEntries
 		.flatMap(c => {
 			const lootIds = new Set(
 				c.entries.map(e => e.loot).filter(loot => loot !== undefined)

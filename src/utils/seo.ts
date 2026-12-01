@@ -3,8 +3,8 @@ import { type Metadata } from 'next';
 import blockMaterials from '#data/block_materials.json';
 import blocks from '#data/blocks.json';
 import catalogues from '#data/catalogues.json';
+import craftingRecipes from '#data/crafting_recipes.json';
 import items from '#data/items.json';
-import recipes from '#data/recipes.json';
 import {
 	type Block,
 	type Effect,
@@ -43,7 +43,7 @@ export const getEntrySocialMetadata = (
 });
 
 export const getItemDescription = (item: Item) => {
-	const recipe = recipes.find(recipe => recipe.result === item.id);
+	const recipe = craftingRecipes.find(recipe => recipe.result === item.id);
 	const effectId = item.effect ?? item.passiveEffect;
 	return describe(
 		`${getTranslation(`item.${item.id}`)} is an item in Allumeria.`,

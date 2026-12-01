@@ -18,11 +18,11 @@ import TooltipEntry from '#components/TooltipEntry.tsx';
 import blockMaterials from '#data/block_materials.json';
 import blocks from '#data/blocks.json';
 import catalogues from '#data/catalogues.json';
+import craftingRecipes from '#data/crafting_recipes.json';
 import effects from '#data/effects.json';
 import items from '#data/items.json';
-import recipes from '#data/recipes.json';
-import spawn from '#data/spawn.json';
-import structures from '#data/structures.json';
+import spawnEntries from '#data/spawn_entries.json';
+import structureBuilders from '#data/structure_builders.json';
 import { getBlockName, getTool, getTranslation } from '#utils/helpers.ts';
 import { toDisplayName } from '#utils/index.ts';
 import { getBlockDescription, getEntrySocialMetadata } from '#utils/seo.ts';
@@ -67,9 +67,9 @@ const Page = async ({ params }: PageProps<'/blocks/[id]'>) => {
 		? effects.find(e => e.id === block.standOnEffect)
 		: null;
 
-	const spawnTable = spawn.find(s => s.id === block.spawn);
+	const spawnTable = spawnEntries.find(s => s.id === block.spawn);
 
-	const canContain = structures
+	const canContain = structureBuilders
 		.flatMap(s =>
 			s.chests
 				.filter(c => c.chest === block.id)
@@ -91,7 +91,7 @@ const Page = async ({ params }: PageProps<'/blocks/[id]'>) => {
 		})
 		.filter(v => v !== null);
 
-	const canCraft = recipes
+	const canCraft = craftingRecipes
 		.filter(r => r.station === block.craftingStation)
 		.map(r => {
 			const item = items.find(i => i.id === r.result);

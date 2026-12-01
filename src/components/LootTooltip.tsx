@@ -4,7 +4,7 @@ import cn from 'classnames';
 import { type CSSProperties, type ReactNode } from 'react';
 
 import items from '#data/items.json';
-import loot from '#data/loot.json';
+import lootDescriptions from '#data/loot_descriptions.json';
 import type { LootEntry } from '#utils/helpers.ts';
 import { getTool } from '#utils/helpers.ts';
 
@@ -170,7 +170,7 @@ type Props = {
 const LootTooltip = ({ id, fallbackItem, title, variant }: Props) => {
 	if (!id && !fallbackItem) return null;
 
-	const dropTable = loot.find(r => r.id === id);
+	const dropTable = lootDescriptions.find(r => r.id === id);
 	if (!dropTable && !fallbackItem) return null;
 
 	return (

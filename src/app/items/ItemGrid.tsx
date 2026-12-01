@@ -5,12 +5,12 @@ import ItemMetaTooltip from '#components/item/ItemMetaTooltip.tsx';
 import ItemSlot from '#components/item/ItemSlot.tsx';
 import RecipeTooltip from '#components/item/RecipeTooltip.tsx';
 import Button from '#components/styled/Button.tsx';
-import recipes from '#data/recipes.json';
+import craftingRecipes from '#data/crafting_recipes.json';
 import { type Item } from '#server/types.ts';
 import { type SearchCatalog } from '#utils/searchQuery.ts';
 import useGridSearch from '#utils/useGridSearch.ts';
 
-const recipesByResult = Map.groupBy(recipes, r => r.result);
+const recipesByResult = Map.groupBy(craftingRecipes, r => r.result);
 
 const ItemGridEntry = ({ item, visible }: { item: Item; visible: boolean }) => (
 	<div hidden={!visible} className="contents">
