@@ -1,9 +1,9 @@
 'use client';
 
-import CostTooltip from '#components/item/CostTooltip.tsx';
-import ItemMetaTooltip from '#components/item/ItemMetaTooltip.tsx';
-import ItemSlot from '#components/item/ItemSlot.tsx';
-import RecipeTooltip from '#components/item/RecipeTooltip.tsx';
+import CostTooltip from '#components/database/item/CostTooltip.tsx';
+import ItemMetaTooltip from '#components/database/item/ItemMetaTooltip.tsx';
+import ItemSlot from '#components/database/item/ItemSlot.tsx';
+import RecipeTooltip from '#components/database/item/RecipeTooltip.tsx';
 import Button from '#components/styled/Button.tsx';
 import craftingRecipes from '#data/crafting_recipes.json';
 import { type Item } from '#server/types.ts';

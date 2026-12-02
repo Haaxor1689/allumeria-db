@@ -5,8 +5,8 @@ import entities from '#data/entities.json';
 import { toDisplayName } from '#utils/index.ts';
 import type { SpawnEntry } from '#utils/spawn.ts';
 
-import CreatureSlot from './creature/CreatureSlot';
-import LootTooltip from './LootTooltip';
+import CreatureSlot from '../creature/CreatureSlot';
+import LootTooltip from '../loot/LootTooltip';
 
 const SpawnRow = ({
 	children,

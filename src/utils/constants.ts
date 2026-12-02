@@ -10,6 +10,16 @@ export const DatabaseLinks = [
 		icon: '/assets/items/grass.webp'
 	},
 	{
+		href: '/fluids',
+		label: 'Fluids',
+		icon: '/assets/items/water.webp'
+	},
+	{
+		href: '/block-models',
+		label: 'Block Models',
+		icon: '/assets/icons/corner_stairs.webp'
+	},
+	{
 		href: '/creatures',
 		label: 'Creatures',
 		icon: '/assets/items/spawn_pukeko.webp'

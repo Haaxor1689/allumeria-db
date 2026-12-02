@@ -1,8 +1,8 @@
 'use client';
 
-import BlockMetaTooltip from '#components/block/BlockMetaTooltip.tsx';
-import BlockSlot from '#components/block/BlockSlot.tsx';
-import LootTooltip from '#components/LootTooltip.tsx';
+import BlockMetaTooltip from '#components/database/block/BlockMetaTooltip.tsx';
+import BlockSlot from '#components/database/block/BlockSlot.tsx';
+import LootTooltip from '#components/database/loot/LootTooltip.tsx';
 import Button from '#components/styled/Button.tsx';
 import { type Block } from '#server/types.ts';
 import { type SearchCatalog } from '#utils/searchQuery.ts';

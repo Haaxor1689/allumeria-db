@@ -6,11 +6,13 @@ import { type MetadataRoute } from 'next';
 import blocks from '#data/blocks.json';
 import effects from '#data/effects.json';
 import entities from '#data/entities.json';
+import fluids from '#data/fluids.json';
 import items from '#data/items.json';
 import npcData from '#data/npc_data.json';
 import summary from '#data/summary.json';
 import { env } from '#env.js';
 import { getAllMods } from '#server/mods.ts';
+import { blockModels } from '#utils/blockModel.ts';
 import { getItemIcon } from '#utils/helpers.ts';
 import { Mods } from '#utils/mods.ts';
 
@@ -19,6 +21,8 @@ const staticRoutes = [
 	'/about',
 	'/items',
 	'/blocks',
+	'/fluids',
+	'/block-models',
 	'/creatures',
 	'/effects',
 	'/npcs',
@@ -58,6 +62,25 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
 		images: imageUrls(`/previews/blocks/${block.id}.webp`)
 	}));
 
+	const blockModelEntries = blockModels.map(model => ({
+		url: toAbsoluteUrl(`/block-models/${model.id}`),
+		lastModified,
+		images: imageUrls(`/previews/models/${model.id}.webp`)
+	}));
+
+	const fluidEntries = fluids.map(fluid => {
+		const item = items.find(item => item.id === fluid.item);
+		if (!item)
+			throw new Error(
+				`Fluid ${fluid.id} references missing item ${fluid.item}`
+			);
+		return {
+			url: toAbsoluteUrl(`/fluids/${fluid.id}`),
+			lastModified,
+			images: imageUrls(getItemIcon(item))
+		};
+	});
+
 	const creatureEntries = entities
 		.filter(entity => entity.category === 'creature')
 		.map(entity => ({
@@ -93,6 +116,8 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
 		...staticEntries,
 		...itemEntries,
 		...blockEntries,
+		...blockModelEntries,
+		...fluidEntries,
 		...creatureEntries,
 		...npcEntries,
 		...effectEntries,

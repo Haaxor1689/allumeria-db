@@ -64,7 +64,8 @@ const itemSearch = createSearchCatalog({
 			'Whether the item attacks all entities in a ~70 degree arc in front of you',
 		'hidden': 'Whether the item is hidden in creative menu',
 		'currencyAmount': 'Amount of copper tokens the item represents',
-		'paintMode': 'Painting palette associated with the item'
+		'paintMode': 'Painting palette associated with the item',
+		'fluid': 'Fluid type associated with the item'
 	}
 });
 

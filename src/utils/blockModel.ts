@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import z from 'zod';
 
-import blockModels from '#data/block_models.json';
+import blockModelsData from '#data/block_models.json';
 
 const Vec3Schema = z.tuple([z.number(), z.number(), z.number()]);
 export type Vec3 = z.infer<typeof Vec3Schema>;
@@ -93,11 +93,14 @@ export type QuadMesh = {
 export type ModelQuad = BlockModelQuad &
 	Pick<QuadMesh, 'doubleSided' | 'uvOrigin'>;
 
-export const blockModelsExt = z
+export const blockModels = z
 	.array(BlockModelSchema)
-	.parse(blockModels)
-	.filter(model => !!model.quads?.length || !!model.cuboids?.length)
+	.parse(blockModelsData)
 	.toSorted((a, b) => a.id.localeCompare(b.id));
+
+export const blockModelsExt = blockModels.filter(
+	model => !!model.quads?.length || !!model.cuboids?.length
+);
 
 export const getTextureIndices = (model: BlockModelData) => {
 	const indices = new Set(getModelQuads(model).map(m => m.textureIndex ?? 0));

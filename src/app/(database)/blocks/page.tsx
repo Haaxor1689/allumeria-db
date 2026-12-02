@@ -35,7 +35,9 @@ const blockSearch = createSearchCatalog({
 		item: 'Override of an item the block drops',
 		standOnEffect: 'Effect applied while standing on the block',
 		isMutated: 'Whether the block is a mutated variant',
-		keyItem: 'KeyItem needed to unlocked this block'
+		keyItem: 'KeyItem needed to unlocked this block',
+		lightEmission: 'Light emitted by the block',
+		mapColour: 'Block color on the map'
 	}
 });
 

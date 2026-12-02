@@ -1,5 +1,5 @@
 {
-	"generatedAtUtc": "2026-12-01T21:39:32.1855595+00:00",
+	"generatedAtUtc": "2026-12-02T00:01:18.4792414+00:00",
 	"gameVersion": "0.17.1",
 	"itemCount": 596,
 	"catalogueCount": 5,
@@ -11,6 +11,7 @@
 	"spawnEntryCount": 10,
 	"effectCount": 50,
 	"itemTagCount": 19,
+	"fluidCount": 4,
 	"blockMaterialCount": 17,
 	"structureBuilderCount": 7,
 	"blockModelCount": 64,

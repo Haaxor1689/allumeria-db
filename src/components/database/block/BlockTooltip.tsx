@@ -1,4 +1,4 @@
-import EffectLink from '#components/effect/EffectLink.tsx';
+import EffectLink from '#components/database/effect/EffectLink.tsx';
 import TooltipEntry from '#components/TooltipEntry.tsx';
 import blockMaterials from '#data/block_materials.json';
 import effects from '#data/effects.json';

@@ -1,6 +1,6 @@
 'use client';
 
-import EffectSlot from '#components/effect/EffectSlot.tsx';
+import EffectSlot from '#components/database/effect/EffectSlot.tsx';
 import Button from '#components/styled/Button.tsx';
 import { type Effect } from '#server/types.ts';
 import { type SearchCatalog } from '#utils/searchQuery.ts';

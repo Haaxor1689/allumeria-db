@@ -1,0 +1,30 @@
+[
+	{ "id": "empty", "lightFalloff": [1, 1, 1, 0], "mapColour": [0, 0, 0] },
+	{
+		"id": "water",
+		"class": "Water",
+		"flowSteps": 1,
+		"flowDelay": 10,
+		"lightFalloff": [5, 3, 0, 3],
+		"transparent": true,
+		"mapColour": [0, 132, 212]
+	},
+	{
+		"id": "lava",
+		"class": "Lava",
+		"flowSteps": 2,
+		"flowDelay": 30,
+		"lightFalloff": [1, 1, 1, 0],
+		"lightEmission": [12, 3, 0],
+		"mapColour": [245, 118, 25]
+	},
+	{
+		"id": "spring_water",
+		"class": "SpringWater",
+		"flowSteps": 1,
+		"flowDelay": 10,
+		"lightFalloff": [1, 0, 0, 3],
+		"transparent": true,
+		"mapColour": [54, 208, 255]
+	}
+]

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 		absolute: 'Allumeria Wiki & Game Database | AllumeriaDB'
 	},
 	description:
-		'Explore the unofficial Allumeria wiki and database: items, crafting recipes, blocks, creatures, loot and NPCs, with data extracted from the game.'
+		'Explore the unofficial Allumeria wiki and database: items, crafting recipes, blocks, fluids, creatures, loot and NPCs, with data extracted from the game.'
 };
 
 const generatedAt = new Intl.DateTimeFormat('en-US', {
@@ -54,8 +54,8 @@ const Page = () => (
 			</p>
 			<p className="text-lg text-muted">
 				Browse through the categories below to find information about items,
-				blocks, recipes, creatures, effects, loot tables, spawns, item tags,
-				structures, shops and NPCs.
+				blocks, fluids, recipes, creatures, effects, loot tables, spawns, item
+				tags, structures, shops and NPCs.
 			</p>
 			<p className="text-muted">
 				Reference data is extracted from the game assets and code. AllumeriaDB

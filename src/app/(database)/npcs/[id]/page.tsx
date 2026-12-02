@@ -1,14 +1,14 @@
 import { type Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import BlockLink from '#components/block/BlockLink.tsx';
 import Breadcrumbs from '#components/Breadcrumbs.tsx';
-import CreatureTooltip from '#components/creature/CreatureTooltip.tsx';
+import BlockLink from '#components/database/block/BlockLink.tsx';
+import CreatureTooltip from '#components/database/creature/CreatureTooltip.tsx';
+import CostTooltip from '#components/database/item/CostTooltip.tsx';
+import ItemSlot from '#components/database/item/ItemSlot.tsx';
+import LootTooltip from '#components/database/loot/LootTooltip.tsx';
 import Img from '#components/Img.tsx';
-import CostTooltip from '#components/item/CostTooltip.tsx';
-import ItemSlot from '#components/item/ItemSlot.tsx';
 import JsonData from '#components/JsonData.tsx';
-import LootTooltip from '#components/LootTooltip.tsx';
 import EntityRenderer from '#components/renderer/EntityRenderer.tsx';
 import ScrollArea from '#components/styled/ScrollArea.tsx';
 import blocks from '#data/blocks.json';

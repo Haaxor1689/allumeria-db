@@ -1,16 +1,36 @@
 'use client';
 
-import { useSearchParams as useNextSearchParams } from 'next/navigation';
+import { useSyncExternalStore } from 'react';
 import type z from 'zod';
+
+const SEARCH_PARAMS_CHANGE_EVENT = 'allumeria:search-params-change';
 
 const replaceUrl = (searchParams: URLSearchParams) => {
 	const query = searchParams.toString();
 	const newUrl = `${window.location.pathname}${query ? `?${query}` : ''}`;
 	window.history.replaceState(null, '', newUrl);
+	window.dispatchEvent(new Event(SEARCH_PARAMS_CHANGE_EVENT));
 };
 
+const subscribe = (onChange: () => void) => {
+	window.addEventListener('popstate', onChange);
+	window.addEventListener(SEARCH_PARAMS_CHANGE_EVENT, onChange);
+	return () => {
+		window.removeEventListener('popstate', onChange);
+		window.removeEventListener(SEARCH_PARAMS_CHANGE_EVENT, onChange);
+	};
+};
+
+const getSnapshot = () => window.location.search;
+const getServerSnapshot = () => '';
+
 const useSearchParams = <T extends z.ZodObject<any>>(schema: T) => {
-	const searchParams = useNextSearchParams();
+	const search = useSyncExternalStore(
+		subscribe,
+		getSnapshot,
+		getServerSnapshot
+	);
+	const searchParams = new URLSearchParams(search);
 	const parsedParams = schema.safeParse(
 		Object.fromEntries(searchParams.entries())
 	);

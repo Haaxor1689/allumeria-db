@@ -1,18 +1,19 @@
 import { type Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import BlockLink from '#components/block/BlockLink.tsx';
-import BlockSlot from '#components/block/BlockSlot.tsx';
 import Breadcrumbs from '#components/Breadcrumbs.tsx';
-import CreatureLink from '#components/creature/CreatureLink.tsx';
-import CreatureSlot from '#components/creature/CreatureSlot.tsx';
-import EffectLink from '#components/effect/EffectLink.tsx';
-import CostTooltip from '#components/item/CostTooltip.tsx';
-import ItemSlot from '#components/item/ItemSlot.tsx';
-import ItemTooltip from '#components/item/ItemTooltip.tsx';
-import RecipeTooltip from '#components/item/RecipeTooltip.tsx';
+import BlockLink from '#components/database/block/BlockLink.tsx';
+import BlockSlot from '#components/database/block/BlockSlot.tsx';
+import CreatureLink from '#components/database/creature/CreatureLink.tsx';
+import CreatureSlot from '#components/database/creature/CreatureSlot.tsx';
+import EffectLink from '#components/database/effect/EffectLink.tsx';
+import FluidLink from '#components/database/fluid/FluidLink.tsx';
+import CostTooltip from '#components/database/item/CostTooltip.tsx';
+import ItemSlot from '#components/database/item/ItemSlot.tsx';
+import ItemTooltip from '#components/database/item/ItemTooltip.tsx';
+import RecipeTooltip from '#components/database/item/RecipeTooltip.tsx';
+import LootTooltip from '#components/database/loot/LootTooltip.tsx';
 import JsonData from '#components/JsonData.tsx';
-import LootTooltip from '#components/LootTooltip.tsx';
 import BlockRender from '#components/renderer/BlockRender.tsx';
 import EntityRenderer from '#components/renderer/EntityRenderer.tsx';
 import ScrollArea from '#components/styled/ScrollArea.tsx';
@@ -21,6 +22,7 @@ import catalogues from '#data/catalogues.json';
 import craftingRecipes from '#data/crafting_recipes.json';
 import effects from '#data/effects.json';
 import creatures from '#data/entities.json';
+import fluids from '#data/fluids.json';
 import items from '#data/items.json';
 import lootDescriptions from '#data/loot_descriptions.json';
 import recipeAliases from '#data/recipe_aliases.json';
@@ -73,6 +75,7 @@ const Page = async ({ params }: PageProps<'/items/[id]'>) => {
 	const name = getTranslation(`item.${item.id}`);
 
 	const block = blocks.find(b => b.id === item.block);
+	const fluid = fluids.find(fluid => fluid.id === item.fluid);
 
 	const itemEffecs = [
 		{
@@ -232,6 +235,12 @@ const Page = async ({ params }: PageProps<'/items/[id]'>) => {
 							This item is also a <BlockLink block={block} /> block. For more
 							information about its material, drops, and other properties,
 							please visit the block's detail page.
+						</p>
+					)}
+					{fluid && (
+						<p>
+							This is the item representation of the{' '}
+							<FluidLink fluid={fluid} item={item} /> fluid.
 						</p>
 					)}
 

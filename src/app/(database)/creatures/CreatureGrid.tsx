@@ -1,6 +1,6 @@
 'use client';
 
-import CreatureSlot from '#components/creature/CreatureSlot.tsx';
+import CreatureSlot from '#components/database/creature/CreatureSlot.tsx';
 import Button from '#components/styled/Button.tsx';
 import { type Entity } from '#server/types.ts';
 import { type SearchCatalog } from '#utils/searchQuery.ts';

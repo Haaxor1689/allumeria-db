@@ -4871,24 +4871,28 @@
 	},
 	{
 		"id": "fluid.empty",
+		"fluid": "empty",
 		"tags": { "can_place": true },
 		"category": ["items"],
 		"sprite": "missing"
 	},
 	{
 		"id": "fluid.water",
+		"fluid": "water",
 		"tags": { "can_place": true },
 		"sprite": "water",
 		"category": ["items"]
 	},
 	{
 		"id": "fluid.lava",
+		"fluid": "lava",
 		"tags": { "can_place": true },
 		"sprite": "lava",
 		"category": ["items"]
 	},
 	{
 		"id": "fluid.spring_water",
+		"fluid": "spring_water",
 		"tags": { "can_place": true },
 		"sprite": "spring_water",
 		"category": ["items"]

@@ -23,13 +23,13 @@ const atkinsonHyperlegible = Atkinson_Hyperlegible({
 export const metadata: Metadata = {
 	title: { default: 'AllumeriaDB', template: '%s | AllumeriaDB' },
 	description:
-		'Browse items, blocks, creatures, effects, recipes, loot, structures, and NPCs from the Allumeria game.',
+		'Browse items, blocks, fluids, creatures, effects, recipes, loot, structures, and NPCs from the Allumeria game.',
 	alternates: { canonical: '/' },
 	icons: [{ rel: 'icon', url: '/icon.png' }],
 	metadataBase: new URL(env.BASE_URL)
 };
 
-const RootLayout = async ({ children }: LayoutProps<'/'>) => (
+const RootLayout = ({ children }: LayoutProps<'/'>) => (
 	<html lang="en" className="overflow-hidden">
 		<head>
 			{process.env.NODE_ENV === 'production' ? (

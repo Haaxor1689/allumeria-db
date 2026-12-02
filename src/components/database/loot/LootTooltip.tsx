@@ -8,7 +8,7 @@ import lootDescriptions from '#data/loot_descriptions.json';
 import type { LootEntry } from '#utils/helpers.ts';
 import { getTool } from '#utils/helpers.ts';
 
-import ItemSlot from './item/ItemSlot';
+import ItemSlot from '../item/ItemSlot';
 
 type LootVariant = 'green' | 'red';
 

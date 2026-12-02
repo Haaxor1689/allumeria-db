@@ -2,18 +2,21 @@
 
 import Link from 'next/link';
 
-import ItemTooltip from '#components/item/ItemTooltip.tsx';
+import Img from '#components/Img.tsx';
 import ButtonLink from '#components/styled/ButtonLink.tsx';
 import Tooltip from '#components/styled/Tooltip.tsx';
-import { type Item } from '#server/types.ts';
-import { getTranslation, getItemIcon } from '#utils/helpers.ts';
+import { type FluidEntry } from '#server/types.ts';
+import { getFluidName } from '#utils/fluid.ts';
+import { getItemIcon } from '#utils/helpers.ts';
 
-const ItemLink = ({ item }: { item: Item }) => {
-	const name = getTranslation(`item.${item.id}`);
-	const link = `/items/${item.id}`;
+import FluidTooltip from './FluidTooltip';
+
+const FluidLink = ({ fluid, item }: FluidEntry) => {
+	const name = getFluidName(fluid);
+	const link = `/fluids/${fluid.id}`;
 	return (
 		<Tooltip<HTMLAnchorElement>
-			tooltip={() => <ItemTooltip item={item} />}
+			tooltip={() => <FluidTooltip fluid={fluid} />}
 			actions={() => <ButtonLink href={link}>Open detail</ButtonLink>}
 		>
 			{props => (
@@ -22,9 +25,10 @@ const ItemLink = ({ item }: { item: Item }) => {
 					className="text-aqua underline hocus:text-white"
 					{...props}
 				>
-					<img
+					<Img
 						src={getItemIcon(item)}
-						alt={name}
+						alt=""
+						fallback="/assets/items/missing.webp"
 						className="mr-1 inline size-6 -translate-y-0.5"
 					/>
 					{name}
@@ -34,4 +38,4 @@ const ItemLink = ({ item }: { item: Item }) => {
 	);
 };
 
-export default ItemLink;
+export default FluidLink;

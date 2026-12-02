@@ -2,16 +2,17 @@ import { type Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import Breadcrumbs from '#components/Breadcrumbs.tsx';
-import EffectLink from '#components/effect/EffectLink.tsx';
+import BlockModelLink from '#components/database/block-model/BlockModelLink.tsx';
+import EffectLink from '#components/database/effect/EffectLink.tsx';
+import CostTooltip from '#components/database/item/CostTooltip.tsx';
+import ItemLink from '#components/database/item/ItemLink.tsx';
+import ItemSlot from '#components/database/item/ItemSlot.tsx';
+import RecipeTooltip from '#components/database/item/RecipeTooltip.tsx';
+import LootTooltip from '#components/database/loot/LootTooltip.tsx';
+import SpawnTooltip from '#components/database/spawn/SpawnTooltip.tsx';
 import Img from '#components/Img.tsx';
-import CostTooltip from '#components/item/CostTooltip.tsx';
-import ItemLink from '#components/item/ItemLink.tsx';
-import ItemSlot from '#components/item/ItemSlot.tsx';
-import RecipeTooltip from '#components/item/RecipeTooltip.tsx';
 import JsonData from '#components/JsonData.tsx';
-import LootTooltip from '#components/LootTooltip.tsx';
 import BlockRender from '#components/renderer/BlockRender.tsx';
-import SpawnTooltip from '#components/SpawnTooltip.tsx';
 import AlertMessage from '#components/styled/AlertMessage.tsx';
 import ScrollArea from '#components/styled/ScrollArea.tsx';
 import TooltipEntry from '#components/TooltipEntry.tsx';
@@ -23,6 +24,7 @@ import effects from '#data/effects.json';
 import items from '#data/items.json';
 import spawnEntries from '#data/spawn_entries.json';
 import structureBuilders from '#data/structure_builders.json';
+import { blockModels } from '#utils/blockModel.ts';
 import { getBlockName, getTool, getTranslation } from '#utils/helpers.ts';
 import { toDisplayName } from '#utils/index.ts';
 import { getBlockDescription, getEntrySocialMetadata } from '#utils/seo.ts';
@@ -57,6 +59,9 @@ const Page = async ({ params }: PageProps<'/blocks/[id]'>) => {
 
 	const name = getBlockName(block);
 
+	const blockModel = blockModels.find(
+		model => model.id === (block.blockModel ?? 'cube')
+	);
 	const keyItem = items.find(item => item.id === block.keyItem);
 
 	const material = blockMaterials.find(mat => mat.id === block.material);
@@ -174,6 +179,15 @@ const Page = async ({ params }: PageProps<'/blocks/[id]'>) => {
 							Has painted texture
 						</TooltipEntry>
 					) : null}
+					<p className="text-muted">
+						Uses the{' '}
+						{blockModel ? (
+							<BlockModelLink model={blockModel} />
+						) : (
+							toDisplayName(block.blockModel ?? 'cube')
+						)}{' '}
+						block model.
+					</p>
 
 					{keyItem && (
 						<AlertMessage>

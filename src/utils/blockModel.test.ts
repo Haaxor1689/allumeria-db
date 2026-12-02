@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import blockModels from '#data/block_models.json';
+import blockModelsData from '#data/block_models.json';
 
 import {
 	BlockModelSchema,
+	blockModels,
+	blockModelsExt,
 	exportModel,
 	getModelFlags,
 	getModelVariants,
@@ -14,13 +16,13 @@ import {
 } from './blockModel.ts';
 
 const parseDataModel = (id: string) => {
-	const data = blockModels.find(m => m.id === id);
+	const data = blockModelsData.find(m => m.id === id);
 	assert.ok(data);
 	return BlockModelSchema.parse(data);
 };
 
 void test('all game models validate and preserve their geometry', () => {
-	for (const data of blockModels) {
+	for (const data of blockModelsData) {
 		const model = BlockModelSchema.parse(data);
 		assert.deepEqual(model, data);
 		assert.deepEqual(
@@ -36,6 +38,18 @@ void test('all game models validate and preserve their geometry', () => {
 		);
 		assert.ok(exportModel(model).includes('new BlockModelQuads()'));
 	}
+});
+
+void test('all model definitions include collider-only models', () => {
+	const model = blockModels.find(entry => entry.id === 'painting_child');
+	assert.ok(model);
+	assert.equal(model.colliders?.length, 1);
+	assert.equal(model.cuboids?.length ?? 0, 0);
+	assert.equal(model.quads?.length ?? 0, 0);
+	assert.equal(
+		blockModelsExt.some(entry => entry.id === model.id),
+		false
+	);
 });
 
 void test('invalid model fields are rejected by the schema', () => {

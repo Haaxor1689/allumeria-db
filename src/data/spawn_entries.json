@@ -12,35 +12,38 @@
 	{
 		"id": "forest_underground",
 		"oneOf": true,
+		"weight": 4,
 		"entries": [
-			{ "entity": "StoneMonster", "weight": 30 },
-			{ "entity": "Skeleton", "weight": 30 },
-			{ "entity": "Wizard", "weight": 30 },
-			{ "entity": "FacelessMiner", "weight": 4 }
+			{ "entity": "StoneMonster" },
+			{ "entity": "Skeleton" },
+			{ "entity": "Wizard" },
+			{ "entity": "FacelessMiner" }
 		]
 	},
 	{
 		"id": "undergrowth",
 		"oneOf": true,
+		"weight": 5,
 		"entries": [
-			{ "entity": "Shroomer", "weight": 30 },
-			{ "entity": "Skeleton", "weight": 30 },
-			{ "entity": "Wizard", "weight": 30 },
-			{ "entity": "FluffyGreen", "weight": 30 },
-			{ "entity": "MossyStoneMonster", "weight": 30 },
-			{ "entity": "FacelessMiner", "weight": 5 }
+			{ "entity": "Shroomer" },
+			{ "entity": "Skeleton" },
+			{ "entity": "Wizard" },
+			{ "entity": "FluffyGreen" },
+			{ "entity": "MossyStoneMonster" },
+			{ "entity": "FacelessMiner" }
 		]
 	},
 	{
 		"id": "snow_underground",
 		"oneOf": true,
+		"weight": 6,
 		"entries": [
-			{ "entity": "Yeti", "weight": 30 },
-			{ "entity": "Skeleton", "weight": 30 },
-			{ "entity": "SnowWizard", "weight": 30 },
-			{ "entity": "Snowman", "weight": 30 },
-			{ "entity": "FuzzyIce", "weight": 30 },
-			{ "entity": "FacelessMiner", "weight": 6 }
+			{ "entity": "Yeti" },
+			{ "entity": "Skeleton" },
+			{ "entity": "SnowWizard" },
+			{ "entity": "Snowman" },
+			{ "entity": "FuzzyIce" },
+			{ "entity": "FacelessMiner" }
 		]
 	},
 	{
@@ -51,12 +54,13 @@
 	{
 		"id": "desert_underground",
 		"oneOf": true,
+		"weight": 6,
 		"entries": [
-			{ "entity": "Mummy", "weight": 30 },
-			{ "entity": "PoisonBulb", "weight": 30 },
-			{ "entity": "SandSkeleton", "weight": 30 },
-			{ "entity": "SandGhost", "weight": 30 },
-			{ "entity": "FacelessMiner", "weight": 6 }
+			{ "entity": "Mummy" },
+			{ "entity": "PoisonBulb" },
+			{ "entity": "SandSkeleton" },
+			{ "entity": "SandGhost" },
+			{ "entity": "FacelessMiner" }
 		]
 	},
 	{
