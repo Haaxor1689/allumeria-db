@@ -8,6 +8,9 @@ const FluidTooltip = ({ fluid }: { fluid: Fluid }) => (
 		{fluid.flowDelay !== undefined && (
 			<TooltipEntry>Flow delay: {fluid.flowDelay} ticks</TooltipEntry>
 		)}
+		{fluid.flowSteps !== undefined && (
+			<TooltipEntry>Flow steps: {fluid.flowSteps}</TooltipEntry>
+		)}
 		{fluid.lightEmission && (
 			<TooltipEntry icon="/custom/light.webp">
 				Emits light:{' '}

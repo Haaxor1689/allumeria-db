@@ -3,7 +3,7 @@ import { getTranslation } from '#utils/helpers.ts';
 import { toDisplayName } from '#utils/index.ts';
 
 export const getFluidName = (fluid: Fluid) =>
-	getTranslation(`item.${fluid.item}`, toDisplayName(fluid.id));
+	getTranslation(`item.fluid.${fluid.id}`, toDisplayName(fluid.id));
 
 export const getFluidDescription = (fluid: Fluid) => {
 	const name = getFluidName(fluid);

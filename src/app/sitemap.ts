@@ -69,10 +69,10 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
 	}));
 
 	const fluidEntries = fluids.map(fluid => {
-		const item = items.find(item => item.id === fluid.item);
+		const item = items.find(item => item.id === `fluid.${fluid.id}`);
 		if (!item)
 			throw new Error(
-				`Fluid ${fluid.id} references missing item ${fluid.item}`
+				`Fluid ${fluid.id} references missing item fluid.${fluid.id}`
 			);
 		return {
 			url: toAbsoluteUrl(`/fluids/${fluid.id}`),
